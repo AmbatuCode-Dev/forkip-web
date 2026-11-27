@@ -29,8 +29,16 @@ This document describes the structure, conventions, and tooling of `forkip-web`.
 │   ├── app/                       # Thin App Router routes, layouts, boundaries
 │   │   ├── arsip-data/page.tsx    # /arsip-data route
 │   │   ├── berita/page.tsx        # /berita route
+│   │   ├── berita/[slug]/page.tsx # /berita/[slug] article detail route
+│   │   ├── donat-dan-hibah/page.tsx # /donat-dan-hibah route
+│   │   ├── non-program-kerja/page.tsx # /non-program-kerja route
+│   │   ├── pengumuman/page.tsx    # /pengumuman route
 │   │   ├── pengunduran-diri/page.tsx # /pengunduran-diri route
 │   │   ├── penyewaan/page.tsx     # /penyewaan route
+│   │   ├── pertanyaan-pengaduan/page.tsx # /pertanyaan-pengaduan route
+│   │   ├── program-kerja/page.tsx # /program-kerja route
+│   │   ├── program-unggulan/page.tsx # /program-unggulan route
+│   │   ├── rekrutmen/page.tsx     # /rekrutmen route
 │   │   ├── error.tsx              # Client error boundary ("use client")
 │   │   ├── globals.css            # Tailwind v4 entry + semantic CSS theme tokens
 │   │   ├── layout.tsx             # Root layout (Plus Jakarta Sans, metadata, shell)
@@ -43,18 +51,28 @@ This document describes the structure, conventions, and tooling of `forkip-web`.
 │   │   ├── layout/                # App-wide shell (SiteHeader, SiteFooter, PageHero)
 │   │   └── ui/                    # Shared UI primitives (Button, Card, accordions)
 │   ├── config/
-│   │   ├── env.ts                 # Zod environment schema and parseEnv helper
-│   │   └── site.ts                # Site metadata and navigation config
+│   │   └── env.ts                 # Zod environment schema and parseEnv helper
 │   ├── features/
 │   │   ├── arsip-data/            # Archive directory feature
 │   │   ├── berita/                # News listing feature
+│   │   ├── berita-detail/         # Article detail feature
+│   │   ├── donat-dan-hibah/       # Donations & grants feature
 │   │   ├── home/                  # Landing page (Beranda) feature
+│   │   ├── non-program-kerja/     # Non-program work feature
+│   │   ├── pengumuman/            # Announcements feature
 │   │   ├── pengunduran-diri/      # Resignation letter feature
-│   │   └── penyewaan/             # Inventory rental feature
+│   │   ├── pertanyaan-pengaduan/  # Questions & complaints feature
+│   │   ├── penyewaan/             # Inventory rental feature
+│   │   ├── program-kerja/         # Work program feature
+│   │   ├── program-unggulan/      # Flagship program feature
+│   │   └── rekrutmen/             # Recruitment feature
 │   │       ├── components/        # Feature-scoped components (+ co-located __tests__/)
 │   │       ├── data/              # Feature-scoped static content/data
 │   │       ├── index.ts           # Public barrel — the only supported import path
 │   │       └── types/             # Feature-scoped TypeScript types
+│   ├── lib/content/
+│   │   ├── site.ts                # Server-only loader for content/site.mdx
+│   │   └── navigation.ts          # Server-only loader for content/navigation.mdx
 │   ├── testing/
 │   │   └── test-utils.tsx         # Shared Vitest + Testing Library helpers (tests only)
 │   ├── types/
@@ -95,7 +113,7 @@ Three complementary tools enforce this:
    - Route-level resilience is handled by `loading.tsx`, `not-found.tsx`, and `error.tsx`.
 
 2. **Features (`src/features/`)**
-   - Self-contained feature modules (`home`, `berita`, `arsip-data`, `pengunduran-diri`, `penyewaan`) with `components/`, `data/`, `types/`, and a public barrel `index.ts`. The structure gate errors if `index.ts`, `components/`, or `types/` is missing, and warns when a feature has no `__tests__/`.
+   - Self-contained feature modules (`arsip-data`, `berita`, `berita-detail`, `donat-dan-hibah`, `home`, `non-program-kerja`, `pengumuman`, `pengunduran-diri`, `pertanyaan-pengaduan`, `penyewaan`, `program-kerja`, `program-unggulan`, `rekrutmen`) with `components/`, `data/`, `types/`, and a public barrel `index.ts`. The structure gate errors if `index.ts`, `components/`, or `types/` is missing, and warns when a feature has no `__tests__/`.
    - Other layers import features only through the public barrel (`@/features/home`), never via deep paths; Biome and dependency-cruiser block deep feature imports from `src/app/**` and between features. Cross-feature barrel imports remain allowed.
    - Features may import shared layers but never `@/app/*`.
 

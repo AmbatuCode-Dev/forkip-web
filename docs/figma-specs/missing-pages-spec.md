@@ -1,5 +1,7 @@
 # Missing pages spec (Figma Page 4) — 7 routes
 
+This is a historical design record; current code and content/ are the source of truth.
+
 Shared shell (SiteHeader/SiteFooter) + tokens already exist. Reuse shared primitives: `PageHero` (src/components/layout/page-hero.tsx), `Button`/`buttonVariants` (gold/cta/outline), `NewsMediaPlaceholder` (gradient image), `Card`. Faculty colors via inline `style` (NOT Tailwind arbitrary). NO arbitrary Tailwind values (`-[` banned by lint:tw): use existing tokens (text-6…text-56, leading-*, tracking-*, rounded-*, shadow-*, spacing px/4, cols-*) or standard scale; for an exact value with no token use inline `style`. Do NOT edit globals.css.
 
 Gates to satisfy: biome layering (app→feature barrel only; feature→shared only; components/ui ↛ config/hooks/features/app; non-test ↛ @/testing), depcruise (no cross-feature deep, no cycles), check:structure (each feature needs index.ts + components/ + types/; "use client" NOT in src/app except error/provider — put client leaves in feature components), lint:css (globals.css only), lint:tw. Add co-located __tests__ + e2e/<route>.spec.ts.
