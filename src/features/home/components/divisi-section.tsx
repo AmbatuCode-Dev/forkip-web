@@ -1,18 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { DivisiAccordion } from "@/components/ui/divisi-accordion";
 import { dikelolaSection, divisions, divisiSection } from "../data";
 import { useSectionReveal } from "./use-section-reveal";
 
 /**
- * Divisi FORKIP UNJ (spec §6): 7 shared DivisiAccordion instances (BPHI
- * expanded) + "Dikelola oleh HAK" cream card.
+ * Divisi FORKIP UNJ (spec §6): 7 shared DivisiAccordion instances, each
+ * collapsed on load and showing its own division photo. Only one division
+ * can be open at a time; clicking the open one closes it. Plus the
+ * "Dikelola oleh HAK" cream card.
  */
 export function DivisiSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const [openChip, setOpenChip] = useState<string | null>(null);
   useSectionReveal(sectionRef);
 
   return (
@@ -37,10 +40,13 @@ export function DivisiSection() {
               key={division.chip}
               data-reveal-item
               chip={division.chip}
-              imageLabel={division.chip}
+              image={division.image}
               title={division.title}
               body={division.body}
-              defaultExpanded={division.defaultExpanded}
+              expanded={openChip === division.chip}
+              onExpandedChange={(open) =>
+                setOpenChip(open ? division.chip : null)
+              }
             />
           ))}
         </div>

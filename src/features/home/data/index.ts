@@ -156,37 +156,43 @@ export const divisions: readonly Division[] = [
   {
     chip: "BPHI",
     title: "BPHI - Badan Pengurus Harian Inti",
-    defaultExpanded: true,
+    image: "/images/Foto BPHI/Ketum Waketum.JPG",
     body: "BPHI terdiri atas Ketua, Wakil Ketua, Sekretaris Umum, dan Bendahara Umum. BPHI menetapkan arah kebijakan organisasi, mengawasi kinerja divisi, serta mengoordinasikan administrasi dan keuangan selama satu periode kepengurusan.",
   },
   {
     chip: "PSDM",
     title: "PSDM - Pengembangan Sumber Daya Manusia",
+    image: "/images/PSDM/20260427-094546478.jpg",
     body: "PSDM mengelola kaderisasi FORKIP UNJ, mulai dari perekrutan hingga pengembangan kemampuan pengurus dan anggota. Divisi ini juga membina lingkungan kerja yang mendukung kolaborasi dan menyiapkan regenerasi kepemimpinan.",
   },
   {
     chip: "HUMAS",
     title: "HUMAS - Hubungan Masyarakat",
+    image: "/images/Humas/20260426231846.JPG",
     body: "Humas mengelola komunikasi publik dan kanal informasi digital FORKIP UNJ. Divisi ini menjalin hubungan dengan pihak kampus dan organisasi eksternal serta menyampaikan informasi mengenai kegiatan dan capaian forum.",
   },
   {
     chip: "KIF",
     title: "KIF - Koordinator Integrasi Fakultas",
+    image: "/images/KIF/20260427-100737452.jpg",
     body: "KIF mengoordinasikan komunikasi terkait KIP Kuliah di tingkat universitas dan fakultas. Divisi ini menyalurkan informasi ke setiap fakultas serta menghimpun data dan aspirasi mahasiswa penerima KIP Kuliah.",
   },
   {
     chip: "ADVOKASI",
     title: "ADVOKASI - Divisi Advokasi",
+    image: "/images/Advokasi/20260426224159.JPG",
     body: "Advokasi mendampingi mahasiswa penerima KIP Kuliah dalam memperoleh layanan terkait hak mereka. Divisi ini memantau kebijakan bantuan pendidikan, membantu mahasiswa menghadapi kendala administrasi atau pencairan dana pinjaman (Donat), serta menyampaikan kendala tersebut kepada pengelola KIP Kuliah.",
   },
   {
     chip: "SOSDIKLAT",
     title: "SOSDIKLAT - Sosial, Pendidikan, dan Pelatihan",
+    image: "/images/Sosdiklat/WhatsApp Image 2026-04-28 at 06.03.34.jpeg",
     body: "Sosdiklat membantu mahasiswa mengembangkan kemampuan akademik dan nonakademik melalui kegiatan edukasi dan pelatihan keterampilan. Divisi ini juga menyelenggarakan aksi sosial sebagai sarana pengabdian kepada masyarakat.",
   },
   {
     chip: "BKK",
     title: "BKK - Biro Kebendaharaan dan Keuangan",
+    image: "/images/BKK/20260426223552.JPG",
     body: "BKK bekerja di bawah koordinasi Bendahara Umum. Unit ini mengelola kegiatan usaha, penyewaan inventaris, dan penjualan FORKIP UNJ, serta mencatat dan mengawasi pemasukan dan pengeluaran dari kegiatan tersebut.",
   },
 ];

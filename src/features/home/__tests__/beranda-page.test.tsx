@@ -4,7 +4,7 @@ import { getFaculties } from "@/lib/content/faculties";
 import { getHomeBerita } from "@/lib/content/home";
 import { getNewsPosts } from "@/lib/content/news";
 import { getProgramCards, getProgramSpotlight } from "@/lib/content/program";
-import { cleanup, render, screen } from "@/testing/test-utils";
+import { cleanup, fireEvent, render, screen } from "@/testing/test-utils";
 import { buildBeritaSectionContent } from "../data/berita-view";
 
 afterEach(cleanup);
@@ -86,7 +86,7 @@ describe("BerandaPage", () => {
     }
   });
 
-  it("renders all 7 division accordion titles with BPHI expanded", async () => {
+  it("renders all 7 division accordions collapsed with their photos", async () => {
     await renderPage();
 
     const titles = [
@@ -101,17 +101,66 @@ describe("BerandaPage", () => {
     for (const title of titles) {
       const toggle = screen.getByRole("button", { name: new RegExp(title) });
       expect(toggle).toBeInTheDocument();
+      expect(toggle).toHaveAttribute("aria-expanded", "false");
     }
 
     const bphiToggle = screen.getByRole("button", {
       name: new RegExp(titles[0]),
     });
+    const psdmToggle = screen.getByRole("button", {
+      name: new RegExp(titles[1]),
+    });
+    const bphiBody =
+      "BPHI terdiri atas Ketua, Wakil Ketua, Sekretaris Umum, dan Bendahara Umum. BPHI menetapkan arah kebijakan organisasi, mengawasi kinerja divisi, serta mengoordinasikan administrasi dan keuangan selama satu periode kepengurusan.";
+    const psdmBody =
+      "PSDM mengelola kaderisasi FORKIP UNJ, mulai dari perekrutan hingga pengembangan kemampuan pengurus dan anggota. Divisi ini juga membina lingkungan kerja yang mendukung kolaborasi dan menyiapkan regenerasi kepemimpinan.";
+    expect(bphiToggle).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByText(bphiBody)).not.toBeVisible();
+
+    // Each division has a thumbnail and an expanded-panel photo sharing the
+    // same chip-derived alt text; both are in the DOM even when collapsed.
+    for (const chip of [
+      "BPHI",
+      "PSDM",
+      "HUMAS",
+      "KIF",
+      "ADVOKASI",
+      "SOSDIKLAT",
+      "BKK",
+    ]) {
+      expect(
+        screen.getAllByAltText(`Foto divisi ${chip} FORKIP UNJ`),
+      ).toHaveLength(2);
+    }
+
+    // Opening BPHI expands it and collapses its thumbnail.
+    fireEvent.click(bphiToggle);
     expect(bphiToggle).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText(bphiBody)).toBeVisible();
     expect(
-      screen.getByText(
-        "BPHI terdiri atas Ketua, Wakil Ketua, Sekretaris Umum, dan Bendahara Umum. BPHI menetapkan arah kebijakan organisasi, mengawasi kinerja divisi, serta mengoordinasikan administrasi dan keuangan selama satu periode kepengurusan.",
-      ),
-    ).toBeVisible();
+      screen.getAllByAltText("Foto divisi BPHI FORKIP UNJ")[0],
+    ).toHaveClass("w-0", "opacity-0");
+
+    // Opening PSDM closes BPHI — only one division is open at a time.
+    fireEvent.click(psdmToggle);
+    expect(bphiToggle).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByText(bphiBody)).not.toBeVisible();
+    expect(
+      screen.getAllByAltText("Foto divisi BPHI FORKIP UNJ")[0],
+    ).toHaveClass("w-24", "opacity-100");
+    expect(psdmToggle).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText(psdmBody)).toBeVisible();
+    expect(
+      screen.getAllByAltText("Foto divisi PSDM FORKIP UNJ")[0],
+    ).toHaveClass("w-0", "opacity-0");
+
+    // Clicking the open division closes it again.
+    fireEvent.click(psdmToggle);
+    expect(psdmToggle).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByText(psdmBody)).not.toBeVisible();
+    expect(
+      screen.getAllByAltText("Foto divisi PSDM FORKIP UNJ")[0],
+    ).toHaveClass("w-24", "opacity-100");
   });
 
   it("renders the YouTube embed for Video Forum KIPK UNJ", async () => {
