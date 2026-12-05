@@ -50,11 +50,13 @@ describe("DivisiAccordion", () => {
         chip="PSDM"
         title="PSDM - Pengembangan Sumber Daya Manusia"
         body={BPHI_BODY}
-        defaultExpanded
       />,
     );
 
     const toggle = screen.getByRole("button", { name: /PSDM/ });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+
+    fireEvent.click(toggle);
     expect(toggle).toHaveAttribute("aria-expanded", "true");
 
     fireEvent.click(toggle);
@@ -63,16 +65,11 @@ describe("DivisiAccordion", () => {
   });
 
   it("links region to heading via aria-labelledby", () => {
-    render(
-      <DivisiAccordion
-        chip="KIF"
-        title="KIF"
-        body={BPHI_BODY}
-        defaultExpanded
-      />,
-    );
+    render(<DivisiAccordion chip="KIF" title="KIF" body={BPHI_BODY} />);
 
     const toggle = screen.getByRole("button", { name: /KIF/ });
+    fireEvent.click(toggle);
+
     const region = screen.getByRole("region");
     expect(region).toHaveAttribute("aria-labelledby", toggle.id);
   });
@@ -98,5 +95,28 @@ describe("DivisiAccordion", () => {
     expect(
       screen.getByRole("button", { name: /BPHI - Badan Pengurus Harian Inti/ }),
     ).toBeInTheDocument();
+  });
+
+  it("uses imageAlt for both image slots when provided", () => {
+    render(
+      <DivisiAccordion
+        chip="Penyewaan HT"
+        image="/images/HT.webp"
+        imageAlt="Ilustrasi Handy Talky - Penyewaan Inventaris FORKIP UNJ"
+        title="Handy Talky"
+        body={BPHI_BODY}
+      />,
+    );
+
+    const alt = "Ilustrasi Handy Talky - Penyewaan Inventaris FORKIP UNJ";
+    expect(screen.getByRole("img", { name: alt })).toHaveAttribute(
+      "src",
+      expect.stringContaining("HT.webp"),
+    );
+    // Header thumbnail plus the larger photo inside the collapsed panel.
+    expect(screen.getAllByAltText(alt)).toHaveLength(2);
+    expect(
+      screen.queryByAltText("Foto divisi Penyewaan HT FORKIP UNJ"),
+    ).not.toBeInTheDocument();
   });
 });

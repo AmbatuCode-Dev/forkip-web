@@ -22,12 +22,12 @@ export interface GoogleFormEmbed {
 
 export interface InventarisItem {
   readonly chip: string;
-  readonly imageLabel?: string;
+  /** Path to the local inventory photo under /public, used by DivisiAccordion. */
+  readonly image: string;
   readonly title: string;
   readonly meta: string;
   readonly paragraphs: string[];
   readonly footnote?: string;
-  readonly defaultExpanded?: boolean;
 }
 
 export interface ContactCta {

@@ -3,25 +3,22 @@
 import Image from "next/image";
 import { type ComponentProps, useId, useState } from "react";
 import { AccordionToggleIcon } from "@/components/ui/accordion-toggle-icon";
-import { PlaceholdImage } from "@/components/ui/placehold-image";
 import { cn } from "@/utils/cn";
 
 export interface DivisiAccordionProps extends ComponentProps<"div"> {
   chip: string;
   /**
-   * Path to a local division photo. When given, renders a next/image
-   * thumbnail in the header and a larger one in the expanded panel, both
-   * with the alt text `Foto divisi <chip> FORKIP UNJ`.
+   * Path to a local photo. When given, renders a next/image thumbnail in the
+   * header and a larger one in the expanded panel.
    */
   image?: string;
   /**
-   * Legacy: renders the 96×64 placehold.co image with the label text baked
-   * in. Kept for callers that have no real photo; `chip` is the fallback.
+   * Alt text used by both image slots. Defaults to the division-specific
+   * `Foto divisi <chip> FORKIP UNJ` for the home divisions.
    */
-  imageLabel?: string;
+  imageAlt?: string;
   title: string;
   body: string;
-  defaultExpanded?: boolean;
   /**
    * Controlled expansion. When provided (together with `onExpandedChange`),
    * the caller owns the open state — e.g. a section that allows only one
@@ -33,26 +30,25 @@ export interface DivisiAccordionProps extends ComponentProps<"div"> {
 
 /**
  * Accordion bar for division descriptions (spec §3, BPHI pattern).
- * Collapsed: 104px row with the division photo (or a placeholder/chip) +
- * title + plus icon. Expanded: body text below, minus icon.
+ * Collapsed: 104px row with the photo (or a chip) + title + plus icon.
+ * Expanded: body text below, minus icon.
  */
 export function DivisiAccordion({
   chip,
   image,
-  imageLabel,
+  imageAlt,
   title,
   body,
-  defaultExpanded = false,
   expanded: controlledExpanded,
   onExpandedChange,
   className,
   ...props
 }: DivisiAccordionProps) {
-  // Uncontrolled callers (e.g. Penyewaan) keep the original state path.
-  const [uncontrolledExpanded, setUncontrolledExpanded] =
-    useState(defaultExpanded);
+  // Uncontrolled callers fall back to a simple internal state.
+  const [uncontrolledExpanded, setUncontrolledExpanded] = useState(false);
   const isControlled = controlledExpanded !== undefined;
   const isExpanded = isControlled ? controlledExpanded : uncontrolledExpanded;
+  const alt = imageAlt ?? `Foto divisi ${chip} FORKIP UNJ`;
 
   const toggleExpanded = () => {
     if (isControlled) {
@@ -85,17 +81,7 @@ export function DivisiAccordion({
           {image ? (
             <Image
               src={image}
-              alt={`Foto divisi ${chip} FORKIP UNJ`}
-              width={96}
-              height={64}
-              className={cn(
-                "h-16 shrink-0 rounded object-cover transition-all duration-300 motion-reduce:transition-none",
-                isExpanded ? "-mr-6 w-0 opacity-0" : "w-24 opacity-100",
-              )}
-            />
-          ) : imageLabel ? (
-            <PlaceholdImage
-              label={imageLabel}
+              alt={alt}
               width={96}
               height={64}
               className={cn(
@@ -130,22 +116,13 @@ export function DivisiAccordion({
           <div
             className={cn(
               "flex flex-col gap-5 pr-6 pb-7 pl-6 sm:pr-12",
-              image || imageLabel
-                ? "sm:flex-row sm:items-start"
-                : "max-w-275 sm:pl-36",
+              image ? "sm:flex-row sm:items-start" : "max-w-275 sm:pl-36",
             )}
           >
             {image ? (
               <Image
                 src={image}
-                alt={`Foto divisi ${chip} FORKIP UNJ`}
-                width={320}
-                height={224}
-                className="h-48 w-full shrink-0 rounded-xl object-cover sm:h-52 sm:w-72"
-              />
-            ) : imageLabel ? (
-              <PlaceholdImage
-                label={imageLabel}
+                alt={alt}
                 width={320}
                 height={224}
                 className="h-48 w-full shrink-0 rounded-xl object-cover sm:h-52 sm:w-72"

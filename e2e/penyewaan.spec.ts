@@ -17,6 +17,17 @@ const SPEAKER_PARAGRAPH =
 const joinedBody = (paragraph: string) =>
   `${AVAILABILITY} ${paragraph} ${FOOTNOTE}`;
 
+const altFor = (title: string) =>
+  `Ilustrasi ${title} - Penyewaan Inventaris FORKIP UNJ`;
+
+const items = [
+  { title: "Handy Talky", file: "HT.webp" },
+  { title: "Speaker dan Mic", file: "SpeakerMic.webp" },
+  { title: "Kompor Portable", file: "KomporPortable.jfif" },
+  { title: "Nesting", file: "Nesting.jpeg" },
+  { title: "Proyektor", file: "Proyektor.webp" },
+];
+
 test.describe("Penyewaan page", () => {
   test("loads with hero, admin links, embedded form, inventory and footer", async ({
     page,
@@ -67,35 +78,21 @@ test.describe("Penyewaan page", () => {
     await expect(
       page.getByRole("heading", { name: "Inventaris yang kami sewakan" }),
     ).toBeVisible();
-    for (const title of [
-      "Handy Talky",
-      "Speaker dan Mic",
-      "Kompor Portable",
-      "Nesting",
-      "Proyektor",
-    ]) {
-      await expect(
-        page.getByRole("button", { name: new RegExp(title) }),
-      ).toBeVisible();
-    }
-    for (const label of [
-      "Placeholder ilustrasi Handy Talky",
-      "Placeholder ilustrasi Speaker dan Mic",
-      "Placeholder ilustrasi Kompor Portable",
-      "Placeholder ilustrasi Nesting",
-      "Placeholder ilustrasi Proyektor",
-    ]) {
-      const images = page.getByRole("img", {
-        name: `Foto ${label} (placeholder)`,
-      });
-      await expect(images).toHaveCount(
-        label === "Placeholder ilustrasi Handy Talky" ? 2 : 1,
+    for (const { title, file } of items) {
+      const toggle = page.getByRole("button", { name: new RegExp(title) });
+      await expect(toggle).toBeVisible();
+      await expect(toggle).toHaveAttribute("aria-expanded", "false");
+
+      const images = page.getByRole("img", { name: altFor(title) });
+      // Only the header thumbnail is exposed while the panel is collapsed.
+      await expect(images).toHaveCount(1);
+      await expect(images.first()).toBeVisible();
+      await expect(images.first()).toHaveAttribute(
+        "src",
+        new RegExp(file.replace(".", "\\.")),
       );
-      await expect(images.last()).toBeVisible();
     }
-    await expect(
-      page.getByText(joinedBody(HT_PARAGRAPH)).first(),
-    ).toBeVisible();
+    await expect(page.getByText(joinedBody(HT_PARAGRAPH)).first()).toBeHidden();
     await expect(page.getByText(AVAILABILITY, { exact: true })).toHaveCount(0);
     await expect(page.getByText(FOOTNOTE, { exact: true })).toHaveCount(0);
 
@@ -115,26 +112,52 @@ test.describe("Penyewaan page", () => {
     ).toBeVisible();
   });
 
-  test("keeps the first item expanded and expands and collapses another", async ({
+  test("starts with all items collapsed and allows only one open at a time", async ({
     page,
   }) => {
     await page.goto("/penyewaan");
 
-    const handyTalky = page.getByRole("button", { name: /Handy Talky/ });
-    await expect(handyTalky).toHaveAttribute("aria-expanded", "true");
-    await expect(
-      page.getByText(joinedBody(HT_PARAGRAPH)).first(),
-    ).toBeVisible();
+    for (const { title } of items) {
+      await expect(
+        page.getByRole("button", { name: new RegExp(title) }),
+      ).toHaveAttribute("aria-expanded", "false");
+    }
 
+    const handyTalky = page.getByRole("button", { name: /Handy Talky/ });
     const speaker = page.getByRole("button", { name: /Speaker dan Mic/ });
-    const speakerBody = joinedBody(SPEAKER_PARAGRAPH);
-    await expect(speaker).toHaveAttribute("aria-expanded", "false");
-    await expect(page.getByText(speakerBody).first()).toBeHidden();
+    const proyektor = page.getByRole("button", { name: /Proyektor/ });
+    const htBody = page.getByText(joinedBody(HT_PARAGRAPH)).first();
+    const speakerBody = page.getByText(joinedBody(SPEAKER_PARAGRAPH)).first();
+    const proyektorBody = page
+      .getByText(
+        joinedBody(
+          "Proyektor multimedia untuk menampilkan materi presentasi atau video pada layar yang lebih besar.",
+        ),
+      )
+      .first();
+
+    await expect(htBody).toBeHidden();
+    await handyTalky.click();
+    await expect(handyTalky).toHaveAttribute("aria-expanded", "true");
+    await expect(htBody).toBeVisible();
+    await expect(
+      page.getByRole("img", { name: altFor("Handy Talky") }),
+    ).toHaveCount(2);
+
     await speaker.click();
     await expect(speaker).toHaveAttribute("aria-expanded", "true");
-    await expect(page.getByText(speakerBody).first()).toBeVisible();
-    await speaker.click();
+    await expect(handyTalky).toHaveAttribute("aria-expanded", "false");
+    await expect(htBody).toBeHidden();
+    await expect(speakerBody).toBeVisible();
+
+    await proyektor.click();
+    await expect(proyektor).toHaveAttribute("aria-expanded", "true");
     await expect(speaker).toHaveAttribute("aria-expanded", "false");
-    await expect(page.getByText(speakerBody).first()).toBeHidden();
+    await expect(speakerBody).toBeHidden();
+    await expect(proyektorBody).toBeVisible();
+
+    await proyektor.click();
+    await expect(proyektor).toHaveAttribute("aria-expanded", "false");
+    await expect(proyektorBody).toBeHidden();
   });
 });
