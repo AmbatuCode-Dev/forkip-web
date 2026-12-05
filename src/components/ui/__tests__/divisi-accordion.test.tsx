@@ -77,19 +77,23 @@ describe("DivisiAccordion", () => {
     expect(region).toHaveAttribute("aria-labelledby", toggle.id);
   });
 
-  it("renders the image placeholder instead of the chip when imageLabel is given", () => {
+  it("renders the division photo instead of the chip when image is given", () => {
     render(
       <DivisiAccordion
         chip="BPHI"
-        imageLabel="Foto BPHI"
+        image="/images/Foto BPHI/Ketum Waketum.JPG"
         title="BPHI - Badan Pengurus Harian Inti"
         body={BPHI_BODY}
       />,
     );
 
-    expect(
-      screen.getByRole("img", { name: "Foto BPHI (placeholder)" }),
-    ).toHaveAttribute("src", expect.stringContaining("placehold.co"));
+    const alt = "Foto divisi BPHI FORKIP UNJ";
+    expect(screen.getByRole("img", { name: alt })).toHaveAttribute(
+      "src",
+      expect.stringContaining("Ketum%20Waketum.JPG"),
+    );
+    // Header thumbnail plus the larger photo inside the collapsed panel.
+    expect(screen.getAllByAltText(alt)).toHaveLength(2);
     expect(screen.queryByText("BPHI")).not.toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: /BPHI - Badan Pengurus Harian Inti/ }),
