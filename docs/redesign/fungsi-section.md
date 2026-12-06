@@ -1,5 +1,7 @@
 # FungsiSection redesign blueprint (2026-11-25)
 
+This is a historical design record; current code and content/ are the source of truth.
+
 **Branch**: `feat/home-page-redesign` (from `dev`).
 **Scope** (per user answers): new look + animation on the existing Fungsi dan Tujuan section. Content stays verbatim (copy already documented in `docs/figma-specs/pages/beranda-spec.md` §3).
 **Tech**: GSAP via ScrollTrigger, no new deps.

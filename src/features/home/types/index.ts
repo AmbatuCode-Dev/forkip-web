@@ -38,9 +38,9 @@ export interface Service {
 export interface Division {
   chip: string;
   title: string;
+  /** Path to the division photo under /public, used by DivisiAccordion. */
+  image: string;
   body: string;
-  /** BPHI opens by default per the Beranda design. */
-  defaultExpanded?: boolean;
 }
 
 export interface ProgramBullet {

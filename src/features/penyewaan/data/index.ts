@@ -43,18 +43,17 @@ const photoFootnote =
 export const inventarisItems: readonly InventarisItem[] = [
   {
     chip: "Penyewaan HT",
-    imageLabel: "Placeholder ilustrasi Handy Talky",
+    image: "/images/HT.webp",
     title: "Handy Talky",
     meta: availability,
     paragraphs: [
       "Radio dua arah (HT) untuk koordinasi tim selama kegiatan. Perangkat mendukung beberapa kanal komunikasi dan dilengkapi earpiece.",
     ],
     footnote: photoFootnote,
-    defaultExpanded: true,
   },
   {
     chip: "Penyewaan Perangkat Audio",
-    imageLabel: "Placeholder ilustrasi Speaker dan Mic",
+    image: "/images/SpeakerMic.webp",
     title: "Speaker dan Mic",
     meta: availability,
     paragraphs: [
@@ -64,7 +63,7 @@ export const inventarisItems: readonly InventarisItem[] = [
   },
   {
     chip: "Penyewaan Kompor",
-    imageLabel: "Placeholder ilustrasi Kompor Portable",
+    image: "/images/KomporPortable.jfif",
     title: "Kompor Portable",
     meta: availability,
     paragraphs: [
@@ -74,7 +73,7 @@ export const inventarisItems: readonly InventarisItem[] = [
   },
   {
     chip: "Penyewaan Peralatan Masak",
-    imageLabel: "Placeholder ilustrasi Nesting",
+    image: "/images/Nesting.jpeg",
     title: "Nesting",
     meta: availability,
     paragraphs: [
@@ -84,7 +83,7 @@ export const inventarisItems: readonly InventarisItem[] = [
   },
   {
     chip: "Penyewaan Proyektor",
-    imageLabel: "Placeholder ilustrasi Proyektor",
+    image: "/images/Proyektor.webp",
     title: "Proyektor",
     meta: availability,
     paragraphs: [

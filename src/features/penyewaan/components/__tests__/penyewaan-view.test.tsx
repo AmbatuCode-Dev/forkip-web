@@ -33,6 +33,9 @@ const PROYEKTOR_PARAGRAPH =
 const joinedBody = (paragraph: string) =>
   `${AVAILABILITY} ${paragraph} ${FOOTNOTE}`;
 
+const altFor = (title: string) =>
+  `Ilustrasi ${title} - Penyewaan Inventaris FORKIP UNJ`;
+
 describe("PenyewaanView", () => {
   it("renders hero, note with real admin links, and the embedded form without a form label", () => {
     render(<PenyewaanView />);
@@ -75,7 +78,7 @@ describe("PenyewaanView", () => {
     ).toHaveAttribute("src", FORM_EMBED_URL);
   });
 
-  it("renders the heading and 5 shared accordions with their titles, images and joined bodies", () => {
+  it("renders the heading and 5 shared accordions with their titles, photos and joined bodies", () => {
     render(<PenyewaanView />);
 
     expect(
@@ -85,52 +88,70 @@ describe("PenyewaanView", () => {
     const items = [
       {
         title: "Handy Talky",
-        label: "Placeholder ilustrasi Handy Talky",
+        file: "HT.webp",
         paragraph: HT_PARAGRAPH,
-        expanded: true,
       },
       {
         title: "Speaker dan Mic",
-        label: "Placeholder ilustrasi Speaker dan Mic",
+        file: "SpeakerMic.webp",
         paragraph: SPEAKER_PARAGRAPH,
-        expanded: false,
       },
       {
         title: "Kompor Portable",
-        label: "Placeholder ilustrasi Kompor Portable",
+        file: "KomporPortable.jfif",
         paragraph: KOMPOR_PARAGRAPH,
-        expanded: false,
       },
       {
         title: "Nesting",
-        label: "Placeholder ilustrasi Nesting",
+        file: "Nesting.jpeg",
         paragraph: NESTING_PARAGRAPH,
-        expanded: false,
       },
       {
         title: "Proyektor",
-        label: "Placeholder ilustrasi Proyektor",
+        file: "Proyektor.webp",
         paragraph: PROYEKTOR_PARAGRAPH,
-        expanded: false,
       },
     ];
-    for (const { title, label, paragraph, expanded } of items) {
-      expect(
-        screen.getByRole("button", { name: new RegExp(title) }),
-      ).toBeInTheDocument();
-      // The shared accordion shows a thumbnail in the header and a larger
-      // image inside the body; the latter is only accessible when expanded.
-      expect(
-        screen.getAllByRole("img", { name: `Foto ${label} (placeholder)` }),
-      ).toHaveLength(expanded ? 2 : 1);
-      expect(screen.getByText(joinedBody(paragraph))).toBeInTheDocument();
+    for (const { title, file, paragraph } of items) {
+      const toggle = screen.getByRole("button", { name: new RegExp(title) });
+      expect(toggle).toBeInTheDocument();
+      expect(toggle).toHaveAttribute("aria-expanded", "false");
+
+      const alt = altFor(title);
+      // Only the header thumbnail is exposed while the panel is collapsed;
+      // the second photo lives in the aria-hidden panel.
+      expect(screen.getAllByRole("img", { name: alt })).toHaveLength(1);
+      expect(screen.getAllByAltText(alt)).toHaveLength(2);
+      expect(screen.getByRole("img", { name: alt })).toHaveAttribute(
+        "src",
+        expect.stringContaining(file),
+      );
+      expect(screen.getByText(joinedBody(paragraph))).not.toBeVisible();
     }
   });
 
-  it("expands Handy Talky by default with one body joining meta, paragraph and footnote", () => {
+  it("starts with every item collapsed and links an opened region to its heading", () => {
     render(<PenyewaanView />);
 
+    for (const title of [
+      "Handy Talky",
+      "Speaker dan Mic",
+      "Kompor Portable",
+      "Nesting",
+      "Proyektor",
+    ]) {
+      expect(
+        screen.getByRole("button", { name: new RegExp(title) }),
+      ).toHaveAttribute("aria-expanded", "false");
+    }
+    expect(screen.queryByText(AVAILABILITY)).not.toBeInTheDocument();
+    expect(screen.queryByText(FOOTNOTE)).not.toBeInTheDocument();
+
     const toggle = screen.getByRole("button", { name: /Handy Talky/ });
+    const body = joinedBody(HT_PARAGRAPH);
+    expect(screen.getByText(body)).not.toBeVisible();
+
+    fireEvent.click(toggle);
     expect(toggle).toHaveAttribute("aria-expanded", "true");
 
     const regionId = toggle.getAttribute("aria-controls");
@@ -138,29 +159,43 @@ describe("PenyewaanView", () => {
     const region = document.getElementById(regionId ?? "");
     expect(region).not.toBeNull();
     expect(region).toHaveAttribute("aria-labelledby", toggle.id);
-
-    const body = joinedBody(HT_PARAGRAPH);
-    expect(screen.getAllByText(body)).toHaveLength(1);
     expect(within(region as HTMLElement).getByText(body)).toBeVisible();
-    expect(screen.queryByText(AVAILABILITY)).not.toBeInTheDocument();
-    expect(screen.queryByText(FOOTNOTE)).not.toBeInTheDocument();
+    expect(
+      screen.getAllByRole("img", { name: altFor("Handy Talky") }),
+    ).toHaveLength(2);
   });
 
-  it("keeps other items collapsed until clicked and collapses them again", () => {
+  it("allows only one item open at a time and closes it on a second click", () => {
     render(<PenyewaanView />);
 
+    const handyTalky = screen.getByRole("button", { name: /Handy Talky/ });
+    const speaker = screen.getByRole("button", { name: /Speaker dan Mic/ });
     const proyektor = screen.getByRole("button", { name: /Proyektor/ });
-    const body = joinedBody(PROYEKTOR_PARAGRAPH);
-    expect(proyektor).toHaveAttribute("aria-expanded", "false");
-    expect(screen.getByText(body)).not.toBeVisible();
+    const htBody = joinedBody(HT_PARAGRAPH);
+    const speakerBody = joinedBody(SPEAKER_PARAGRAPH);
+    const proyektorBody = joinedBody(PROYEKTOR_PARAGRAPH);
+
+    fireEvent.click(handyTalky);
+    expect(handyTalky).toHaveAttribute("aria-expanded", "true");
+    expect(speaker).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByText(htBody)).toBeVisible();
+    expect(screen.getByText(speakerBody)).not.toBeVisible();
+
+    fireEvent.click(speaker);
+    expect(speaker).toHaveAttribute("aria-expanded", "true");
+    expect(handyTalky).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByText(htBody)).not.toBeVisible();
+    expect(screen.getByText(speakerBody)).toBeVisible();
 
     fireEvent.click(proyektor);
     expect(proyektor).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByText(body)).toBeVisible();
+    expect(speaker).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByText(speakerBody)).not.toBeVisible();
+    expect(screen.getByText(proyektorBody)).toBeVisible();
 
     fireEvent.click(proyektor);
     expect(proyektor).toHaveAttribute("aria-expanded", "false");
-    expect(screen.getByText(body)).not.toBeVisible();
+    expect(screen.getByText(proyektorBody)).not.toBeVisible();
   });
 
   it("renders contact CTA with real WhatsApp button", () => {

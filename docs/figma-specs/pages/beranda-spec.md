@@ -1,5 +1,7 @@
 # Page: Beranda (/) — frame 224:2810 (1440×8708)
 
+This is a historical design record; current code and content/ are the source of truth.
+
 Reference screenshot: `docs/figma-specs/pages/beranda.png`. Style tokens: `docs/figma-specs/components-spec.md` + `docs/design-style.md`.
 Composed of shared SiteHeader + SiteFooter (from feat/components) and these sections. Feature module: `src/features/home/` (replace placeholder `HomeOverview`). Route `src/app/page.tsx` renders it.
 

@@ -1,5 +1,7 @@
 # Page: Berita (/berita) — frame 224:3880 (1440×2749)
 
+This is a historical design record; current code and content/ are the source of truth.
+
 Reference screenshot: `docs/figma-specs/pages/berita.png`. Feature module: `src/features/berita/{components,data,types,index.ts}` (page-level composition; shared NewsCard/NewsPagination from feat/components). Route `src/app/berita/page.tsx`.
 
 ## Structure

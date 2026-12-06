@@ -1,5 +1,7 @@
 # Spec: /berita/[slug] article detail + /pertanyaan-pengaduan redesign (Figma Page 4)
 
+This is a historical design record; current code and content/ are the source of truth.
+
 Branch `feat/article-detail-and-aduan` (cut from dev). Gates must pass (biome layering/UI-purity, depcruise, check:structure, lint:tw/css, typecheck, test, build, Playwright CI=true). NO arbitrary Tailwind values (use tokens/standard scale/inline style). NO "use client" in src/app. NO globals.css edits. Copy verbatim. Faculty colors inline style.
 
 ## A. /berita/[slug] — Detail Artikel (frame 392:657, 1440×3396)

@@ -1,5 +1,7 @@
 # Forum KIP-K UNJ — Shared Components Spec (from Figma Forum-KIP-K, Page 4 / node 218:505)
 
+This is a historical design record; current code and content/ are the source of truth.
+
 Design language: "Ritme Nusantara". Full style reference lives at `docs/design-style.md` in the repo — read it first.
 
 ## Design tokens (map to `src/app/globals.css` @theme + CSS vars)

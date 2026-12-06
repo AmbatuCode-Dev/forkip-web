@@ -1,5 +1,7 @@
 # Page: Penyewaan (/penyewaan) — frame 224:2568 (1440×2510)
 
+This is a historical design record; current code and content/ are the source of truth.
+
 Reference screenshot: `docs/figma-specs/pages/penyewaan.png`. Shared header/footer from feat/components. Feature module: `src/features/penyewaan/{components,data,types,index.ts}`, route `src/app/penyewaan/page.tsx`.
 
 ## Structure

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { PageHero as SharedPageHero } from "@/components/layout/page-hero";
 import { buttonVariants } from "@/components/ui/button";
 import { DivisiAccordion } from "@/components/ui/divisi-accordion";
@@ -18,6 +18,7 @@ import {
 
 export function PenyewaanView() {
   const contentRef = useRef<HTMLDivElement>(null);
+  const [openChip, setOpenChip] = useState<string | null>(null);
   useSectionReveal(contentRef);
 
   return (
@@ -97,12 +98,16 @@ export function PenyewaanView() {
               <DivisiAccordion
                 key={item.title}
                 chip={item.chip}
-                imageLabel={item.imageLabel}
+                image={item.image}
+                imageAlt={`Ilustrasi ${item.title} - Penyewaan Inventaris FORKIP UNJ`}
                 title={item.title}
                 body={[item.meta, ...item.paragraphs, item.footnote]
                   .filter(Boolean)
                   .join(" ")}
-                defaultExpanded={item.defaultExpanded}
+                expanded={openChip === item.chip}
+                onExpandedChange={(open) =>
+                  setOpenChip(open ? item.chip : null)
+                }
               />
             ))}
           </div>

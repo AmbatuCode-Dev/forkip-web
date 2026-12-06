@@ -57,7 +57,7 @@ pnpm dev
 
 Managed by [Lefthook](./lefthook.yml):
 
-- **`pre-commit`** (parallel): Blocks direct commits to `main` (`scripts/protect-main.mjs commit`), runs Biome (`biome check --write` with `stage_fixed: true`) on staged JS/TS/JSON/CSS files, lints staged CSS and TSX, and runs `pnpm typecheck`.
+- **`pre-commit`** (parallel): Blocks direct commits to `main` (`scripts/protect-main.mjs commit`), runs Biome (`biome check --write` with `stage_fixed: true`) on staged JS/TS/JSON/JSONC/CSS files, runs `pnpm lint:css` and `pnpm lint:tw` across the whole project, and runs `pnpm typecheck`.
 - **`pre-push`**: Blocks direct pushes to `main` (`scripts/protect-main.mjs push`) and runs `pnpm test`, `pnpm depcruise`, and `pnpm check:structure`.
 
 ### GitHub Branch Ruleset
@@ -81,7 +81,6 @@ src/
 ├── components/     # Shared UI primitives and layout shells
 ├── config/         # Zod-validated environment config
 ├── features/       # Self-contained feature modules with public barrels
-├── hooks/          # Custom React hooks (e.g. useMounted)
 ├── instrumentation-client.ts # Records App Router navigation type for Lenis
 ├── lib/content/    # Server-only MDX loaders and Zod schemas
 ├── testing/        # Shared Vitest + Testing Library helpers
