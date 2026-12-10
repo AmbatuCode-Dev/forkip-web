@@ -54,7 +54,10 @@ export function ArticleDetailView({
 
         <div className="flex max-w-180 flex-col gap-8">
           {article.segments.map((segment, index) => (
-            <div key={segment.text.slice(0, 48)} className="flex flex-col gap-8">
+            <div
+              key={segment.text.slice(0, 48)}
+              className="flex flex-col gap-8"
+            >
               <div className="text-base leading-7 text-body sm:text-lg sm:leading-8">
                 {segment.content}
               </div>

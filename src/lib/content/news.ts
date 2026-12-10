@@ -24,8 +24,10 @@ function splitBodySegments(body: string): readonly string[] {
 }
 
 function toNewsPost(file: ContentFile): NewsPostContent {
-  const { data, body } =
-    readFrontmatterAndBody<NewsPostFrontmatter>(file, newsPostContentSchema);
+  const { data, body } = readFrontmatterAndBody<NewsPostFrontmatter>(
+    file,
+    newsPostContentSchema,
+  );
   return { ...data, segments: splitBodySegments(body) };
 }
 
