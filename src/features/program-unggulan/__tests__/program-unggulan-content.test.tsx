@@ -80,6 +80,25 @@ describe("ProgramUnggulanContent", () => {
       expect(
         within(article as HTMLElement).getByText(card.excerpt),
       ).toBeInTheDocument();
+      const img = within(article as HTMLElement).getByRole("img");
+      if (card.image) {
+        expect(img).toHaveAttribute("alt", `Foto ${card.photoLabel}`);
+        expect(img).toHaveAttribute(
+          "src",
+          expect.stringContaining(
+            card.image.slice(card.image.lastIndexOf("/") + 1),
+          ),
+        );
+      } else {
+        expect(img).toHaveAttribute(
+          "alt",
+          `Foto ${card.photoLabel} (placeholder)`,
+        );
+        expect(img).toHaveAttribute(
+          "src",
+          expect.stringContaining("placehold.co"),
+        );
+      }
     }
   });
 

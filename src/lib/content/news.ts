@@ -12,8 +12,14 @@ import { newsPostContentSchema } from "./schemas";
 
 const newsFiles = newsSlugs.map((slug) => newsSlugToFile(slug));
 
-/** Frontmatter shape before the loader derives body segments. */
-type NewsPostFrontmatter = Omit<NewsPostContent, "segments">;
+/** Frontmatter shape before the loader derives segments and normalizes images. */
+type NewsPostFrontmatter = Omit<
+  NewsPostContent,
+  "segments" | "images" | "photoCount"
+> & {
+  readonly photoCount?: number;
+  readonly images?: readonly string[];
+};
 
 /** Splits an MDX body source into plain-text segments on blank lines. */
 function splitBodySegments(body: string): readonly string[] {
@@ -28,7 +34,13 @@ function toNewsPost(file: ContentFile): NewsPostContent {
     file,
     newsPostContentSchema,
   );
-  return { ...data, segments: splitBodySegments(body) };
+  const images = data.images ?? [];
+  return {
+    ...data,
+    images,
+    photoCount: data.images ? data.images.length : (data.photoCount ?? 0),
+    segments: splitBodySegments(body),
+  };
 }
 
 export async function getNewsPosts(): Promise<readonly NewsPostContent[]> {

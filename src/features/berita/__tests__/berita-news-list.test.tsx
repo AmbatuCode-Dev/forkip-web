@@ -37,7 +37,7 @@ function expectPlaceholder(label: string) {
 describe("BeritaNewsList", () => {
   it("keeps the five posts on two pages", () => {
     expect(posts).toHaveLength(5);
-    expect(posts.map((post) => post.photoCount)).toEqual([1, 4, 3, 4, 4]);
+    expect(posts.map((post) => post.photoCount)).toEqual([4, 4, 3, 6, 5]);
     expect(totalNewsPages(posts)).toBe(2);
     expect(getNewsPage(posts, 1).map((post) => post.slug)).toEqual([
       "explore-kipk-2026",
@@ -69,11 +69,17 @@ describe("BeritaNewsList", () => {
     ).toBeInTheDocument();
     expect(screen.getAllByText(/Diupload pada:/)).toHaveLength(2);
 
-    expectPlaceholder("Dokumentasi sosialisasi Explore KIPK 2026.");
+    expect(
+      screen.getByRole("img", {
+        name: "Foto Dokumentasi sosialisasi Explore KIPK 2026.",
+      }),
+    ).toBeInTheDocument();
     expectPlaceholder("Dokumentasi Pelatihan Divisi KIF 2026.");
-    expectPlaceholder(
-      "Dokumentasi buka puasa bersama mahasiswa KIP Kuliah UNJ.",
-    );
+    expect(
+      screen.getByRole("img", {
+        name: "Foto Dokumentasi buka puasa bersama mahasiswa KIP Kuliah UNJ.",
+      }),
+    ).toBeInTheDocument();
     expect(screen.getAllByRole("img")).toHaveLength(3);
 
     expect(
@@ -103,7 +109,7 @@ describe("BeritaNewsList", () => {
     expect(card).toHaveAttribute("href", "/berita/busamakip");
     expect(
       within(card).getByRole("img", {
-        name: "Foto Dokumentasi buka puasa bersama mahasiswa KIP Kuliah UNJ. (placeholder)",
+        name: "Foto Dokumentasi buka puasa bersama mahasiswa KIP Kuliah UNJ.",
       }),
     ).toBeInTheDocument();
     expect(within(card).queryAllByRole("button")).toHaveLength(0);
@@ -136,10 +142,14 @@ describe("BeritaNewsList", () => {
     expect(screen.getByText("Diupload pada: 8 April 2026")).toBeInTheDocument();
     expect(screen.getAllByText(/Diupload pada:/)).toHaveLength(1);
 
-    expectPlaceholder(
-      "Dokumentasi verifikasi berkas KIP Kuliah jalur SNBP 2026.",
-    );
-    expectPlaceholder("Dokumentasi Gelar KIPK 2026.");
+    expect(
+      screen.getByRole("img", {
+        name: "Foto Dokumentasi verifikasi berkas KIP Kuliah jalur SNBP 2026.",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: "Foto Dokumentasi Gelar KIPK 2026." }),
+    ).toBeInTheDocument();
     expect(screen.getAllByRole("img")).toHaveLength(2);
 
     expect(

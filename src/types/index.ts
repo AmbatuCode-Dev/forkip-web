@@ -82,6 +82,8 @@ export interface ProgramCardContent {
   readonly excerpt: string;
   readonly cta: string;
   readonly photoLabel: string;
+  /** Local photo path; when present it replaces the placeholder tile. */
+  readonly image?: string;
   readonly ctaHref?: string;
 }
 
@@ -90,7 +92,10 @@ export interface NewsPostContent {
   readonly slug: string;
   readonly title: string;
   readonly uploadedLabel?: string;
+  /** Derived by the loader: images.length when mapped, else frontmatter photoCount. */
   readonly photoCount: number;
+  /** Normalized by the loader; empty for posts still on photoCount placeholders. */
+  readonly images: readonly string[];
   readonly page: number;
   readonly gallery?: {
     readonly badge?: string;

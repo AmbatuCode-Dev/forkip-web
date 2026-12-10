@@ -80,24 +80,31 @@ export const programCardContentSchema = z.strictObject({
   excerpt: z.string(),
   cta: z.string(),
   photoLabel: z.string(),
+  image: z.string().optional(),
   ctaHref: z.string().optional(),
 });
 
-export const newsPostContentSchema = z.strictObject({
-  order: z.number().int(),
-  slug: z.string(),
-  title: z.string(),
-  uploadedLabel: z.string().optional(),
-  photoCount: z.number().int(),
-  page: z.number().int(),
-  gallery: z
-    .strictObject({
-      badge: z.string().optional(),
-      caption: z.string(),
-    })
-    .optional(),
-  summary: z.string(),
-});
+export const newsPostContentSchema = z
+  .strictObject({
+    order: z.number().int(),
+    slug: z.string(),
+    title: z.string(),
+    uploadedLabel: z.string().optional(),
+    photoCount: z.number().int().optional(),
+    images: z.array(z.string()).min(1).readonly().optional(),
+    page: z.number().int(),
+    gallery: z
+      .strictObject({
+        badge: z.string().optional(),
+        caption: z.string(),
+      })
+      .optional(),
+    summary: z.string(),
+  })
+  .refine(
+    (post) => (post.images === undefined) !== (post.photoCount === undefined),
+    { message: "Exactly one of images or photoCount is required." },
+  );
 
 export const homeBeritaContentSchema = z.strictObject({
   title: z.string(),

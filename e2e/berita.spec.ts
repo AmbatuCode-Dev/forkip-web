@@ -25,7 +25,7 @@ test.describe("Berita page", () => {
     ).toBeVisible();
     await expect(
       explore.getByRole("img", {
-        name: "Foto Dokumentasi sosialisasi Explore KIPK 2026. (placeholder)",
+        name: "Foto Dokumentasi sosialisasi Explore KIPK 2026.",
       }),
     ).toBeVisible();
 
@@ -48,7 +48,7 @@ test.describe("Berita page", () => {
     await expect(busamakip.getByText(/Diupload pada:/)).toHaveCount(0);
     await expect(
       busamakip.getByRole("img", {
-        name: "Foto Dokumentasi buka puasa bersama mahasiswa KIP Kuliah UNJ. (placeholder)",
+        name: "Foto Dokumentasi buka puasa bersama mahasiswa KIP Kuliah UNJ.",
       }),
     ).toBeVisible();
 
@@ -91,7 +91,7 @@ test.describe("Berita page", () => {
     await expect(snbp.getByText("Diupload pada: 8 April 2026")).toBeVisible();
     await expect(
       snbp.getByRole("img", {
-        name: "Foto Dokumentasi verifikasi berkas KIP Kuliah jalur SNBP 2026. (placeholder)",
+        name: "Foto Dokumentasi verifikasi berkas KIP Kuliah jalur SNBP 2026.",
       }),
     ).toBeVisible();
     await expect(
@@ -103,7 +103,7 @@ test.describe("Berita page", () => {
     await expect(gelar.getByText(/Diupload pada:/)).toHaveCount(0);
     await expect(
       gelar.getByRole("img", {
-        name: "Foto Dokumentasi Gelar KIPK 2026. (placeholder)",
+        name: "Foto Dokumentasi Gelar KIPK 2026.",
       }),
     ).toBeVisible();
     await expect(page.getByText(/Menyusul/)).toHaveCount(0);

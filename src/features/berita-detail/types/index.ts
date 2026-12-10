@@ -13,8 +13,10 @@ export interface ArticleSegment {
 }
 
 export interface ArticleMedia {
-  /** PlaceholdImage label baked into the ?text= URL and exposed via alt. */
+  /** Placeholder label (baked into the ?text= URL); also the real photo's alt basis. */
   readonly label: string;
+  /** Local photo path; when present it replaces the placeholder tile. */
+  readonly image?: string;
   /** Dark stage badge, e.g. "01 / 04 · Dokumentasi". */
   readonly badge: string;
   /** Caption line below the media stage. */
@@ -27,6 +29,8 @@ export interface ArticleFigure {
   readonly position: number;
   /** Badge text, e.g. "02 / 04 · Dokumentasi". */
   readonly badge: string;
+  /** Local photo path; when present it replaces the placeholder tile. */
+  readonly image?: string;
 }
 
 export interface ArticleDetailContent {

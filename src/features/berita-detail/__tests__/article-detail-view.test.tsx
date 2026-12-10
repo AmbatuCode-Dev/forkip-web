@@ -64,15 +64,22 @@ describe("ArticleDetailView", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders the single-photo hero with fallback badge and supplied caption", async () => {
+  it("renders the real hero photo with fallback badge and supplied caption", async () => {
     await renderArticle("explore-kipk-2026");
 
-    expect(screen.getByTestId("article-hero-media")).toBeInTheDocument();
-    expect(screen.getByText("01 / 01 · Foto")).toBeInTheDocument();
+    const hero = screen.getByTestId("article-hero-media");
+    expect(hero).toBeInTheDocument();
+    const heroImg = within(hero).getByRole("img", { name: "Foto utama" });
+    expect(heroImg).toHaveAttribute(
+      "src",
+      expect.stringContaining("explore-kipk-01.webp"),
+    );
+    expect(screen.getByText("01 / 04 · Foto")).toBeInTheDocument();
     expect(
       screen.getByText("Dokumentasi sosialisasi Explore KIPK 2026."),
     ).toBeInTheDocument();
-    expect(screen.queryByTestId("article-figure-2")).not.toBeInTheDocument();
+    expect(screen.getByTestId("article-figure-2")).toBeInTheDocument();
+    expect(screen.getByTestId("article-figure-4")).toBeInTheDocument();
   });
 
   it("renders every supplied segment and one figure per extra photo", async () => {
@@ -95,6 +102,12 @@ describe("ArticleDetailView", () => {
     expect(screen.getByTestId("article-figure-4")).toBeInTheDocument();
     expect(screen.getByText("02 / 04 · Foto")).toBeInTheDocument();
     expect(screen.getByText("04 / 04 · Foto")).toBeInTheDocument();
+    // Pelatihan has no mapped images: figures fall back to the placeholder.
+    expect(
+      within(screen.getByTestId("article-figure-2")).getByRole("img", {
+        name: "Foto Dokumentasi (placeholder)",
+      }),
+    ).toBeInTheDocument();
   });
 
   it("omits the date but still shows the read time for pending posts", async () => {
@@ -123,11 +136,12 @@ describe("ArticleDetailView", () => {
       screen.getByRole("heading", { level: 1, name: "Gelar KIPK" }),
     ).toBeInTheDocument();
     expect(screen.getByTestId("article-hero-media")).toBeInTheDocument();
-    expect(screen.getByText("01 / 04 · Foto")).toBeInTheDocument();
+    expect(screen.getByText("01 / 05 · Foto")).toBeInTheDocument();
     expect(
       screen.getByText("Dokumentasi Gelar KIPK 2026."),
     ).toBeInTheDocument();
     expect(screen.getByTestId("article-figure-4")).toBeInTheDocument();
+    expect(screen.getByTestId("article-figure-5")).toBeInTheDocument();
     expect(screen.queryByText(/Menyusul/)).not.toBeInTheDocument();
   });
 
@@ -142,5 +156,7 @@ describe("ArticleDetailView", () => {
     expect(
       screen.getByText(/8 April 2026 · \d+ menit baca/),
     ).toBeInTheDocument();
+    expect(screen.getByText("01 / 06 · Foto")).toBeInTheDocument();
+    expect(screen.getByTestId("article-figure-6")).toBeInTheDocument();
   });
 });
