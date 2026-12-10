@@ -1,12 +1,18 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { ProgramKerjaView } from "@/features/program-kerja";
-import { cleanup, render, screen, within } from "@/testing/test-utils";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@/testing/test-utils";
 import { programKerjaItems } from "../../data";
 
 afterEach(cleanup);
 
 describe("ProgramKerjaView", () => {
-  it("renders hero and the AD/ART PDF file row without a placeholder link", () => {
+  it("renders hero and the AD/ART PDF file row as a collapsed toggle without a placeholder link", () => {
     render(<ProgramKerjaView />);
 
     expect(
@@ -28,6 +34,50 @@ describe("ProgramKerjaView", () => {
       screen.queryByRole("link", {
         name: "AD ART FORUM KIP-KULIAH UNJ.pdf",
       }),
+    ).toBeNull();
+  });
+
+  it("toggles the AD/ART Drive preview inline on click and collapse", () => {
+    render(<ProgramKerjaView />);
+
+    const toggle = screen.getByRole("button", {
+      name: /AD ART FORUM KIP-KULIAH UNJ\.pdf/,
+    });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByTitle("AD ART FORUM KIP-KULIAH UNJ")).toBeNull();
+
+    fireEvent.click(toggle);
+
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    const controlsId = toggle.getAttribute("aria-controls");
+    expect(controlsId).toBeTruthy();
+    const preview = screen.getByTitle("AD ART FORUM KIP-KULIAH UNJ");
+    expect(preview).toHaveAttribute(
+      "src",
+      "https://drive.google.com/file/d/1R0vSwLfjwvyA-VWrbkH4tshif8avFZyx/preview",
+    );
+    expect(document.getElementById(controlsId ?? "")).toContainElement(
+      preview,
+    );
+    expect(
+      screen.getByRole("link", { name: "Buka di Google Drive" }),
+    ).toHaveAttribute(
+      "href",
+      "https://drive.google.com/file/d/1R0vSwLfjwvyA-VWrbkH4tshif8avFZyx/view",
+    );
+    expect(
+      screen.getByRole("link", { name: "Buka di Google Drive" }),
+    ).toHaveAttribute("target", "_blank");
+    expect(
+      screen.getByRole("link", { name: "Buka di Google Drive" }),
+    ).toHaveAttribute("rel", "noreferrer noopener");
+
+    fireEvent.click(toggle);
+
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByTitle("AD ART FORUM KIP-KULIAH UNJ")).toBeNull();
+    expect(
+      screen.queryByRole("link", { name: "Buka di Google Drive" }),
     ).toBeNull();
   });
 

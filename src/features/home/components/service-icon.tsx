@@ -1,6 +1,5 @@
 import type { IconComponent } from "@coolicons/react";
 import {
-  Archive,
   Atm,
   ChatHelp,
   HandKey,
@@ -19,7 +18,6 @@ const ICONS: Record<ServiceIcon, IconComponent> = {
   wallet: Wallet,
   verification: ShieldCheck,
   withdrawal: Atm,
-  archive: Archive,
 };
 
 /**
