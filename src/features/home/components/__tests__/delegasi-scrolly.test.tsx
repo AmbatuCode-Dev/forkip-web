@@ -48,6 +48,7 @@ const faculties: readonly FacultyRecord[] = [
 ];
 
 type ScrollTriggerVars = {
+  start: string;
   end: () => string;
   pin: Element;
   onRefresh: (self: { start: number; end: number }) => void;
@@ -190,6 +191,9 @@ describe("DelegasiScrolly", () => {
 
     const trigger = triggerVars();
     expect(trigger.end()).toBe(`+=${window.innerHeight * 3.5}`);
+    // Pinned 72px below the viewport top: the sticky header reserves the
+    // first 72px, so the stage starts underneath it instead of under it.
+    expect(trigger.start).toBe("top 72px");
     expect(trigger.pin).toBe(root.firstElementChild);
 
     act(() => trigger.onRefresh({ start: 120, end: 1560 }));
@@ -241,6 +245,59 @@ describe("DelegasiScrolly", () => {
 
     view.unmount();
     expect(engine.medias[0].revert).toHaveBeenCalled();
+  });
+
+  it("skips the pin and unclips the stage when the content overflows the available height", () => {
+    // Layout that cannot fit: the grid bottom sits far below the title
+    // while the viewport offers only 300px minus the 72px header.
+    const rect = (top: number, bottom: number, width = 100): DOMRect =>
+      ({
+        x: 0,
+        y: top,
+        top,
+        bottom,
+        left: 0,
+        right: width,
+        width,
+        height: bottom - top,
+        toJSON: () => ({}),
+      }) as DOMRect;
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(
+      function (this: HTMLElement) {
+        if (this.getAttribute?.("data-testid") === "delegasi-title") {
+          return rect(0, 20);
+        }
+        if (this.querySelector?.("[data-scrap-anchor]")) {
+          return rect(0, 1000, 800);
+        }
+        return rect(0, 0);
+      },
+    );
+    const realHeight = window.innerHeight;
+    Object.defineProperty(window, "innerHeight", {
+      configurable: true,
+      value: 300,
+    });
+
+    const view = renderWithProviders(<DelegasiScrolly faculties={faculties} />);
+    Object.defineProperty(window, "innerHeight", {
+      configurable: true,
+      value: realHeight,
+    });
+    vi.restoreAllMocks();
+
+    const root = view.getByTestId("delegasi-scrolly");
+    expect(view.getByTestId("delegasi-logo")).toHaveAttribute(
+      "data-state",
+      "complete",
+    );
+    expect(engine.contexts).toHaveLength(0);
+    expect(engine.timelines).toHaveLength(0);
+    expect(root).not.toHaveAttribute("data-scroll-end");
+    // Unpinned fallback: the stage grows to its content instead of
+    // keeping the fixed available height with clipped overflow.
+    expect(root.firstElementChild).toHaveClass("lg:h-auto");
+    expect(root.firstElementChild).toHaveClass("lg:overflow-visible");
   });
 
   it("stays in the static fallback without matchMedia (jsdom)", () => {

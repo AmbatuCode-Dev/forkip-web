@@ -1,4 +1,49 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
+
+/**
+ * Delegasi elements that must sit fully inside the viewport while the
+ * stage is pinned, below the sticky header. `core` violations cover the
+ * title block and logo (valid mid-reveal, while later scraps are still
+ * travelling in from off-screen); `all` also covers every desktop scrap.
+ */
+async function delegasiViewportViolations(page: Page) {
+  return page.evaluate(() => {
+    const violations: string[] = [];
+    const headerBottom =
+      document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const check = (label: string, el: Element | null) => {
+      if (!el) {
+        violations.push(`${label}: missing`);
+        return;
+      }
+      const r = el.getBoundingClientRect();
+      if (r.top < headerBottom - 1) {
+        violations.push(
+          `${label}: top ${r.top} < header bottom ${headerBottom}`,
+        );
+      }
+      if (r.bottom > vh + 1) {
+        violations.push(`${label}: bottom ${r.bottom} > viewport ${vh}`);
+      }
+      if (r.left < -1) {
+        violations.push(`${label}: left ${r.left} < 0`);
+      }
+      if (r.right > vw + 1) {
+        violations.push(`${label}: right ${r.right} > viewport ${vw}`);
+      }
+    };
+    check("title", document.querySelector('[data-testid="delegasi-title"]'));
+    check("logo", document.querySelector('[data-testid="delegasi-logo"]'));
+    const core = [...violations];
+    const scraps = document.querySelectorAll("[data-scrap-anchor]");
+    scraps.forEach((el) => {
+      check(el.getAttribute("data-scrap-anchor") ?? "scrap", el);
+    });
+    return { core, all: violations, scrapCount: scraps.length };
+  });
+}
 
 test.describe("Beranda", () => {
   test("loads with header, hero H1, and footer visible", async ({ page }) => {
@@ -131,6 +176,27 @@ test.describe("Beranda", () => {
       })
       .toBe(true);
 
+    // Mid-reveal the title block and logo already sit fully inside the
+    // viewport below the sticky header (later scraps are still travelling
+    // in from off-screen, so they are only checked at the pin's end).
+    await expect
+      .poll(async () => (await delegasiViewportViolations(page)).core)
+      .toEqual([]);
+
+    // At the end of the pin every scrap has slid in: the title block, all
+    // eight faculty scraps (including the bottom FIP/FISH rows) and the
+    // logo must all be inside the viewport while still pinned.
+    await scrollTo(1);
+    await expect
+      .poll(
+        async () => {
+          const { all, scrapCount } = await delegasiViewportViolations(page);
+          return scrapCount === 8 ? all : [`scraps:${scrapCount}`];
+        },
+        { timeout: 10_000 },
+      )
+      .toEqual([]);
+
     await scrollTo(1.02);
     await expect(logo).toHaveAttribute("data-state", "complete");
 
@@ -149,6 +215,53 @@ test.describe("Beranda", () => {
         return mid !== null && endCode !== null && mid !== endCode;
       })
       .toBe(true);
+  });
+
+  test("keeps the Delegasi stage inside the viewport on a short desktop viewport", async ({
+    page,
+  }) => {
+    // 1024x600 CSS px: the narrowest lg width at a height below the
+    // stage's natural (uncompacted) floor. The compact sizing must make
+    // the whole composition fit below the 72px sticky header, pinned.
+    await page.setViewportSize({ width: 1024, height: 600 });
+    await page.goto("/");
+
+    const scrolly = page.getByTestId("delegasi-scrolly");
+    await expect(scrolly).toHaveAttribute("data-scroll-end", /\d/);
+    await expect(page.locator(".pin-spacer")).toHaveCount(1);
+
+    const { start, end } = await scrolly.evaluate((el) => {
+      const node = el as HTMLElement;
+      return {
+        start: Number(node.dataset.scrollStart),
+        end: Number(node.dataset.scrollEnd),
+      };
+    });
+    expect(end).toBeGreaterThan(start);
+
+    const scrollTo = (fraction: number) =>
+      page.evaluate(
+        ({ start, end, part }) =>
+          window.scrollTo(0, start + (end - start) * part),
+        { start, end, part: fraction },
+      );
+
+    await scrollTo(0.5);
+    await expect(page.getByTestId("delegasi-title")).toBeVisible();
+    await expect
+      .poll(async () => (await delegasiViewportViolations(page)).core)
+      .toEqual([]);
+
+    await scrollTo(1);
+    await expect
+      .poll(
+        async () => {
+          const { all, scrapCount } = await delegasiViewportViolations(page);
+          return scrapCount === 8 ? all : [`scraps:${scrapCount}`];
+        },
+        { timeout: 10_000 },
+      )
+      .toEqual([]);
   });
 
   test("renders the main sections in order", async ({ page }) => {
