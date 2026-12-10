@@ -17,6 +17,8 @@ All public prose and records live in `content/` as MDX files. There is no CMS: e
 
 Each file starts with a `---` fenced YAML block; keys are double-quoted. Text after the closing fence is an optional MDX body.
 
+For `berita/*.mdx`, the body is the article text (paragraphs separated by blank lines) and the frontmatter `summary` duplicates the lead paragraph for cards and teasers — keep the two in sync when editing the lead.
+
 ```yaml
 ---
 "order": 1

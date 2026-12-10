@@ -4,7 +4,7 @@ import { photoAlt } from "@/components/ui/placehold-image";
 import type { ArticleFigure } from "../types";
 
 /**
- * Inline documentation figure between body paragraphs (spec §A): a media
+ * Inline documentation figure between body segments (spec §A): a media
  * tile with a dark badge caption ("02 / 04 · Dokumentasi"). Real photos
  * render via next/image in the placeholder's box; the label is baked into
  * the placehold.co ?text= URL and exposed via alt in both cases.

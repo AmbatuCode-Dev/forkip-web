@@ -99,7 +99,7 @@ export const newsPostContentSchema = z
         caption: z.string(),
       })
       .optional(),
-    paragraphs: z.array(z.string()).readonly(),
+    summary: z.string(),
   })
   .refine(
     (post) => (post.images === undefined) !== (post.photoCount === undefined),

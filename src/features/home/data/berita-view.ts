@@ -32,9 +32,9 @@ export interface BeritaSectionContent {
   readonly ctaHref: string;
 }
 
-/** The lead paragraph is the card summary for features and teasers. */
+/** The frontmatter summary duplicates the lead paragraph for cards/teasers. */
 function summaryOf(post: NewsPostContent): string {
-  return post.paragraphs[0] ?? "";
+  return post.summary;
 }
 
 function toFeature(post: NewsPostContent): BeritaFeature {

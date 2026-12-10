@@ -1,6 +1,6 @@
 # forkip-web
 
-The public web presence for forkip-web: a home page and twelve content routes rendered with Next.js App Router.
+The public web presence for forkip-web: a home page and eleven content routes rendered with Next.js App Router.
 
 ## Language
 
@@ -23,3 +23,11 @@ _Avoid_: site content, source copy
 **Site content**:
 Public prose and structured records shown on the site, excluding code, config and UI labels.
 _Avoid_: copy, data
+
+**Arsip Data**:
+Koleksi arsip internal organisasi dengan akses terbatas, bukan fitur publik situs ini.
+_Avoid_: arsip publik
+
+**AD/ART**:
+Anggaran Dasar dan Anggaran Rumah Tangga, dokumen tata kelola utama organisasi yang diterbitkan untuk publik.
+_Avoid_: PDF AD ART

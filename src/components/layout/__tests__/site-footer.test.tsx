@@ -35,7 +35,6 @@ const navigation: NavigationContent = {
       label: "Pengunduran Diri KIPK",
       footerLabel: "Form Pengunduran diri dari KIPK",
     },
-    "/arsip-data": { label: "Arsip Data Tiap Divisi" },
     "/berita": { label: "Berita" },
     "/program-kerja": { label: "Program Kerja" },
     "/non-program-kerja": { label: "Non Program Kerja" },
@@ -60,7 +59,6 @@ const navigation: NavigationContent = {
       "/non-program-kerja",
       "/rekrutmen",
       "/pengunduran-diri",
-      "/arsip-data",
     ],
   },
 };
@@ -102,9 +100,6 @@ describe("SiteFooter", () => {
     expect(
       screen.getByRole("link", { name: "Donat dan Hibah" }),
     ).toHaveAttribute("href", "/donat-dan-hibah");
-    expect(
-      screen.getByRole("link", { name: "Arsip Data Tiap Divisi" }),
-    ).toHaveAttribute("href", "/arsip-data");
     expect(screen.getByRole("link", { name: "Program Kerja" })).toHaveAttribute(
       "href",
       "/program-kerja",

@@ -6,25 +6,40 @@ import {
   isNewsSlug,
   newsSlugs,
   newsSlugToFile,
-  readFrontmatter,
+  readFrontmatterAndBody,
 } from "./read-mdx";
 import { newsPostContentSchema } from "./schemas";
 
 const newsFiles = newsSlugs.map((slug) => newsSlugToFile(slug));
 
-/** Frontmatter shape before the loader normalizes images/photoCount. */
-type NewsPostFrontmatter = Omit<NewsPostContent, "images" | "photoCount"> & {
+/** Frontmatter shape before the loader derives segments and normalizes images. */
+type NewsPostFrontmatter = Omit<
+  NewsPostContent,
+  "segments" | "images" | "photoCount"
+> & {
   readonly photoCount?: number;
   readonly images?: readonly string[];
 };
 
+/** Splits an MDX body source into plain-text segments on blank lines. */
+function splitBodySegments(body: string): readonly string[] {
+  return body
+    .split(/\n\s*\n/)
+    .map((segment) => segment.trim())
+    .filter((segment) => segment.length > 0);
+}
+
 function toNewsPost(file: ContentFile): NewsPostContent {
-  const raw = readFrontmatter<NewsPostFrontmatter>(file, newsPostContentSchema);
-  const images = raw.images ?? [];
+  const { data, body } = readFrontmatterAndBody<NewsPostFrontmatter>(
+    file,
+    newsPostContentSchema,
+  );
+  const images = data.images ?? [];
   return {
-    ...raw,
+    ...data,
     images,
-    photoCount: raw.images ? raw.images.length : (raw.photoCount ?? 0),
+    photoCount: data.images ? data.images.length : (data.photoCount ?? 0),
+    segments: splitBodySegments(body),
   };
 }
 

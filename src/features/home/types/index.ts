@@ -16,16 +16,14 @@ export type ServiceDivisionTag =
   | "BKK"
   | "Advokasi"
   | "Pengumuman"
-  | "KIP"
-  | "Arsip";
+  | "KIP";
 
 export type ServiceIcon =
   | "question"
   | "rental"
   | "wallet"
   | "verification"
-  | "withdrawal"
-  | "archive";
+  | "withdrawal";
 
 export interface Service {
   division: ServiceDivisionTag;

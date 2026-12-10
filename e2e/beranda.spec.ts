@@ -251,10 +251,10 @@ test.describe("Beranda", () => {
     await page.goto("/non-existent-route");
 
     await expect(
-      page.getByRole("heading", { name: "Page not found" }),
+      page.getByRole("heading", { name: "Halaman Tidak Ditemukan" }),
     ).toBeVisible();
 
-    const backLink = page.getByRole("link", { name: "Back to home" });
+    const backLink = page.getByRole("link", { name: "Kembali ke Beranda" });
     await expect(backLink).toBeVisible();
     await backLink.click();
 
