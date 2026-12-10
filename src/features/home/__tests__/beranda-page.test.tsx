@@ -280,12 +280,10 @@ describe("BerandaPage", () => {
     const postBySlug = new Map(posts.map((post) => [post.slug, post]));
 
     expect(view.feature?.summary).toBe(
-      postBySlug.get(berita.featureSlug)?.paragraphs[0],
+      postBySlug.get(berita.featureSlug)?.summary,
     );
     expect(view.teasers.map((teaser) => teaser.summary)).toEqual(
-      berita.teaserSlugs.map(
-        (slug) => postBySlug.get(slug)?.paragraphs[0] ?? "",
-      ),
+      berita.teaserSlugs.map((slug) => postBySlug.get(slug)?.summary ?? ""),
     );
     expect(view.marqueeItems.map((item) => item.label)).toEqual(
       posts.map((post) => post.title),

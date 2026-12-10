@@ -20,8 +20,8 @@ describe("getArticleDetail", () => {
     expect(explore?.uploadedLabel).toBe("18 Februari 2026");
     expect(explore?.author).toBe("Humas Forkip UNJ");
     expect(explore?.readTimeLabel).toMatch(/^\d+ menit baca$/);
-    expect(explore?.subtitle).toBe(explore?.paragraphs[0]);
-    expect(explore?.paragraphs[0]).toContain(
+    expect(explore?.subtitle).toBe(explore?.segments[0].text);
+    expect(explore?.segments[0].text).toContain(
       "Pada 12 Februari 2026, FORKIP UNJ menyelenggarakan Explore KIPK 2026",
     );
     expect(explore?.heroMedia).not.toBeNull();
@@ -60,7 +60,7 @@ describe("getArticleDetail", () => {
       "Dokumentasi buka puasa bersama mahasiswa KIP Kuliah UNJ.",
     );
     expect(busamakip?.figures).toHaveLength(2);
-    expect(busamakip?.paragraphs[0]).toContain(
+    expect(busamakip?.segments[0].text).toContain(
       "Pada 5 Maret 2026, FORKIP UNJ menggelar BUSAMAKIP",
     );
 
@@ -68,7 +68,7 @@ describe("getArticleDetail", () => {
     expect(gelar?.heroMedia?.badge).toBe("01 / 04 · Foto");
     expect(gelar?.heroMedia?.caption).toBe("Dokumentasi Gelar KIPK 2026.");
     expect(gelar?.figures).toHaveLength(3);
-    expect(gelar?.paragraphs[0]).toContain(
+    expect(gelar?.segments[0].text).toContain(
       "Pada 4 April 2026, FORKIP UNJ menyelenggarakan Gelar KIPK",
     );
   });
@@ -80,7 +80,7 @@ describe("getArticleDetail", () => {
       "Dokumentasi verifikasi berkas KIP Kuliah jalur SNBP 2026.",
     );
     expect(snbp?.figures).toHaveLength(3);
-    expect(snbp?.paragraphs[0]).toContain("6–10 April 2026");
+    expect(snbp?.segments[0].text).toContain("6–10 April 2026");
   });
 
   it("returns undefined for unknown slugs (page → notFound)", async () => {

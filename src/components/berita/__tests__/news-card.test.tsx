@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen } from "@/testing/test-utils";
 
 afterEach(cleanup);
 
-const PARAGRAPHS = [
+const SEGMENTS = [
   "Pada tanggal 12 Februari 2026, Explore KIPK 2026 merupakan program sosialisasi yang diselenggarakan oleh FORUM KIP-K UNJ.",
   "Melaui kegiatan ini, FORUM KIP-K UNJ memberikan penjelasan mengenai mekanisme perpanjangan, penyiaran, alur seleksi, serta manfaat yang diperoleh.",
 ];
@@ -16,7 +16,7 @@ describe("NewsCard", () => {
         dateLabel="Rabu, 18 Februari 2026"
         photoCount={8}
         title="Explore KIPK 2026"
-        paragraphs={PARAGRAPHS}
+        segments={SEGMENTS}
       />,
     );
 
@@ -27,7 +27,7 @@ describe("NewsCard", () => {
       screen.getByText(/Diupload pada: Rabu, 18 Februari 2026/),
     ).toBeInTheDocument();
     expect(screen.getByText("8 Foto")).toBeInTheDocument();
-    expect(screen.getByText(PARAGRAPHS[0])).toBeInTheDocument();
+    expect(screen.getByText(SEGMENTS[0])).toBeInTheDocument();
   });
 
   it("renders the optional tag pill", () => {
@@ -36,7 +36,7 @@ describe("NewsCard", () => {
         dateLabel="Rabu, 18 Februari 2026"
         photoCount={8}
         title="Explore KIPK 2026"
-        paragraphs={PARAGRAPHS}
+        segments={SEGMENTS}
         tag="Selesai dilaksanakan & sosialisasi program KIP-K UNJ"
       />,
     );
@@ -52,7 +52,7 @@ describe("NewsCard", () => {
         dateLabel="Rabu, 18 Februari 2026"
         photoCount={4}
         title="Gelar KIPK"
-        paragraphs={PARAGRAPHS}
+        segments={SEGMENTS}
       />,
     );
 
@@ -70,7 +70,7 @@ describe("NewsCard", () => {
         dateLabel="Rabu, 18 Februari 2026"
         photoCount={8}
         title="Explore KIPK 2026"
-        paragraphs={PARAGRAPHS}
+        segments={SEGMENTS}
         lead
         stageBadge="01 / 04 · Foto"
         caption="Suasana sosialisasi Explore KIPK 2026"
@@ -92,7 +92,7 @@ describe("NewsCard", () => {
         dateLabel="Rabu, 18 Februari 2026"
         photoCount={8}
         title="Explore KIPK 2026"
-        paragraphs={PARAGRAPHS}
+        segments={SEGMENTS}
         small
         stageBadge="01 / 04 · Foto"
         caption="Suasana sosialisasi"

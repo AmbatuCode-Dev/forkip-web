@@ -9,7 +9,7 @@ export async function getArticleDetail(
   slug: string,
 ): Promise<ArticleDetailContent | undefined> {
   const post = await getNewsPost(slug);
-  return post ? toArticleDetailContent(post) : undefined;
+  return post ? await toArticleDetailContent(post) : undefined;
 }
 
 /** Every post slug, for generateStaticParams (spec §A). */

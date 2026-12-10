@@ -7,7 +7,7 @@ import { ArticleInlineFigure } from "./article-inline-figure";
  * Article detail body (spec §A, frame 392:657): own breadcrumb + article
  * header (no PageHero), "Berita" tag pill, H1 52/60 ExtraBold, 20/30
  * subtitle, meta row, hero media block, 720px content column with
- * paragraphs interleaved by figures, and the "Kembali ke Berita" link.
+ * segments interleaved by figures, and the "Kembali ke Berita" link.
  * Presentational only — no "use client".
  */
 export function ArticleDetailView({
@@ -53,19 +53,19 @@ export function ArticleDetailView({
         ) : null}
 
         <div className="flex max-w-180 flex-col gap-8">
-          {article.paragraphs.map((paragraph, index) => (
-            <div key={paragraph.slice(0, 48)} className="flex flex-col gap-8">
-              <p className="text-base leading-7 text-body sm:text-lg sm:leading-8">
-                {paragraph}
-              </p>
+          {article.segments.map((segment, index) => (
+            <div key={segment.text.slice(0, 48)} className="flex flex-col gap-8">
+              <div className="text-base leading-7 text-body sm:text-lg sm:leading-8">
+                {segment.content}
+              </div>
               {article.figures[index] ? (
                 <ArticleInlineFigure figure={article.figures[index]} />
               ) : null}
             </div>
           ))}
-          {/* Posts can supply more photos than paragraphs; show the rest. */}
+          {/* Posts can supply more photos than segments; show the rest. */}
           {article.figures
-            .slice(Math.min(article.figures.length, article.paragraphs.length))
+            .slice(Math.min(article.figures.length, article.segments.length))
             .map((figure) => (
               <ArticleInlineFigure key={figure.position} figure={figure} />
             ))}

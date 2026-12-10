@@ -96,7 +96,7 @@ export const newsPostContentSchema = z.strictObject({
       caption: z.string(),
     })
     .optional(),
-  paragraphs: z.array(z.string()).readonly(),
+  summary: z.string(),
 });
 
 export const homeBeritaContentSchema = z.strictObject({

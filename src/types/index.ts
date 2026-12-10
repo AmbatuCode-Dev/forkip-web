@@ -96,7 +96,10 @@ export interface NewsPostContent {
     readonly badge?: string;
     readonly caption: string;
   };
-  readonly paragraphs: readonly string[];
+  /** Lead paragraph, duplicated in frontmatter for cards and teasers. */
+  readonly summary: string;
+  /** Plain-text body segments derived by the news loader from the MDX body. */
+  readonly segments: readonly string[];
 }
 
 export interface HomeBeritaContent {
