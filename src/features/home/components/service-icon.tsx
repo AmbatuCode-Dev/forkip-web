@@ -1,11 +1,5 @@
 import type { IconComponent } from "@coolicons/react";
-import {
-  Atm,
-  ChatHelp,
-  HandKey,
-  ShieldCheck,
-  Wallet,
-} from "@coolicons/react";
+import { Atm, ChatHelp, HandKey, ShieldCheck, Wallet } from "@coolicons/react";
 import type { ServiceIcon } from "../types";
 
 interface IconProps {

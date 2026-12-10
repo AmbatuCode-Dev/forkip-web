@@ -55,9 +55,7 @@ describe("NonProgramKerjaView", () => {
       "src",
       "https://drive.google.com/file/d/1R0vSwLfjwvyA-VWrbkH4tshif8avFZyx/preview",
     );
-    expect(document.getElementById(controlsId ?? "")).toContainElement(
-      preview,
-    );
+    expect(document.getElementById(controlsId ?? "")).toContainElement(preview);
     expect(
       screen.getByRole("link", { name: "Buka di Google Drive" }),
     ).toHaveAttribute(
