@@ -4,12 +4,6 @@ export interface PageHeroContent {
   readonly description: string;
 }
 
-export interface PdfFile {
-  readonly badge: string;
-  readonly name: string;
-  readonly href: string;
-}
-
 export interface NonProgramItem {
   readonly title: string;
   /** Label for NewsMediaPlaceholder (it renders "Foto {label}"). */

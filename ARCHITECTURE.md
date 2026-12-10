@@ -27,7 +27,6 @@ This document describes the structure, conventions, and tooling of `forkip-web`.
 │   └── protect-main.mjs           # Local pre-commit/pre-push main branch guard
 ├── src/
 │   ├── app/                       # Thin App Router routes, layouts, boundaries
-│   │   ├── arsip-data/page.tsx    # /arsip-data route
 │   │   ├── berita/page.tsx        # /berita route
 │   │   ├── berita/[slug]/page.tsx # /berita/[slug] article detail route
 │   │   ├── donat-dan-hibah/page.tsx # /donat-dan-hibah route
@@ -53,7 +52,6 @@ This document describes the structure, conventions, and tooling of `forkip-web`.
 │   ├── config/
 │   │   └── env.ts                 # Zod environment schema and parseEnv helper
 │   ├── features/
-│   │   ├── arsip-data/            # Archive directory feature
 │   │   ├── berita/                # News listing feature
 │   │   ├── berita-detail/         # Article detail feature
 │   │   ├── donat-dan-hibah/       # Donations & grants feature
@@ -113,7 +111,7 @@ Three complementary tools enforce this:
    - Route-level resilience is handled by `loading.tsx`, `not-found.tsx`, and `error.tsx`.
 
 2. **Features (`src/features/`)**
-   - Self-contained feature modules (`arsip-data`, `berita`, `berita-detail`, `donat-dan-hibah`, `home`, `non-program-kerja`, `pengumuman`, `pengunduran-diri`, `pertanyaan-pengaduan`, `penyewaan`, `program-kerja`, `program-unggulan`, `rekrutmen`) with `components/`, `data/`, `types/`, and a public barrel `index.ts`. The structure gate errors if `index.ts`, `components/`, or `types/` is missing, and warns when a feature has no `__tests__/`.
+   - Self-contained feature modules (`berita`, `berita-detail`, `donat-dan-hibah`, `home`, `non-program-kerja`, `pengumuman`, `pengunduran-diri`, `pertanyaan-pengaduan`, `penyewaan`, `program-kerja`, `program-unggulan`, `rekrutmen`) with `components/`, `data/`, `types/`, and a public barrel `index.ts`. The structure gate errors if `index.ts`, `components/`, or `types/` is missing, and warns when a feature has no `__tests__/`.
    - Other layers import features only through the public barrel (`@/features/home`), never via deep paths; Biome and dependency-cruiser block deep feature imports from `src/app/**` and between features. Cross-feature barrel imports remain allowed.
    - Features may import shared layers but never `@/app/*`.
 

@@ -77,7 +77,6 @@ describe("BerandaPage", () => {
       "/donat-dan-hibah",
       "/pengumuman",
       "/pengunduran-diri",
-      "/arsip-data",
     ]) {
       const link = screen
         .getAllByRole("link", { name: /Buka halaman/ })
