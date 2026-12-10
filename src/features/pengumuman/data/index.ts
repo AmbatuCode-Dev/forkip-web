@@ -27,10 +27,12 @@ export const pengumumanList: readonly Pengumuman[] = [
     ],
     note: "Note: Jika nama tidak tercantum di dalam surat, harap cek status KIPK di SIUKAT dengan melengkapi data SIUKAT terlebih dahulu.",
     buttons: [
-      // TODO: real narahubung WhatsApp link.
-      { label: "Narahubung KIF Forkip UNJ", variant: "outline", href: "#" },
-      // TODO: real verification-result letter URL.
-      { label: "Hasil Verif KIPK UNJ 2026", variant: "gold", href: "#" },
+      // TODO: intentional placeholder — routed to /404 until the real
+      // narahubung WhatsApp link is supplied.
+      { label: "Narahubung KIF Forkip UNJ", variant: "outline", href: "/404" },
+      // TODO: intentional placeholder — routed to /404 until the real
+      // verification-result letter URL is supplied.
+      { label: "Hasil Verif KIPK UNJ 2026", variant: "gold", href: "/404" },
     ],
   },
   {

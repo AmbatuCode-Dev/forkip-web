@@ -36,8 +36,8 @@ describe("PengumumanContent", () => {
     for (const button of eligible.buttons) {
       const link = screen.getByRole("link", { name: button.label });
       expect(link).toBeInTheDocument();
-      // Placeholder hrefs until real contact/document URLs are provided.
-      expect(link).toHaveAttribute("href", "#");
+      // Intentional placeholders routed to the global 404 page.
+      expect(link).toHaveAttribute("href", "/404");
     }
   });
 
