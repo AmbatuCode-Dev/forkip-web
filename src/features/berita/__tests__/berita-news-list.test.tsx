@@ -50,7 +50,7 @@ describe("BeritaNewsList", () => {
     ]);
   });
 
-  it("renders page 1 with supplied dates, image labels and paragraphs", () => {
+  it("renders page 1 with supplied dates, image labels and segments", () => {
     renderPage(1);
 
     for (const title of [

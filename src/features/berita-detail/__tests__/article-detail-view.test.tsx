@@ -4,7 +4,7 @@ import { getBeritaPosts } from "@/features/berita";
 import { renderWithProviders, screen, within } from "@/testing/test-utils";
 import type { NewsPostContent } from "@/types";
 import { ArticleDetailView } from "../components/article-detail-view";
-import { toArticleDetailContent } from "../data";
+import { getArticleDetail } from "../data/load-content";
 
 afterEach(cleanup);
 
@@ -22,15 +22,17 @@ function postBySlug(slug: string): NewsPostContent {
   return post;
 }
 
-function renderArticle(slug: string) {
-  renderWithProviders(
-    <ArticleDetailView article={toArticleDetailContent(postBySlug(slug))} />,
-  );
+async function renderArticle(slug: string) {
+  const article = await getArticleDetail(slug);
+  if (!article) {
+    throw new Error(`${slug} article missing from content`);
+  }
+  renderWithProviders(<ArticleDetailView article={article} />);
 }
 
 describe("ArticleDetailView", () => {
-  it("renders breadcrumb with Beranda, Berita, and the post title", () => {
-    renderArticle("explore-kipk-2026");
+  it("renders breadcrumb with Beranda, Berita, and the post title", async () => {
+    await renderArticle("explore-kipk-2026");
 
     const breadcrumb = screen.getByRole("navigation", {
       name: "Breadcrumb",
@@ -44,8 +46,8 @@ describe("ArticleDetailView", () => {
     expect(within(breadcrumb).getByText("Explore KIPK 2026")).toBeVisible();
   });
 
-  it("renders the Berita tag pill, H1, derived subtitle, and dated meta row", () => {
-    renderArticle("explore-kipk-2026");
+  it("renders the Berita tag pill, H1, derived subtitle, and dated meta row", async () => {
+    await renderArticle("explore-kipk-2026");
 
     const header = screen.getByTestId("article-header");
     expect(
@@ -55,15 +57,15 @@ describe("ArticleDetailView", () => {
       screen.getByRole("heading", { level: 1, name: "Explore KIPK 2026" }),
     ).toBeInTheDocument();
     const explore = postBySlug("explore-kipk-2026");
-    expect(within(header).getByText(explore.paragraphs[0])).toBeInTheDocument();
+    expect(within(header).getByText(explore.summary)).toBeInTheDocument();
     expect(screen.getByText("Humas Forkip UNJ")).toBeInTheDocument();
     expect(
       screen.getByText(/18 Februari 2026 · \d+ menit baca/),
     ).toBeInTheDocument();
   });
 
-  it("renders the single-photo hero with fallback badge and supplied caption", () => {
-    renderArticle("explore-kipk-2026");
+  it("renders the single-photo hero with fallback badge and supplied caption", async () => {
+    await renderArticle("explore-kipk-2026");
 
     expect(screen.getByTestId("article-hero-media")).toBeInTheDocument();
     expect(screen.getByText("01 / 01 · Foto")).toBeInTheDocument();
@@ -73,8 +75,8 @@ describe("ArticleDetailView", () => {
     expect(screen.queryByTestId("article-figure-2")).not.toBeInTheDocument();
   });
 
-  it("renders every supplied paragraph and one figure per extra photo", () => {
-    renderArticle("pelatihan-divisi-kif");
+  it("renders every supplied segment and one figure per extra photo", async () => {
+    await renderArticle("pelatihan-divisi-kif");
 
     expect(
       screen.getByText(
@@ -87,7 +89,7 @@ describe("ArticleDetailView", () => {
 
     const pelatihan = postBySlug("pelatihan-divisi-kif");
     expect(screen.getAllByRole("paragraph").length).toBeGreaterThanOrEqual(
-      pelatihan.paragraphs.length,
+      pelatihan.segments.length,
     );
     expect(screen.getByTestId("article-figure-2")).toBeInTheDocument();
     expect(screen.getByTestId("article-figure-4")).toBeInTheDocument();
@@ -95,8 +97,8 @@ describe("ArticleDetailView", () => {
     expect(screen.getByText("04 / 04 · Foto")).toBeInTheDocument();
   });
 
-  it("omits the date but still shows the read time for pending posts", () => {
-    renderArticle("busamakip");
+  it("omits the date but still shows the read time for pending posts", async () => {
+    await renderArticle("busamakip");
 
     const header = screen.getByTestId("article-header");
     expect(within(header).queryByText(/Menyusul/)).not.toBeInTheDocument();
@@ -114,8 +116,8 @@ describe("ArticleDetailView", () => {
     expect(screen.queryByTestId("article-figure-4")).not.toBeInTheDocument();
   });
 
-  it("renders Gelar KIPK with its gallery and no placeholder date", () => {
-    renderArticle("gelar-kipk");
+  it("renders Gelar KIPK with its gallery and no placeholder date", async () => {
+    await renderArticle("gelar-kipk");
 
     expect(
       screen.getByRole("heading", { level: 1, name: "Gelar KIPK" }),
@@ -129,8 +131,8 @@ describe("ArticleDetailView", () => {
     expect(screen.queryByText(/Menyusul/)).not.toBeInTheDocument();
   });
 
-  it("links Kembali ke Berita to /berita", () => {
-    renderArticle("verifikasi-kipk-snbp");
+  it("links Kembali ke Berita to /berita", async () => {
+    await renderArticle("verifikasi-kipk-snbp");
 
     expect(screen.getByTestId("article-back-link")).toHaveAttribute(
       "href",

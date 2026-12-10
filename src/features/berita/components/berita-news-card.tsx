@@ -36,9 +36,9 @@ export function BeritaNewsCard({ post }: { readonly post: NewsPost }) {
             ) : null}
           </div>
           <div className="space-y-4">
-            {post.paragraphs.map((paragraph) => (
-              <p key={paragraph} className="text-base leading-6 text-body">
-                {paragraph}
+            {post.segments.map((segment) => (
+              <p key={segment} className="text-base leading-6 text-body">
+                {segment}
               </p>
             ))}
           </div>

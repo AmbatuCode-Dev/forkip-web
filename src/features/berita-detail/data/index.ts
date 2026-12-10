@@ -1,3 +1,4 @@
+import { renderMdxBody } from "@/lib/content/render-mdx";
 import type { NewsPostContent } from "@/types";
 import type {
   ArticleDetailContent,
@@ -9,8 +10,8 @@ import type {
 export const ARTICLE_AUTHOR = "Humas Forkip UNJ";
 
 /** ~200 words per minute, minimum 1 (spec §A meta row read time). */
-function estimateReadMinutes(paragraphs: readonly string[]): number {
-  const words = paragraphs.join(" ").split(/\s+/).filter(Boolean).length;
+function estimateReadMinutes(segments: readonly string[]): number {
+  const words = segments.join(" ").split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.ceil(words / 200));
 }
 
@@ -20,10 +21,9 @@ function firstSentence(paragraph: string): string {
   return sentence.trim();
 }
 
-/** One-line summary under the H1: the first sentence of the lead paragraph. */
+/** One-line summary under the H1: the first sentence of the lead summary. */
 function subtitleFor(post: NewsPostContent): string {
-  const lead = post.paragraphs[0];
-  return lead ? firstSentence(lead) : "";
+  return firstSentence(post.summary);
 }
 
 function heroMediaFor(post: NewsPostContent): ArticleMedia | null {
@@ -55,18 +55,24 @@ function figuresFor(post: NewsPostContent): readonly ArticleFigure[] {
 }
 
 /** Maps a verbatim NewsPostContent onto the §A detail view-model. */
-export function toArticleDetailContent(
+export async function toArticleDetailContent(
   post: NewsPostContent,
-): ArticleDetailContent {
+): Promise<ArticleDetailContent> {
+  const segments = await Promise.all(
+    post.segments.map(async (text) => ({
+      text,
+      content: await renderMdxBody(text),
+    })),
+  );
   return {
     slug: post.slug,
     title: post.title,
     subtitle: subtitleFor(post),
     author: ARTICLE_AUTHOR,
     uploadedLabel: post.uploadedLabel,
-    readTimeLabel: `${estimateReadMinutes(post.paragraphs)} menit baca`,
+    readTimeLabel: `${estimateReadMinutes(post.segments)} menit baca`,
     heroMedia: heroMediaFor(post),
-    paragraphs: post.paragraphs,
+    segments,
     figures: figuresFor(post),
   };
 }
