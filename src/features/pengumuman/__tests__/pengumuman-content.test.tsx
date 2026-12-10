@@ -54,9 +54,10 @@ describe("PengumumanContent", () => {
     }
 
     for (const button of verification.buttons) {
-      expect(
-        screen.getByRole("link", { name: button.label }),
-      ).toBeInTheDocument();
+      const link = screen.getByRole("link", { name: button.label });
+      expect(link).toBeInTheDocument();
+      // Intentional placeholders routed to the global 404 page.
+      expect(link).toHaveAttribute("href", "/404");
     }
   });
 });

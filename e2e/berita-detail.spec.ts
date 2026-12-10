@@ -104,6 +104,6 @@ test.describe("Berita detail page", () => {
     // With cacheComponents the response may stream before notFound() throws,
     // so the status can be 200 while the not-found UI still renders (noindex).
     expect([200, 404]).toContain(response?.status());
-    await expect(page.getByText("Page not found")).toBeVisible();
+    await expect(page.getByText("Halaman Tidak Ditemukan")).toBeVisible();
   });
 });
