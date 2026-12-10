@@ -14,7 +14,7 @@ export type PengumumanButtonVariant = "outline" | "gold";
 export interface PengumumanButton {
   readonly label: string;
   readonly variant: PengumumanButtonVariant;
-  /** Placeholder href ("#") until the real contact/document URL is provided. */
+  /** Intentional placeholder href ("/404") until the real contact/document URL is provided. */
   readonly href: string;
 }
 
