@@ -5,6 +5,8 @@ export interface BeritaFeature {
   readonly slug: string;
   readonly summary: string;
   readonly photoLabel: string;
+  /** First mapped photo, when the feature post has real images. */
+  readonly image?: string;
 }
 
 export interface BeritaTeaser {
@@ -15,6 +17,8 @@ export interface BeritaTeaser {
 
 export interface BeritaMarqueeItem {
   readonly label: string;
+  /** First mapped photo, when the post has real images. */
+  readonly image?: string;
 }
 
 export interface BeritaSectionContent {
@@ -34,11 +38,13 @@ function summaryOf(post: NewsPostContent): string {
 }
 
 function toFeature(post: NewsPostContent): BeritaFeature {
+  const image = post.images[0];
   return {
     title: post.title,
     slug: post.slug,
     summary: summaryOf(post),
     photoLabel: post.title,
+    ...(image ? { image } : {}),
   };
 }
 
@@ -70,7 +76,10 @@ export function buildBeritaSectionContent(
     subtitle: berita.subtitle,
     feature: featurePost ? toFeature(featurePost) : null,
     teasers: teasers.map(toTeaser),
-    marqueeItems: posts.map((post) => ({ label: post.title })),
+    marqueeItems: posts.map((post) => {
+      const image = post.images[0];
+      return { label: post.title, ...(image ? { image } : {}) };
+    }),
     ctaLabel: berita.ctaLabel,
     ctaButton: berita.ctaButton,
     ctaHref: berita.ctaHref,

@@ -207,6 +207,23 @@ describe("BerandaPage", () => {
         "Sosialisasi ini membantu calon mahasiswa mengenal program KIP Kuliah dan memahami informasi dasar terkait pendaftaran.",
       ),
     ).toBeVisible();
+    // The Sosialisasi card carries the real program photo; the other two
+    // cards keep their placeholder tiles.
+    const sosialisasiImg = screen.getByRole("img", {
+      name: "Foto Sosialisasi KIP-K Kuliah",
+    });
+    expect(sosialisasiImg).toHaveAttribute(
+      "src",
+      expect.stringContaining("sosialisasi-kipk-program.webp"),
+    );
+    expect(
+      screen.getByRole("img", {
+        name: "Foto Explore KIP-Kuliah (placeholder)",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: "Foto Indikasi (placeholder)" }),
+    ).toBeInTheDocument();
   });
   it("renders the berita feature and editorial teasers", async () => {
     await renderPage();
@@ -245,13 +262,15 @@ describe("BerandaPage", () => {
       "Verifikasi KIPK SNBP",
       "Gelar KIPK",
     ]) {
-      // The marquee loop duplicates each card, so 2 img per label; the
-      // feature placeholder adds one more for "Explore KIPK 2026".
+      // Mapped posts render real photos: the marquee loop duplicates each
+      // card (2 img per label) and the feature adds one more for Explore.
       const expected = label === "Explore KIPK 2026" ? 3 : 2;
-      expect(
-        screen.getAllByAltText(`Foto ${label} (placeholder)`),
-      ).toHaveLength(expected);
+      expect(screen.getAllByAltText(`Foto ${label}`)).toHaveLength(expected);
     }
+    // Pelatihan has no mapped photos, so its marquee cards stay placeholders.
+    expect(
+      screen.getAllByAltText("Foto Pelatihan Divisi KIF (placeholder)"),
+    ).toHaveLength(2);
     expect(
       screen.getByRole("link", { name: "Lihat semua Berita" }),
     ).toHaveAttribute("href", "/berita");

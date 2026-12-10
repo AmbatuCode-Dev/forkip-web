@@ -62,15 +62,22 @@ describe("ArticleDetailView", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders the single-photo hero with fallback badge and supplied caption", () => {
+  it("renders the real hero photo with fallback badge and supplied caption", () => {
     renderArticle("explore-kipk-2026");
 
-    expect(screen.getByTestId("article-hero-media")).toBeInTheDocument();
-    expect(screen.getByText("01 / 01 · Foto")).toBeInTheDocument();
+    const hero = screen.getByTestId("article-hero-media");
+    expect(hero).toBeInTheDocument();
+    const heroImg = within(hero).getByRole("img", { name: "Foto utama" });
+    expect(heroImg).toHaveAttribute(
+      "src",
+      expect.stringContaining("explore-kipk-01.webp"),
+    );
+    expect(screen.getByText("01 / 04 · Foto")).toBeInTheDocument();
     expect(
       screen.getByText("Dokumentasi sosialisasi Explore KIPK 2026."),
     ).toBeInTheDocument();
-    expect(screen.queryByTestId("article-figure-2")).not.toBeInTheDocument();
+    expect(screen.getByTestId("article-figure-2")).toBeInTheDocument();
+    expect(screen.getByTestId("article-figure-4")).toBeInTheDocument();
   });
 
   it("renders every supplied paragraph and one figure per extra photo", () => {
@@ -121,7 +128,7 @@ describe("ArticleDetailView", () => {
       screen.getByRole("heading", { level: 1, name: "Gelar KIPK" }),
     ).toBeInTheDocument();
     expect(screen.getByTestId("article-hero-media")).toBeInTheDocument();
-    expect(screen.getByText("01 / 04 · Foto")).toBeInTheDocument();
+    expect(screen.getByText("01 / 05 · Foto")).toBeInTheDocument();
     expect(
       screen.getByText("Dokumentasi Gelar KIPK 2026."),
     ).toBeInTheDocument();

@@ -27,7 +27,7 @@ function renderCard(post: NewsPostContent) {
 }
 
 describe("BeritaNewsCard", () => {
-  it("renders exactly one placeholder image labelled with the supplied caption", () => {
+  it("renders exactly one image labelled with the supplied caption", () => {
     for (const post of posts) {
       cleanup();
       const card = renderCard(post);
@@ -35,7 +35,21 @@ describe("BeritaNewsCard", () => {
       const label = post.gallery?.caption ?? post.title;
 
       expect(images).toHaveLength(1);
-      expect(images[0]).toHaveAttribute("alt", `Foto ${label} (placeholder)`);
+      if (post.images[0]) {
+        expect(images[0]).toHaveAttribute("alt", `Foto ${label}`);
+        expect(images[0]).toHaveAttribute(
+          "src",
+          expect.stringContaining(
+            post.images[0].slice(post.images[0].lastIndexOf("/") + 1),
+          ),
+        );
+      } else {
+        expect(images[0]).toHaveAttribute("alt", `Foto ${label} (placeholder)`);
+        expect(images[0]).toHaveAttribute(
+          "src",
+          expect.stringContaining("placehold.co"),
+        );
+      }
     }
   });
 

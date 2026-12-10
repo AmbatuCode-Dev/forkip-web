@@ -31,8 +31,10 @@ function heroMediaFor(post: NewsPostContent): ArticleMedia | null {
     return null;
   }
   const total = String(post.photoCount).padStart(2, "0");
+  const image = post.images[0];
   return {
     label: "Foto utama",
+    ...(image ? { image } : {}),
     badge: post.gallery?.badge ?? `01 / ${total} · Foto`,
     caption: post.gallery?.caption ?? post.title,
   };
@@ -47,9 +49,11 @@ function figuresFor(post: NewsPostContent): readonly ArticleFigure[] {
   const suffix = post.gallery?.badge?.split("·")[1]?.trim() ?? "Foto";
   return Array.from({ length: post.photoCount - 1 }, (_, index) => {
     const position = index + 2;
+    const image = post.images[position - 1];
     return {
       position,
       badge: `${String(position).padStart(2, "0")} / ${total} · ${suffix}`,
+      ...(image ? { image } : {}),
     };
   });
 }

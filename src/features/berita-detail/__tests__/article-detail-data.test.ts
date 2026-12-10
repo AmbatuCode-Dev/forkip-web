@@ -26,16 +26,25 @@ describe("getArticleDetail", () => {
     );
     expect(explore?.heroMedia).not.toBeNull();
     expect(explore?.heroMedia?.label).toBe("Foto utama");
-    expect(explore?.heroMedia?.badge).toBe("01 / 01 · Foto");
+    expect(explore?.heroMedia?.image).toBe(
+      "/images/Sosialisasi KIPK/explore-kipk-01.webp",
+    );
+    expect(explore?.heroMedia?.badge).toBe("01 / 04 · Foto");
     expect(explore?.heroMedia?.caption).toBe(
       "Dokumentasi sosialisasi Explore KIPK 2026.",
     );
-    expect(explore?.figures).toHaveLength(0);
+    expect(explore?.figures).toHaveLength(3);
+    expect(explore?.figures.map((figure) => figure.image)).toEqual([
+      "/images/Sosialisasi KIPK/explore-kipk-02.webp",
+      "/images/Sosialisasi KIPK/explore-kipk-03.webp",
+      "/images/Sosialisasi KIPK/explore-kipk-04.webp",
+    ]);
   });
 
   it("derives one inline figure per additional photo, with no gallery badge", async () => {
     const pelatihan = await getArticleDetail("pelatihan-divisi-kif");
     expect(pelatihan?.uploadedLabel).toBe("22 Februari 2026");
+    expect(pelatihan?.heroMedia?.image).toBeUndefined();
     expect(pelatihan?.heroMedia?.badge).toBe("01 / 04 · Foto");
     expect(pelatihan?.heroMedia?.caption).toBe(
       "Dokumentasi Pelatihan Divisi KIF 2026.",
@@ -44,6 +53,11 @@ describe("getArticleDetail", () => {
       "02 / 04 · Foto",
       "03 / 04 · Foto",
       "04 / 04 · Foto",
+    ]);
+    expect(pelatihan?.figures.map((figure) => figure.image)).toEqual([
+      undefined,
+      undefined,
+      undefined,
     ]);
   });
 
@@ -56,30 +70,38 @@ describe("getArticleDetail", () => {
 
     const busamakip = await getArticleDetail("busamakip");
     expect(busamakip?.heroMedia?.badge).toBe("01 / 03 · Foto");
+    expect(busamakip?.heroMedia?.image).toBe(
+      "/images/BUSAMAKIP/busamakip-01.webp",
+    );
     expect(busamakip?.heroMedia?.caption).toBe(
       "Dokumentasi buka puasa bersama mahasiswa KIP Kuliah UNJ.",
     );
     expect(busamakip?.figures).toHaveLength(2);
+    expect(busamakip?.figures.map((figure) => figure.image)).toEqual([
+      "/images/BUSAMAKIP/busamakip-02.webp",
+      "/images/BUSAMAKIP/busamakip-03.webp",
+    ]);
     expect(busamakip?.paragraphs[0]).toContain(
       "Pada 5 Maret 2026, FORKIP UNJ menggelar BUSAMAKIP",
     );
 
     const gelar = await getArticleDetail("gelar-kipk");
-    expect(gelar?.heroMedia?.badge).toBe("01 / 04 · Foto");
+    expect(gelar?.heroMedia?.badge).toBe("01 / 05 · Foto");
     expect(gelar?.heroMedia?.caption).toBe("Dokumentasi Gelar KIPK 2026.");
-    expect(gelar?.figures).toHaveLength(3);
+    expect(gelar?.figures).toHaveLength(4);
     expect(gelar?.paragraphs[0]).toContain(
       "Pada 4 April 2026, FORKIP UNJ menyelenggarakan Gelar KIPK",
     );
   });
 
-  it("uses the supplied April date and four-photo gallery for SNBP", async () => {
+  it("uses the supplied April date and six-photo gallery for SNBP", async () => {
     const snbp = await getArticleDetail("verifikasi-kipk-snbp");
     expect(snbp?.uploadedLabel).toBe("8 April 2026");
+    expect(snbp?.heroMedia?.badge).toBe("01 / 06 · Foto");
     expect(snbp?.heroMedia?.caption).toBe(
       "Dokumentasi verifikasi berkas KIP Kuliah jalur SNBP 2026.",
     );
-    expect(snbp?.figures).toHaveLength(3);
+    expect(snbp?.figures).toHaveLength(5);
     expect(snbp?.paragraphs[0]).toContain("6–10 April 2026");
   });
 

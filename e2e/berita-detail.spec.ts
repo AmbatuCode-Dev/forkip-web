@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("Berita detail page", () => {
-  test("renders Explore KIPK 2026 with breadcrumb, date and single photo", async ({
+  test("renders Explore KIPK 2026 with breadcrumb, date and four photos", async ({
     page,
   }) => {
     await page.goto("/berita/explore-kipk-2026");
@@ -32,11 +32,12 @@ test.describe("Berita detail page", () => {
         .last(),
     ).toBeVisible();
     await expect(page.getByTestId("article-hero-media")).toBeVisible();
-    await expect(page.getByText("01 / 01 · Foto")).toBeVisible();
+    await expect(page.getByText("01 / 04 · Foto")).toBeVisible();
     await expect(
       page.getByText("Dokumentasi sosialisasi Explore KIPK 2026."),
     ).toBeVisible();
-    await expect(page.getByTestId("article-figure-2")).toHaveCount(0);
+    await expect(page.getByTestId("article-figure-2")).toBeVisible();
+    await expect(page.getByTestId("article-figure-4")).toBeVisible();
     await expect(page.getByText("Kembali ke Berita")).toBeVisible();
     await expect(page.getByTestId("article-back-link")).toHaveAttribute(
       "href",
@@ -44,7 +45,7 @@ test.describe("Berita detail page", () => {
     );
   });
 
-  test("renders Verifikasi KIPK SNBP with the April date and four photos", async ({
+  test("renders Verifikasi KIPK SNBP with the April date and six photos", async ({
     page,
   }) => {
     await page.goto("/berita/verifikasi-kipk-snbp");
@@ -58,8 +59,9 @@ test.describe("Berita detail page", () => {
         .getByText(/Pengelola KIP Kuliah UNJ melaksanakan verifikasi berkas/),
     ).toBeVisible();
     await expect(page.getByText(/8 April 2026 · \d+ menit baca/)).toBeVisible();
-    await expect(page.getByText("01 / 04 · Foto")).toBeVisible();
+    await expect(page.getByText("01 / 06 · Foto")).toBeVisible();
     await expect(page.getByTestId("article-figure-4")).toBeVisible();
+    await expect(page.getByTestId("article-figure-6")).toBeVisible();
   });
 
   test("hides the date for BUSAMAKIP until one is official", async ({
@@ -94,7 +96,7 @@ test.describe("Berita detail page", () => {
       page.getByTestId("article-header").getByText(/Menyusul/),
     ).toHaveCount(0);
     await expect(page.getByTestId("article-hero-media")).toBeVisible();
-    await expect(page.getByText("01 / 04 · Foto")).toBeVisible();
+    await expect(page.getByText("01 / 05 · Foto")).toBeVisible();
     await expect(page.getByText("Dokumentasi Gelar KIPK 2026.")).toBeVisible();
     await expect(page.getByTestId("article-figure-4")).toBeVisible();
   });
