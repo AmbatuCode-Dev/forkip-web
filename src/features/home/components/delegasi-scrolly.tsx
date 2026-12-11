@@ -43,6 +43,14 @@ const PIN_VIEWPORTS = 3.5;
 const PIN_QUERY =
   "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
 
+/**
+ * Sticky header height in px (site-header h-18 = 4.5rem). The pinned stage
+ * reserves it twice over: its height is calc(100svh - 4.5rem) (see
+ * h-delegasi-stage in globals.css) and the pin starts 72px below the
+ * viewport top, so the stage never slides underneath the header.
+ */
+const HEADER_HEIGHT_PX = 72;
+
 const LEFT_CODES = ["FBS", "FIKK", "FEB", "FIP"] as const;
 const RIGHT_CODES = ["FT", "FPsi", "FMIPA", "FISH"] as const;
 const MOBILE_CODES = [
@@ -94,6 +102,33 @@ const LEADER_LEVEL: Readonly<Record<string, number>> = {
   FMIPA: 2,
   FISH: 1,
 };
+
+/**
+ * Natural stage height vs the height available below the sticky header.
+ * Measured from the title block top to the grid bottom plus the stage
+ * padding, so the result is the same whether the stage is currently sized
+ * to the available height (pinned presentation) or grown to its content
+ * (fallback) — flipping between the two can never flip the verdict back.
+ * Zero-sized rects (no layout, e.g. jsdom) count as fitting so the pin is
+ * not disabled by a missing measurement.
+ */
+function stageFitsAvailableHeight(
+  stage: HTMLElement,
+  title: Element | null,
+  grid: HTMLElement | null,
+): boolean {
+  if (!title || !grid) return true;
+  const available = window.innerHeight - HEADER_HEIGHT_PX;
+  if (available <= 0) return false;
+  const titleRect = title.getBoundingClientRect();
+  const gridRect = grid.getBoundingClientRect();
+  if (titleRect.height === 0 && gridRect.height === 0) return true;
+  const style = window.getComputedStyle(stage);
+  const padding =
+    (Number.parseFloat(style.paddingTop) || 0) +
+    (Number.parseFloat(style.paddingBottom) || 0);
+  return padding + (gridRect.bottom - titleRect.top) <= available + 1;
+}
 
 function updateLeaderGeometry(grid: HTMLElement, leaderSvg: SVGSVGElement) {
   const gridRect = grid.getBoundingClientRect();
@@ -198,7 +233,9 @@ function TornPaperScrap({
           style={{ clipPath: clip }}
           className={cn(
             "relative bg-paper text-paper-ink transition-colors duration-200",
-            compact ? "px-3 py-2" : "px-4 py-3",
+            compact
+              ? "px-3 py-2"
+              : "px-4 py-3 lg:delegasi-short:px-3 lg:delegasi-short:py-2.5 lg:delegasi-xshort:px-3 lg:delegasi-xshort:py-1.5",
             isActive && "bg-paper-raised",
           )}
         >
@@ -214,7 +251,13 @@ function TornPaperScrap({
               style={{ backgroundColor: FACULTY_COLORS[code] }}
             />
             {showCode ? (
-              <span className="text-sm font-extrabold tracking-tight">
+              <span
+                className={cn(
+                  "text-sm font-extrabold tracking-tight",
+                  !compact &&
+                    "lg:delegasi-xshort:text-xs lg:delegasi-xshort:leading-4",
+                )}
+              >
                 {code}
               </span>
             ) : null}
@@ -256,6 +299,10 @@ export function DelegasiScrolly({
   const logoRef = useRef<HTMLDivElement>(null);
   const activeRef = useRef<string | null>(null);
   const [activeCode, setActiveCode] = useState<string | null>(null);
+  // null until the first measurement (SSR/first paint render the pinned
+  // presentation); false switches the stage to the unpinned stack and
+  // keeps the pin off — see the measure effect below.
+  const [stageFits, setStageFits] = useState<boolean | null>(null);
 
   // Leader lines only exist in the pinned desktop stage; below lg the section
   // is a plain stack, so skip the JS measurement entirely there.
@@ -270,17 +317,64 @@ export function DelegasiScrolly({
     };
     syncLeaders();
 
+    // Height-compaction tiers move the rails without a width change, and
+    // the unpinned fallback has no ScrollTrigger refresh to re-sync from.
+    window.addEventListener("resize", syncLeaders);
+    let detachDesktop = () => {};
     if (typeof desktop.addEventListener === "function") {
       desktop.addEventListener("change", syncLeaders);
-      return () => desktop.removeEventListener("change", syncLeaders);
-    }
-    if (typeof desktop.addListener === "function") {
+      detachDesktop = () => desktop.removeEventListener("change", syncLeaders);
+    } else if (typeof desktop.addListener === "function") {
       desktop.addListener(syncLeaders);
-      return () => desktop.removeListener(syncLeaders);
+      detachDesktop = () => desktop.removeListener(syncLeaders);
     }
+    return () => {
+      window.removeEventListener("resize", syncLeaders);
+      detachDesktop();
+    };
+  }, []);
+
+  // Measured-fit guard: the pin only engages when the (possibly compacted)
+  // stage actually fits the height available below the sticky header.
+  // Re-measured on resize; setState with the same boolean bails out, so
+  // resizes that stay on the same side of the threshold never churn the
+  // pin effect below. The first measurement can run before the webfont
+  // swap (or the stylesheet) settles the real title/rail heights, so it
+  // repeats after paint, on window load, and when document fonts settle.
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    let cancelled = false;
+    const measure = () => {
+      if (cancelled) return;
+      setStageFits(
+        stageFitsAvailableHeight(
+          stage,
+          stage.querySelector('[data-testid="delegasi-title"]'),
+          gridRef.current,
+        ),
+      );
+    };
+    measure();
+    let raf = 0;
+    if (typeof requestAnimationFrame === "function") {
+      raf = requestAnimationFrame(() => requestAnimationFrame(measure));
+    }
+    window.addEventListener("resize", measure);
+    window.addEventListener("load", measure);
+    void document.fonts?.ready.then(measure);
+    return () => {
+      cancelled = true;
+      if (typeof cancelAnimationFrame === "function") cancelAnimationFrame(raf);
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("load", measure);
+    };
   }, []);
 
   useEffect(() => {
+    // No pin until the measured-fit guard confirms the stage fits below
+    // the header; the static complete presentation renders meanwhile.
+    if (stageFits !== true) return;
     const root = rootRef.current;
     const stage = stageRef.current;
     if (!root || !stage || typeof window.matchMedia !== "function") {
@@ -410,7 +504,9 @@ export function DelegasiScrolly({
           defaults: { ease: "none" },
           scrollTrigger: {
             trigger: root,
-            start: "top top",
+            // Pin 72px below the viewport top (the sticky header height)
+            // so the available-height stage fills the space under it.
+            start: `top ${HEADER_HEIGHT_PX}px`,
             end: () => `+=${window.innerHeight * PIN_VIEWPORTS}`,
             pin: stage,
             scrub: true,
@@ -585,7 +681,7 @@ export function DelegasiScrolly({
     });
 
     return () => media.revert();
-  }, []);
+  }, [stageFits]);
 
   const activeLevel = activeCode
     ? LEVELS.findIndex((level) => level.includes(activeCode))
@@ -597,7 +693,16 @@ export function DelegasiScrolly({
     <div ref={rootRef} data-testid="delegasi-scrolly" className="relative">
       <div
         ref={stageRef}
-        className="relative z-0 flex w-full flex-col justify-center gap-10 overflow-hidden bg-surface-100 px-4 pt-16 pb-4 sm:gap-16 sm:px-6 sm:pt-20 sm:pb-6 lg:h-svh lg:gap-20"
+        className={cn(
+          "relative z-0 flex w-full flex-col justify-center gap-10 bg-surface-100 px-4 pt-16 pb-4 sm:gap-16 sm:px-6 sm:pt-20 sm:pb-6 lg:gap-20 lg:delegasi-short:gap-12 lg:delegasi-short:pt-10 lg:delegasi-short:pb-5 lg:delegasi-xshort:gap-5 lg:delegasi-xshort:pt-5 lg:delegasi-xshort:pb-4",
+          // Pinned presentation takes the height available below the
+          // sticky header and clips the scrap entry travel; when the
+          // measured-fit guard says the content does not fit, the stage
+          // grows to its content so normal scrolling reaches every row.
+          stageFits === false
+            ? "overflow-hidden lg:h-auto lg:overflow-visible"
+            : "overflow-hidden lg:h-delegasi-stage",
+        )}
       >
         {/* Procedural archival paper grain + ink SVG filters */}
         <svg
@@ -694,11 +799,11 @@ export function DelegasiScrolly({
         <div className="relative z-10 mx-auto max-w-180 shrink-0 text-center">
           <h2
             data-testid="delegasi-title"
-            className="text-2xl leading-8 font-semibold tracking-t05 text-ink sm:text-4xl sm:leading-11 lg:text-4xl lg:leading-12"
+            className="text-2xl leading-8 font-semibold tracking-t05 text-ink sm:text-4xl sm:leading-11 lg:text-4xl lg:leading-12 lg:delegasi-short:leading-11 lg:delegasi-xshort:text-2xl lg:delegasi-xshort:leading-8"
           >
             {delegasiSection.title}
           </h2>
-          <p className="mx-auto mt-1 max-w-160 text-sm leading-5 text-body-muted sm:mt-2 sm:text-base sm:leading-6">
+          <p className="mx-auto mt-1 max-w-160 text-sm leading-5 text-body-muted sm:mt-2 sm:text-base sm:leading-6 lg:delegasi-short:mt-1 lg:delegasi-xshort:mt-1 lg:delegasi-xshort:text-sm lg:delegasi-xshort:leading-5">
             {delegasiSection.subtitle}
           </p>
         </div>
@@ -737,7 +842,7 @@ export function DelegasiScrolly({
             })}
           </svg>
 
-          <ul className="relative z-10 hidden flex-col gap-6 lg:flex">
+          <ul className="relative z-10 hidden flex-col gap-6 lg:flex lg:delegasi-short:gap-4 lg:delegasi-xshort:gap-3">
             {LEFT_CODES.map((code) => {
               const faculty = facultyFor(code);
               return faculty ? (
@@ -765,12 +870,12 @@ export function DelegasiScrolly({
                   filter: "url(#delegasi-ink-wash)",
                   mixBlendMode: "multiply",
                 }}
-                className="h-auto max-h-logo-mobile w-full object-contain sm:max-h-logo-desktop"
+                className="h-auto max-h-logo-mobile w-full object-contain sm:max-h-logo-desktop lg:delegasi-short:max-h-logo-short lg:delegasi-xshort:max-h-logo-xshort"
               />
             </div>
           </div>
 
-          <ul className="relative z-10 hidden flex-col gap-6 lg:flex">
+          <ul className="relative z-10 hidden flex-col gap-6 lg:flex lg:delegasi-short:gap-4 lg:delegasi-xshort:gap-3">
             {RIGHT_CODES.map((code) => {
               const faculty = facultyFor(code);
               return faculty ? (
