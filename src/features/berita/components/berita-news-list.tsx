@@ -11,8 +11,10 @@ export interface BeritaNewsListProps {
 
 /**
  * Paginated news list (spec §2-§3): cards grid + pagination bar wired to
- * /berita/halaman/N links. The -mx offset cancels the app-level padding so the
- * cards span the Figma 1200px content column.
+ * ?halaman=N links. Below lg the app-level container gutter (px-4 /
+ * sm:px-6) applies to the whole list. From lg up, the -mx-6 offset cancels
+ * that padding so the cards span the Figma 1200px content column; at xl
+ * the container padding drops to 0, so the offset is reset with xl:mx-0.
  */
 export function BeritaNewsList({
   page,
@@ -23,7 +25,7 @@ export function BeritaNewsList({
   return (
     <section
       aria-labelledby="berita-list-heading"
-      className="-mx-4 flex flex-col gap-10 sm:-mx-6 xl:mx-0"
+      className="flex flex-col gap-10 lg:-mx-6 xl:mx-0"
     >
       <h2 id="berita-list-heading" className="sr-only">
         Daftar berita

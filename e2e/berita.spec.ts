@@ -63,6 +63,41 @@ test.describe("Berita page", () => {
     await expect(page.getByRole("link", { name: "Halaman 2" })).toBeVisible();
   });
 
+  test("keeps the first card inside the page gutter on mobile viewports", async ({
+    page,
+  }) => {
+    const cases = [
+      { width: 390, height: 844, gutter: 16 },
+      { width: 768, height: 1024, gutter: 24 },
+    ];
+
+    for (const { width, height, gutter } of cases) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/berita");
+
+      const card = page.getByTestId("news-card-explore-kipk-2026");
+      const title = card.getByRole("heading", {
+        name: "Explore KIPK 2026",
+      });
+      const excerpt = card.getByText(
+        /Pada 12 Februari 2026, FORKIP UNJ menyelenggarakan Explore KIPK 2026/,
+      );
+      const image = card.getByRole("img", {
+        name: "Foto Dokumentasi sosialisasi Explore KIPK 2026. (placeholder)",
+      });
+
+      for (const locator of [title, excerpt, image]) {
+        await expect(locator).toBeVisible();
+        await locator.scrollIntoViewIfNeeded();
+        const box = await locator.boundingBox();
+        expect(box, `${width}px viewport box for ${locator}`).not.toBeNull();
+        if (!box) continue;
+        expect(box.x).toBeGreaterThanOrEqual(gutter);
+        expect(box.x + box.width).toBeLessThanOrEqual(width - gutter);
+      }
+    }
+  });
+
   test("clicking a card navigates to its article", async ({ page }) => {
     await page.goto("/berita");
 
