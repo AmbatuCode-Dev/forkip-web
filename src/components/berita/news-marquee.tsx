@@ -1,11 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import type { ComponentProps } from "react";
-import { PlaceholdImage } from "@/components/ui/placehold-image";
+import { PlaceholdImage, photoAlt } from "@/components/ui/placehold-image";
 import { cn } from "@/utils/cn";
 
 export interface NewsMarqueeItem {
   label: string;
+  /** Local photo path; when present it replaces the placeholder tile. */
+  image?: string;
 }
 
 export interface NewsMarqueeProps extends ComponentProps<"div"> {
@@ -27,6 +30,7 @@ const CARD_WIDTHS = [
 
 function MarqueeCard({
   label,
+  image,
   widthClass,
   px,
 }: NewsMarqueeItem & { widthClass: string; px: number }) {
@@ -38,12 +42,22 @@ function MarqueeCard({
       )}
       data-testid="marquee-card"
     >
-      <PlaceholdImage
-        label={label}
-        width={px}
-        height={380}
-        className="h-full w-full object-cover"
-      />
+      {image ? (
+        <Image
+          src={image}
+          alt={photoAlt(label)}
+          fill
+          sizes="(min-width: 1024px) 460px, 80vw"
+          className="object-cover"
+        />
+      ) : (
+        <PlaceholdImage
+          label={label}
+          width={px}
+          height={380}
+          className="h-full w-full object-cover"
+        />
+      )}
     </div>
   );
 }
@@ -85,6 +99,7 @@ export function NewsMarquee({
           <MarqueeCard
             key={key}
             label={item.label}
+            image={item.image}
             widthClass={CARD_WIDTHS[index % CARD_WIDTHS.length].cls}
             px={CARD_WIDTHS[index % CARD_WIDTHS.length].px}
           />

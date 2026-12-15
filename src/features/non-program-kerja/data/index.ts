@@ -1,16 +1,10 @@
-import type { NonProgramItem, PageHeroContent, PdfFile } from "../types";
+import type { NonProgramItem, PageHeroContent } from "../types";
 
 export const nonProgramHero: PageHeroContent = {
   breadcrumbLabel: "Non Program Kerja",
   title: "Non Program Kerja Forkip UNJ 2026",
   description:
     "Daftar kegiatan di luar program kerja 2026 disusun berdasarkan Anggaran Dasar dan Anggaran Rumah Tangga (AD/ART) Forum KIP-K Universitas Negeri Jakarta.",
-};
-
-export const adArtFile: PdfFile = {
-  badge: "PDF",
-  name: "AD ART FORUM KIP-KULIAH UNJ.pdf",
-  href: "#", // TODO: link to the real AD/ART PDF once uploaded.
 };
 
 // TODO: link to the real archive/report documents once available.

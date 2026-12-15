@@ -8,7 +8,7 @@ export interface NewsCardProps extends ComponentProps<"article"> {
   dateLabel: string;
   photoCount: number;
   title: string;
-  paragraphs: string[];
+  segments: string[];
   /**
    * Optional tag pill rendered above the title
    * (e.g. "Selesai dilaksanakan & sosialisasi program KIP-K UNJ").
@@ -26,7 +26,7 @@ export interface NewsCardProps extends ComponentProps<"article"> {
 
 /**
  * Paginated news list card (spec §7): media stage + thumbnail strip on the
- * left, date/photo pills + title + paragraphs on the right. Selected
+ * left, date/photo pills + title + segments on the right. Selected
  * thumbnail gets the gold ring; media are PlaceholdImage tiles whose label
  * is baked into the placehold.co ?text= URL and exposed via the image alt.
  */
@@ -34,7 +34,7 @@ export function NewsCard({
   dateLabel,
   photoCount,
   title,
-  paragraphs,
+  segments,
   tag,
   lead = false,
   small = false,
@@ -137,9 +137,9 @@ export function NewsCard({
           {title}
         </h3>
         <div className="space-y-3">
-          {paragraphs.map((paragraph) => (
-            <p key={paragraph} className="text-base leading-6 text-body">
-              {paragraph}
+          {segments.map((segment) => (
+            <p key={segment} className="text-base leading-6 text-body">
+              {segment}
             </p>
           ))}
         </div>

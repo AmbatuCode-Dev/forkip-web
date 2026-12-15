@@ -136,14 +136,6 @@ export const services: readonly Service[] = [
     href: "/pengunduran-diri",
     icon: "withdrawal",
   },
-  {
-    division: "Arsip",
-    title: "Arsip Data Tiap Divisi",
-    description:
-      "Arsip data tiap divisi di Forum KIPK UNJ, untuk kelancaran administrasi khususnya arsip proposal, RAB, dan LPJ. (Akses file terbatas, S&K berlaku)",
-    href: "/arsip-data",
-    icon: "archive",
-  },
 ];
 
 export const divisiSection = {

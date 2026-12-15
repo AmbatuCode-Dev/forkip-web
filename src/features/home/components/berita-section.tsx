@@ -1,10 +1,12 @@
 "use client";
 
 import { ArrowRight } from "@coolicons/react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { NewsMarquee } from "@/components/berita/news-marquee";
 import { NewsMediaPlaceholder } from "@/components/berita/news-media-placeholder";
+import { photoAlt } from "@/components/ui/placehold-image";
 import type { HomeBeritaContent, NewsPostContent } from "@/types";
 import { buildBeritaSectionContent } from "../data/berita-view";
 import { useSectionReveal } from "./use-section-reveal";
@@ -50,12 +52,24 @@ export function BeritaSection({
         <div className="mt-14 grid gap-10 pb-16 lg:cols-440">
           {content.feature ? (
             <article data-reveal-item className="flex flex-col gap-4">
-              <NewsMediaPlaceholder
-                label={content.feature.photoLabel}
-                width={440}
-                height={260}
-                className="h-65"
-              />
+              {content.feature.image ? (
+                <div className="relative h-65 overflow-hidden rounded-2xl">
+                  <Image
+                    src={content.feature.image}
+                    alt={photoAlt(content.feature.photoLabel)}
+                    fill
+                    sizes="(min-width: 1024px) 440px, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              ) : (
+                <NewsMediaPlaceholder
+                  label={content.feature.photoLabel}
+                  width={440}
+                  height={260}
+                  className="h-65"
+                />
+              )}
               <h3 className="mt-2 text-3xl leading-9 font-bold text-ink">
                 {content.feature.title}
               </h3>

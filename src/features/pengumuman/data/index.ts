@@ -27,10 +27,12 @@ export const pengumumanList: readonly Pengumuman[] = [
     ],
     note: "Note: Jika nama tidak tercantum di dalam surat, harap cek status KIPK di SIUKAT dengan melengkapi data SIUKAT terlebih dahulu.",
     buttons: [
-      // TODO: real narahubung WhatsApp link.
-      { label: "Narahubung KIF Forkip UNJ", variant: "outline", href: "#" },
-      // TODO: real verification-result letter URL.
-      { label: "Hasil Verif KIPK UNJ 2026", variant: "gold", href: "#" },
+      // TODO: intentional placeholder — routed to /404 until the real
+      // narahubung WhatsApp link is supplied.
+      { label: "Narahubung KIF Forkip UNJ", variant: "outline", href: "/404" },
+      // TODO: intentional placeholder — routed to /404 until the real
+      // verification-result letter URL is supplied.
+      { label: "Hasil Verif KIPK UNJ 2026", variant: "gold", href: "/404" },
     ],
   },
   {
@@ -55,11 +57,13 @@ export const pengumumanList: readonly Pengumuman[] = [
       "Jangan lupa follow Instagram @forkipunj.official. Jika ada pertanyaan silakan klik tombol di bawah.",
     ],
     buttons: [
-      // TODO: real narahubung WhatsApp links.
-      { label: "Narahubung 1", variant: "outline", href: "#" },
-      { label: "Narahubung 2", variant: "outline", href: "#" },
-      // TODO: real verification-letter URL.
-      { label: "Surat Verif KIPK UNJ 2026", variant: "gold", href: "#" },
+      // TODO: intentional placeholder — routed to /404 until the real
+      // narahubung WhatsApp links are supplied.
+      { label: "Narahubung 1", variant: "outline", href: "/404" },
+      { label: "Narahubung 2", variant: "outline", href: "/404" },
+      // TODO: intentional placeholder — routed to /404 until the real
+      // verification-letter document URL is supplied.
+      { label: "Surat Verif KIPK UNJ 2026", variant: "gold", href: "/404" },
     ],
   },
 ];

@@ -31,7 +31,6 @@ const navigation: NavigationContent = {
     },
     "/donat-dan-hibah": { label: "Donat dan Hibah" },
     "/pengunduran-diri": { label: "Pengunduran Diri KIPK" },
-    "/arsip-data": { label: "Arsip Data Tiap Divisi" },
     "/berita": { label: "Berita" },
     "/program-kerja": { label: "Program Kerja" },
     "/non-program-kerja": { label: "Non Program Kerja" },
@@ -73,12 +72,6 @@ const navigation: NavigationContent = {
           chip: "ADM",
           label: "Pengunduran Diri KIPK",
           description: "Panduan dan administrasi pengunduran diri.",
-        },
-        {
-          href: "/arsip-data",
-          chip: "ARS",
-          label: "Arsip Data Tiap Divisi",
-          description: "Dokumen dan arsip administrasi organisasi.",
         },
       ],
     },
@@ -180,8 +173,8 @@ describe("SiteHeader", () => {
       screen.getByRole("link", { name: /Penyewaan Inventaris/ }),
     ).toHaveAttribute("href", "/penyewaan");
     expect(
-      screen.getByRole("link", { name: /Arsip Data Tiap Divisi/ }),
-    ).toHaveAttribute("href", "/arsip-data");
+      screen.getByRole("link", { name: /Pengunduran Diri KIPK/ }),
+    ).toHaveAttribute("href", "/pengunduran-diri");
   });
 
   it("opens one dropdown at a time", () => {

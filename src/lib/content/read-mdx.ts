@@ -89,11 +89,14 @@ function resolveContentPath(file: ContentFile): string {
 
 const frontmatterPattern = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/;
 
-/**
- * Reads and validates the `---` fenced YAML frontmatter of one allowlisted MDX
- * file. Bodies are deliberately not read here; use render-mdx for those.
- */
-export function readFrontmatter<T>(file: ContentFile, schema: z.ZodType<T>): T {
+interface SplitContent {
+  readonly filePath: string;
+  readonly yaml: string;
+  readonly body: string;
+}
+
+/** Splits one allowlisted MDX file into its YAML frontmatter and body remainder. */
+function splitContent(file: ContentFile): SplitContent {
   const filePath = resolveContentPath(file);
   const source = readFileSync(filePath, "utf8");
   const match = frontmatterPattern.exec(source);
@@ -104,9 +107,17 @@ export function readFrontmatter<T>(file: ContentFile, schema: z.ZodType<T>): T {
     );
   }
 
+  return { filePath, yaml: match[1], body: source.slice(match[0].length) };
+}
+
+function validateFrontmatter<T>(
+  filePath: string,
+  yaml: string,
+  schema: z.ZodType<T>,
+): T {
   let parsed: unknown;
   try {
-    parsed = YAML.parse(match[1]);
+    parsed = YAML.parse(yaml);
   } catch (error) {
     throw new Error(
       `Invalid YAML frontmatter in ${filePath}: ${error instanceof Error ? error.message : String(error)}`,
@@ -122,4 +133,26 @@ export function readFrontmatter<T>(file: ContentFile, schema: z.ZodType<T>): T {
   }
 
   return result.data;
+}
+
+/**
+ * Reads and validates the `---` fenced YAML frontmatter of one allowlisted MDX
+ * file. Bodies are deliberately not read here; use readFrontmatterAndBody
+ * when the body remainder is needed.
+ */
+export function readFrontmatter<T>(file: ContentFile, schema: z.ZodType<T>): T {
+  const { filePath, yaml } = splitContent(file);
+  return validateFrontmatter(filePath, yaml, schema);
+}
+
+/**
+ * Reads and validates the frontmatter like readFrontmatter, and also returns
+ * the body remainder after the closing fence (unparsed source text).
+ */
+export function readFrontmatterAndBody<T>(
+  file: ContentFile,
+  schema: z.ZodType<T>,
+): { data: T; body: string } {
+  const { filePath, yaml, body } = splitContent(file);
+  return { data: validateFrontmatter(filePath, yaml, schema), body };
 }

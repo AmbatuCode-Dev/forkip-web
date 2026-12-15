@@ -8,4 +8,5 @@ export type {
   ArticleDetailContent,
   ArticleFigure,
   ArticleMedia,
+  ArticleSegment,
 } from "./types";

@@ -1,10 +1,10 @@
 "use client";
 
 import { useRef } from "react";
+import { AdArtFileRow } from "@/components/ad-art/ad-art-file-row";
 import { PageHero } from "@/components/layout/page-hero";
 import { useSectionReveal } from "@/features/home";
-import { adArtFile, programKerjaHero, programKerjaItems } from "../data";
-import { PdfFileRow } from "./pdf-file-row";
+import { programKerjaHero, programKerjaItems } from "../data";
 import { ProgramKerjaCard } from "./program-kerja-card";
 
 /**
@@ -28,7 +28,7 @@ export function ProgramKerjaView() {
         className="mx-auto flex w-full max-w-300 flex-col gap-10 px-4 pt-18 pb-24 sm:px-4 xl:px-0"
       >
         <div data-reveal-item>
-          <PdfFileRow file={adArtFile} />
+          <AdArtFileRow />
         </div>
 
         <section

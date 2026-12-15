@@ -1,16 +1,10 @@
-import type { PageHeroContent, PdfFile, ProgramKerjaItem } from "../types";
+import type { PageHeroContent, ProgramKerjaItem } from "../types";
 
 export const programKerjaHero: PageHeroContent = {
   breadcrumbLabel: "Program Kerja",
   title: "Program Kerja Forkip UNJ 2026",
   description:
     "Program kerja 2026 disusun berdasarkan Anggaran Dasar dan Anggaran Rumah Tangga (AD/ART) Forum KIP-K Universitas Negeri Jakarta.",
-};
-
-export const adArtFile: PdfFile = {
-  badge: "PDF",
-  name: "AD ART FORUM KIP-KULIAH UNJ.pdf",
-  href: "#", // TODO: link to the real AD/ART PDF once uploaded.
 };
 
 // TODO: link to the real archive/report documents once available.

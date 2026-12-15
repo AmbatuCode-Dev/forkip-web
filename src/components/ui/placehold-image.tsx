@@ -13,6 +13,12 @@ export interface PlaceholdImageProps {
   className?: string;
 }
 
+/** Alt text for a real photo: same naming as PlaceholdImage, no suffix. */
+export function photoAlt(label: string): string {
+  // Callers may already pass a "Foto …"-prefixed label; avoid doubling it.
+  return label.startsWith("Foto ") ? label : `Foto ${label}`;
+}
+
 export function PlaceholdImage({
   label,
   width,
@@ -20,9 +26,7 @@ export function PlaceholdImage({
   variant = 1,
   className,
 }: PlaceholdImageProps) {
-  // Callers may already pass a "Foto …"-prefixed label; avoid doubling it.
-  const name = label.startsWith("Foto ") ? label : `Foto ${label}`;
-  const alt = `${name} (placeholder)`;
+  const alt = `${photoAlt(label)} (placeholder)`;
   return (
     <Image
       src={`https://placehold.co/${width}x${height}/${BG[variant]}/${FG[variant]}?text=${encodeURIComponent(alt)}`}

@@ -1,9 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { buttonVariants } from "@/components/ui/button";
-import { PlaceholdImage } from "@/components/ui/placehold-image";
+import { PlaceholdImage, photoAlt } from "@/components/ui/placehold-image";
 import type { ProgramCardContent, ProgramSpotlightContent } from "@/types";
 import { programSection } from "../data";
 import { useSectionReveal } from "./use-section-reveal";
@@ -105,12 +106,22 @@ export function ProgramSection({
               <h3 className="min-h-18 text-lg leading-7 font-semibold text-ink">
                 {card.title}
               </h3>
-              <PlaceholdImage
-                label={card.photoLabel}
-                width={368}
-                height={170}
-                className="h-42.5 w-full rounded-2xl object-cover"
-              />
+              {card.image ? (
+                <Image
+                  src={card.image}
+                  alt={photoAlt(card.photoLabel)}
+                  width={368}
+                  height={170}
+                  className="h-42.5 w-full rounded-2xl object-cover"
+                />
+              ) : (
+                <PlaceholdImage
+                  label={card.photoLabel}
+                  width={368}
+                  height={170}
+                  className="h-42.5 w-full rounded-2xl object-cover"
+                />
+              )}
               <p className="flex-1 text-sm leading-5 text-body-muted">
                 {card.excerpt}
               </p>
