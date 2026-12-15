@@ -6,7 +6,7 @@ All public prose and records live in `content/` as MDX files. There is no CMS: e
 
 | Path                     | What it holds                                            |
 | ------------------------ | -------------------------------------------------------- |
-| `site.mdx`               | Site name, description, and Telegram bot link            |
+| `site.mdx`               | Site name, description, privacy notice, Telegram bot     |
 | `navigation.mdx`         | CTA, route labels, header entries, and footer link lists |
 | `faculties/*.mdx`        | One file per faculty                                     |
 | `program-unggulan/*.mdx` | `spotlight.mdx` plus one file per program card           |

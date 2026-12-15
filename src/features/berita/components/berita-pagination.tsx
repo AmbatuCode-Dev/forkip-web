@@ -1,13 +1,10 @@
 import Link from "next/link";
+import { beritaPageHref } from "../data/news-posts";
 
 export interface BeritaPaginationProps {
   readonly page: number;
   readonly totalPages: number;
   readonly totalItems: number;
-}
-
-function pageHref(page: number) {
-  return `/berita?halaman=${page}`;
 }
 
 const CONTROL =
@@ -16,8 +13,8 @@ const CONTROL =
 /**
  * Figma pagination bar: "ARSIP LIPUTAN & KEGIATAN" eyebrow + page/total
  * summary on the left; ‹ Sebelumnya, numbered quick-switcher circles with
- * the gold current page, Berikutnya › on the right. Links keep the shared
- * /berita?halaman=N URL contract.
+ * the gold current page, Berikutnya › on the right. Links follow the static
+ * path contract: /berita for page 1, /berita/halaman/N after that.
  */
 export function BeritaPagination({
   page,
@@ -57,7 +54,7 @@ export function BeritaPagination({
           </span>
         ) : (
           <Link
-            href={pageHref(page - 1)}
+            href={beritaPageHref(page - 1)}
             aria-label="Halaman sebelumnya"
             className={CONTROL}
           >
@@ -77,7 +74,7 @@ export function BeritaPagination({
             ) : (
               <Link
                 key={number}
-                href={pageHref(number)}
+                href={beritaPageHref(number)}
                 aria-label={`Halaman ${number}`}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-sand bg-white text-sm font-medium text-body hover:bg-gold-soft"
               >
@@ -95,7 +92,7 @@ export function BeritaPagination({
           </span>
         ) : (
           <Link
-            href={pageHref(page + 1)}
+            href={beritaPageHref(page + 1)}
             aria-label="Halaman berikutnya"
             className={CONTROL}
           >

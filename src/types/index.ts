@@ -18,6 +18,8 @@ export interface TelegramBotLink {
 export interface SiteContent {
   readonly name: string;
   readonly description: string;
+  /** Footer privacy notice shown on every page. */
+  readonly privacyNotice: string;
   readonly telegramBot: TelegramBotLink;
 }
 

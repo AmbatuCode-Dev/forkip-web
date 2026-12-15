@@ -174,7 +174,10 @@ export function SiteFooter({ site, navigation }: SiteFooterProps) {
         </div>
 
         <div className="mt-11.75 h-px bg-surface-200" />
-        <p className="mt-12 text-sm leading-17 font-medium text-body-muted">
+        <p className="mt-12 max-w-200 text-sm leading-22 text-body-muted">
+          {site.privacyNotice}
+        </p>
+        <p className="mt-4 text-sm leading-17 font-medium text-body-muted">
           © 2026 Forum KIP-K Universitas Negeri Jakarta
         </p>
       </div>

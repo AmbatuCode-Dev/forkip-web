@@ -9,15 +9,16 @@ export interface NewsPaginationProps extends ComponentProps<"nav"> {
   totalPages: number;
   totalItems: number;
   /**
-   * When given, prev/next/numbered controls render as links to
-   * `${basePath}?halaman=N`; otherwise they call `onPageChange`.
+   * When given, prev/next/numbered controls render as static-export links:
+   * `${basePath}` for page 1 and `${basePath}/halaman/N` after that;
+   * otherwise they call `onPageChange`.
    */
   basePath?: string;
   onPageChange?: (page: number) => void;
 }
 
 function pageHref(basePath: string, page: number) {
-  return `${basePath}?halaman=${page}`;
+  return page <= 1 ? basePath : `${basePath}/halaman/${page}`;
 }
 
 /**

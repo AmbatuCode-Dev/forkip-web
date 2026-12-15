@@ -11,7 +11,7 @@ export interface BeritaNewsListProps {
 
 /**
  * Paginated news list (spec §2-§3): cards grid + pagination bar wired to
- * ?halaman=N links. The -mx offset cancels the app-level padding so the
+ * /berita/halaman/N links. The -mx offset cancels the app-level padding so the
  * cards span the Figma 1200px content column.
  */
 export function BeritaNewsList({

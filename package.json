@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "vitest run src/lib/content/__tests__/content-files.test.ts && next build",
-    "start": "next start",
+    "start": "node scripts/serve-out.mjs",
     "lint": "biome check",
     "lint:fix": "biome check --write",
     "lint:css": "stylelint src/app/globals.css",

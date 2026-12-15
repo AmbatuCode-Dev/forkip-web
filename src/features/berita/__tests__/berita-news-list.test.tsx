@@ -116,7 +116,7 @@ describe("BeritaNewsList", () => {
     expect(within(card).queryByText(/Foto/)).not.toBeInTheDocument();
   });
 
-  it("renders pagination text and ?halaman=2 links", () => {
+  it("renders pagination text and /berita/halaman/2 links", () => {
     renderPage(1);
 
     expect(
@@ -124,10 +124,10 @@ describe("BeritaNewsList", () => {
     ).toBeInTheDocument();
 
     const pageTwoLink = screen.getByRole("link", { name: "Halaman 2" });
-    expect(pageTwoLink).toHaveAttribute("href", "/berita?halaman=2");
+    expect(pageTwoLink).toHaveAttribute("href", "/berita/halaman/2");
     expect(
       screen.getByRole("link", { name: "Halaman berikutnya" }),
-    ).toHaveAttribute("href", "/berita?halaman=2");
+    ).toHaveAttribute("href", "/berita/halaman/2");
   });
 
   it("renders page 2 with the April date and no date for Gelar KIPK", () => {

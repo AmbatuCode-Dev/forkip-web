@@ -3,30 +3,21 @@ import { getNewsPage, totalNewsPages } from "../data/news-posts";
 import { BeritaNewsList } from "./berita-news-list";
 
 /**
- * Reads the ?halaman=N search param (Next 16: searchParams is a Promise and
- * a request-time API, so this runs under a Suspense boundary while the
- * static shell — hero — prerenders). Invalid/out-of-range values clamp to
- * page 1.
+ * One page of the /berita list. The page number comes from the route
+ * (/berita is page 1, /berita/halaman/N the rest), so every page prerenders
+ * as static HTML.
  */
-export async function BeritaNewsSection({
-  searchParams,
+export function BeritaNewsSection({
+  page,
   posts,
 }: {
-  readonly searchParams: Promise<Record<string, string | string[] | undefined>>;
+  readonly page: number;
   readonly posts: readonly NewsPostContent[];
 }) {
-  const params = await searchParams;
-  const raw = params.halaman;
-  const requested = Array.isArray(raw) ? raw[0] : raw;
-  const parsed = requested === undefined ? 1 : Number.parseInt(requested, 10);
-  const totalPages = totalNewsPages(posts);
-  const page =
-    Number.isNaN(parsed) || parsed < 1 || parsed > totalPages ? 1 : parsed;
-
   return (
     <BeritaNewsList
       page={page}
-      totalPages={totalPages}
+      totalPages={totalNewsPages(posts)}
       totalItems={posts.length}
       posts={getNewsPage(posts, page)}
     />

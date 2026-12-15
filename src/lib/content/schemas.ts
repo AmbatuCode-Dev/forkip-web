@@ -8,6 +8,7 @@ export const telegramBotLinkSchema = z.strictObject({
 export const siteContentSchema = z.strictObject({
   name: z.string(),
   description: z.string(),
+  privacyNotice: z.string().min(1),
   telegramBot: telegramBotLinkSchema,
 });
 

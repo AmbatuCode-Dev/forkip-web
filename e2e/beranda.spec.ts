@@ -106,6 +106,34 @@ test.describe("Beranda", () => {
     });
   }
 
+  test("shows the footer privacy notice on every page", async ({ page }) => {
+    const notice =
+      "Website ini menyajikan informasi Forum KIP-Kuliah UNJ dan tidak meminta pengunjung mengisi data pribadi. Percakapan di bot mengikuti pemberitahuan privasi yang ditampilkan bot.";
+
+    for (const route of [
+      "/",
+      "/pengumuman",
+      "/program-unggulan",
+      "/pertanyaan-pengaduan",
+      "/berita",
+      "/berita/halaman/2",
+      "/berita/explore-kipk-2026",
+      "/penyewaan",
+      "/donat-dan-hibah",
+      "/program-kerja",
+      "/non-program-kerja",
+      "/rekrutmen",
+      "/pengunduran-diri",
+      "/halaman-yang-tidak-ada",
+    ]) {
+      await page.goto(route);
+      await expect(
+        page.getByRole("contentinfo").getByText(notice, { exact: true }),
+        route,
+      ).toBeAttached();
+    }
+  });
+
   test("shows the hero photo", async ({ page }) => {
     await page.goto("/");
 

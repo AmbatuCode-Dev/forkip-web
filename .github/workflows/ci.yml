@@ -54,13 +54,12 @@ jobs:
       - name: Build Next.js app
         run: pnpm build
 
-      - name: Upload Next.js build artifact
+      - name: Upload static export artifact
         uses: actions/upload-artifact@v4
         with:
-          name: nextjs-build
-          path: .next
+          name: static-export
+          path: out
           retention-days: 1
-          include-hidden-files: true
           if-no-files-found: error
 
   e2e:
@@ -83,11 +82,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Download Next.js build artifact
+      - name: Download static export artifact
         uses: actions/download-artifact@v4
         with:
-          name: nextjs-build
-          path: .next
+          name: static-export
+          path: out
 
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium
