@@ -67,4 +67,44 @@ test.describe("Pertanyaan & Pengaduan page", () => {
       page.getByText("© 2026 Forum KIP-K Universitas Negeri Jakarta"),
     ).toBeVisible();
   });
+
+  test("shows the static FAQ above the delegates, one answer open at a time", async ({
+    page,
+  }) => {
+    await page.goto("/pertanyaan-pengaduan");
+
+    const faq = page.locator("section", {
+      has: page.getByRole("heading", {
+        name: "Pertanyaan yang sering diajukan.",
+      }),
+    });
+    await expect(faq).toBeVisible();
+    const questions = faq.getByRole("button");
+    await expect(questions).toHaveCount(5);
+
+    const faqBox = await faq.boundingBox();
+    const delegatesBox = await page
+      .getByRole("heading", { name: "Hubungi delegasi fakultasmu." })
+      .boundingBox();
+    expect(faqBox && delegatesBox && faqBox.y < delegatesBox.y).toBe(true);
+
+    const first = faq.getByRole("button", {
+      name: /Alur pendaftaran KIP-K jalur SNBP\/SNBT/,
+    });
+    await first.click();
+    await expect(first).toHaveAttribute("aria-expanded", "true");
+    await expect(
+      faq.locator("strong", { hasText: "Daftarkan Seleksi" }),
+    ).toBeVisible();
+
+    const report = faq.getByRole("button", {
+      name: /Cara melapor penyalahgunaan KIP-K/,
+    });
+    await report.click();
+    await expect(first).toHaveAttribute("aria-expanded", "false");
+    await expect(
+      faq.getByRole("link", { name: "Hubungi +62 851-7503-6173 via WhatsApp" }),
+    ).toHaveAttribute("href", /^https:\/\/wa\.me\/6285175036173\?text=/);
+    await expect(page.getByText(/CATATAN HUMAS|PERLU DIISI/)).toHaveCount(0);
+  });
 });

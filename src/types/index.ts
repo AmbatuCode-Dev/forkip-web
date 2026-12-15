@@ -128,3 +128,24 @@ export interface HomeBeritaContent {
   readonly ctaButton: string;
   readonly ctaHref: string;
 }
+
+export interface FaqLink {
+  readonly label: string;
+  readonly href: string;
+}
+
+export interface FaqItem {
+  /** Row ID in the source FAQ sheet. */
+  readonly id: number;
+  /** Shown on the site; hidden rows stay in content/faq.mdx for later. */
+  readonly visible: boolean;
+  readonly category: string;
+  readonly question: string;
+  /** May use WhatsApp-style *bold*. */
+  readonly answer: string;
+  readonly link?: FaqLink;
+}
+
+export interface FaqContent {
+  readonly items: readonly FaqItem[];
+}

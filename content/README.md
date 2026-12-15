@@ -4,14 +4,15 @@ All public prose and records live in `content/` as MDX files. There is no CMS: e
 
 ## Layout
 
-| Path                     | What it holds                                            |
-| ------------------------ | -------------------------------------------------------- |
-| `site.mdx`               | Site name, description, privacy notice, Telegram bot     |
-| `navigation.mdx`         | CTA, route labels, header entries, and footer link lists |
-| `faculties/*.mdx`        | One file per faculty                                     |
-| `program-unggulan/*.mdx` | `spotlight.mdx` plus one file per program card           |
-| `berita/*.mdx`           | One file per news post                                   |
-| `home/berita.mdx`        | Beranda news section copy                                |
+| Path                     | What it holds                                               |
+| ------------------------ | ----------------------------------------------------------- |
+| `site.mdx`               | Site name, description, privacy notice, Telegram bot        |
+| `navigation.mdx`         | CTA, route labels, header entries, and footer link lists    |
+| `faculties/*.mdx`        | One file per faculty                                        |
+| `program-unggulan/*.mdx` | `spotlight.mdx` plus one file per program card              |
+| `berita/*.mdx`           | One file per news post                                      |
+| `home/berita.mdx`        | Beranda news section copy                                   |
+| `faq.mdx`                | FAQ on /pertanyaan-pengaduan (active rows of the FAQ sheet) |
 
 ## Frontmatter
 

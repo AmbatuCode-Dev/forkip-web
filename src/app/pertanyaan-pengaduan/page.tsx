@@ -3,6 +3,7 @@ import {
   getPertanyaanFaculties,
   PertanyaanPengaduanView,
 } from "@/features/pertanyaan-pengaduan";
+import { getFaq } from "@/lib/content/faq";
 
 export const metadata: Metadata = {
   title: "Pertanyaan & Pengaduan",
@@ -11,6 +12,9 @@ export const metadata: Metadata = {
 };
 
 export default async function PertanyaanPengaduanPage() {
-  const faculties = await getPertanyaanFaculties();
-  return <PertanyaanPengaduanView faculties={faculties} />;
+  const [faculties, faqItems] = await Promise.all([
+    getPertanyaanFaculties(),
+    getFaq(),
+  ]);
+  return <PertanyaanPengaduanView faculties={faculties} faqItems={faqItems} />;
 }

@@ -5,9 +5,11 @@ import { useRef } from "react";
 import { PageHero } from "@/components/layout/page-hero";
 import { ActionLink, UNAVAILABLE_LABEL } from "@/components/ui/action-link";
 import { useSectionReveal } from "@/features/home";
+import type { FaqItem } from "@/types";
 import { cn } from "@/utils/cn";
 import { kifNote, kontakRail, pertanyaanPengaduanHero } from "../data";
 import type { FacultyContact } from "../types";
+import { FaqSection } from "./faq-section";
 
 /**
  * /pertanyaan-pengaduan (Figma frame 422:681): hero, "Kontak delegasi ·
@@ -17,8 +19,11 @@ import type { FacultyContact } from "../types";
  */
 export function PertanyaanPengaduanView({
   faculties,
+  faqItems = [],
 }: {
   readonly faculties: readonly FacultyContact[];
+  /** Static FAQ shown above the delegation contacts. */
+  readonly faqItems?: readonly FaqItem[];
 }) {
   const contentRef = useRef<HTMLDivElement>(null);
   useSectionReveal(contentRef);
@@ -38,6 +43,8 @@ export function PertanyaanPengaduanView({
         ref={contentRef}
         className="mx-auto flex w-full max-w-300 flex-col gap-8 px-4 pt-18 pb-24 sm:px-4 xl:px-0"
       >
+        <FaqSection items={faqItems} />
+
         {/* Kontak delegasi · Indeks fakultas (rail + rows, gap 48) */}
         <section
           aria-label="Kontak delegasi fakultas"

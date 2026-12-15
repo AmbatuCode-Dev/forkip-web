@@ -14,5 +14,13 @@ export const kontakRail: KontakDelegasiRail = {
     "Sampaikan pertanyaan, pengaduan, keluhan, atau aspirasi lewat WhatsApp. Sertakan nama, fakultas, dan angkatan agar mudah ditindaklanjuti.",
 };
 
+/** Rail copy for the FAQ block above the delegation contacts. */
+export const faqRail: KontakDelegasiRail = {
+  eyebrow: "FAQ",
+  heading: "Pertanyaan yang sering diajukan.",
+  caption:
+    "Cek dulu jawabannya di sini. Kalau belum terjawab, hubungi delegasi fakultasmu di bawah.",
+};
+
 export const kifNote =
   "Laporan akan ditindaklanjuti oleh Delegasi Fakultas dari Divisi KIF (Koordinator Integrasi Fakultas) Forkip UNJ.";

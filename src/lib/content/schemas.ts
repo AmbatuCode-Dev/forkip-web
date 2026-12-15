@@ -130,3 +130,38 @@ export const homeBeritaContentSchema = z.strictObject({
   ctaButton: z.string(),
   ctaHref: z.string(),
 });
+
+/** Draft placeholders from the FAQ sheet that must never reach the site. */
+const faqDraftMarker = /\[(CATATAN HUMAS|PERLU DIISI)/;
+
+export const faqItemSchema = z.strictObject({
+  /** Row ID in the "Draf FAQ Bot WhatsApp FORKIP-K UNJ" sheet. */
+  id: z.number().int().positive(),
+  /** Shown on the site; the rest stay in the file for later. */
+  visible: z.boolean(),
+  category: z.string().min(1),
+  question: z.string().min(1),
+  /** May use WhatsApp-style *bold*; rendered as <strong>. */
+  answer: z
+    .string()
+    .min(1)
+    .refine((text) => !faqDraftMarker.test(text), {
+      message: "FAQ answer still contains a draft note",
+    }),
+  /** Optional contact shown under the answer. */
+  link: z
+    .strictObject({
+      label: z.string().min(1),
+      href: z.string().regex(/^https:\/\/wa\.me\/62\d{7,13}$/),
+    })
+    .optional(),
+});
+
+export const faqContentSchema = z.strictObject({
+  items: z
+    .array(faqItemSchema)
+    .refine(
+      (items) => new Set(items.map((item) => item.id)).size === items.length,
+      { message: "FAQ ids must be unique" },
+    ),
+});

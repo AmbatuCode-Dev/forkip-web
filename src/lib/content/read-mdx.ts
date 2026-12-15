@@ -27,6 +27,7 @@ export const contentFiles = [
   "berita/verifikasi-kipk-snbp",
   "berita/gelar-kipk",
   "home/berita",
+  "faq",
 ] as const;
 
 export type ContentFile = (typeof contentFiles)[number];
@@ -52,6 +53,7 @@ const contentPaths: Readonly<Record<ContentFile, string>> = {
   "berita/verifikasi-kipk-snbp": "berita/verifikasi-kipk-snbp.mdx",
   "berita/gelar-kipk": "berita/gelar-kipk.mdx",
   "home/berita": "home/berita.mdx",
+  faq: "faq.mdx",
 };
 
 /** Allowlisted news slugs; no slug is ever turned into a filesystem path. */

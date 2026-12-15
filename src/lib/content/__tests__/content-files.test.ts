@@ -9,6 +9,7 @@ import {
 } from "@/lib/content/read-mdx";
 import {
   facultyRecordSchema,
+  faqContentSchema,
   homeBeritaContentSchema,
   navigationContentSchema,
   newsPostContentSchema,
@@ -38,6 +39,7 @@ const schemasByFile: Readonly<Record<ContentFile, ZodType<unknown>>> = {
   "berita/verifikasi-kipk-snbp": newsPostContentSchema,
   "berita/gelar-kipk": newsPostContentSchema,
   "home/berita": homeBeritaContentSchema,
+  faq: faqContentSchema,
 };
 
 describe("content files", () => {
@@ -69,5 +71,40 @@ describe("content files", () => {
 
     const homeBerita = readFrontmatter("home/berita", homeBeritaContentSchema);
     expect(homeBerita.teaserSlugs).toHaveLength(4);
+  });
+
+  it("holds the 38 active FAQ rows with no draft notes, 5 of them visible", () => {
+    const faq = readFrontmatter("faq", faqContentSchema);
+    expect(faq.items).toHaveLength(38);
+    expect(
+      faq.items.filter((item) => item.visible).map((item) => item.id),
+    ).toEqual([1, 2, 22, 36, 41]);
+    // Inactive [PERLU DIISI HUMAS] rows stay out.
+    const ids = faq.items.map((item) => item.id);
+    for (const inactive of [13, 35, 39]) expect(ids).not.toContain(inactive);
+    const item32 = faq.items.find((item) => item.id === 32);
+    expect(item32?.answer).not.toContain("CATATAN");
+    expect(faq.items.find((item) => item.id === 41)?.link?.href).toBe(
+      "https://wa.me/6285175036173",
+    );
+  });
+
+  it("rejects FAQ answers that still carry draft notes or duplicate ids", () => {
+    const item = {
+      id: 1,
+      visible: true,
+      category: "A",
+      question: "Q",
+      answer: "Jawab.",
+    };
+    expect(faqContentSchema.safeParse({ items: [item] }).success).toBe(true);
+    expect(
+      faqContentSchema.safeParse({
+        items: [{ ...item, answer: "Jawab. [CATATAN HUMAS: isi]" }],
+      }).success,
+    ).toBe(false);
+    expect(
+      faqContentSchema.safeParse({ items: [item, { ...item }] }).success,
+    ).toBe(false);
   });
 });
