@@ -31,6 +31,8 @@ export interface Pengumuman {
    * (placeholder)" — the spec's "Foto pengumuman" tile.
    */
   readonly photoLabel: string;
+  /** Real photo under /public; absent keeps the placeholder tile. */
+  readonly image?: string;
   /** Body paragraphs rendered under the title. */
   readonly paragraphs: readonly string[];
   /** Optional lead-in line above the detail rows (SNBP verification card). */

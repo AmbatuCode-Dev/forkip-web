@@ -16,7 +16,7 @@ export const nonProgramItems: readonly NonProgramItem[] = [
     title: "Pelatihan Anggota KIF",
     photoLabel: "Pelatihan Anggota KIF",
     photoVariant: 1,
-    body: "Pelatihan ini membekali staf KIF dengan pemahaman tentang tanggung jawab mereka sebagai penghubung informasi di tingkat fakultas. Peserta mempelajari alur koordinasi untuk menyampaikan informasi, menghimpun aspirasi, dan menindaklanjuti kendala mahasiswa.",
+    body: "Pelatihan ini membekali staf KIF dengan pemahaman tentang tanggung jawab mereka sebagai penghubung informasi di tingkat fakultas. Peserta mempelajari alur koordinasi untuk menyampaikan informasi, menghimpun aspirasi, dan menindaklanjuti kendala mahasiswa. Kegiatan ini dilaksanakan pada 21 Februari 2026.",
     archiveHref: pelatihanKifDriveHref,
     reportHref: pelatihanKifDriveHref,
   },

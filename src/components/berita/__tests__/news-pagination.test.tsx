@@ -89,10 +89,10 @@ describe("NewsPagination", () => {
     );
 
     const next = screen.getByRole("link", { name: "Halaman berikutnya" });
-    expect(next).toHaveAttribute("href", "/berita/halaman/2");
+    expect(next).toHaveAttribute("href", "/berita?halaman=2");
     expect(screen.getByRole("link", { name: "Halaman 2" })).toHaveAttribute(
       "href",
-      "/berita/halaman/2",
+      "/berita?halaman=2",
     );
   });
 });

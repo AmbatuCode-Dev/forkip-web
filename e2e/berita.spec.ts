@@ -83,7 +83,7 @@ test.describe("Berita page", () => {
         /Pada 12 Februari 2026, FORKIP UNJ menyelenggarakan Explore KIPK 2026/,
       );
       const image = card.getByRole("img", {
-        name: "Foto Dokumentasi sosialisasi Explore KIPK 2026. (placeholder)",
+        name: "Foto Dokumentasi sosialisasi Explore KIPK 2026.",
       });
 
       for (const locator of [title, excerpt, image]) {
@@ -109,39 +109,10 @@ test.describe("Berita page", () => {
     ).toBeVisible();
   });
 
-  test("paginates to /berita/halaman/2 and back to /berita", async ({
+  test("renders page 2 via ?halaman=2 with supplied cards", async ({
     page,
   }) => {
-    await page.goto("/berita");
-
-    await page.getByRole("link", { name: "Halaman 2" }).click();
-    await expect(page).toHaveURL(/\/berita\/halaman\/2$/);
-    await expect(
-      page.getByText("Halaman 2 dari 2", { exact: true }),
-    ).toBeVisible();
-
-    await page.getByRole("link", { name: "Halaman 1" }).click();
-    await expect(page).toHaveURL(/\/berita$/);
-    await expect(
-      page.getByText("Halaman 1 dari 2", { exact: true }),
-    ).toBeVisible();
-  });
-
-  test("shows the 404 page for a page number that does not exist", async ({
-    page,
-  }) => {
-    const response = await page.goto("/berita/halaman/9");
-
-    expect(response?.status()).toBe(404);
-    await expect(
-      page.getByRole("heading", { name: "Halaman Tidak Ditemukan" }),
-    ).toBeVisible();
-  });
-
-  test("renders page 2 via /berita/halaman/2 with supplied cards", async ({
-    page,
-  }) => {
-    await page.goto("/berita/halaman/2");
+    await page.goto("/berita?halaman=2");
 
     await expect(
       page.getByRole("heading", { name: "Verifikasi KIPK SNBP" }),

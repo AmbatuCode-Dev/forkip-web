@@ -102,6 +102,34 @@ describe("ProgramUnggulanContent", () => {
     }
   });
 
+  it("installs the Explore KIP-Kuliah photo and keeps Indikasi as a placeholder", () => {
+    renderContent();
+
+    const explore = cards.find((card) => card.title === "Explore KIP-Kuliah");
+    expect(explore?.image).toBe(
+      "/images/Sosialisasi KIPK/explore-kipk-01.webp",
+    );
+    const exploreArticle = screen
+      .getByRole("heading", { level: 3, name: "Explore KIP-Kuliah" })
+      .closest("article") as HTMLElement;
+    const exploreImg = within(exploreArticle).getByRole("img", {
+      name: "Foto Explore KIP-Kuliah",
+    });
+    expect(exploreImg).toHaveAttribute(
+      "src",
+      expect.stringContaining("explore-kipk-01.webp"),
+    );
+
+    const indikasiArticle = screen
+      .getByRole("heading", { level: 3, name: "Indikasi" })
+      .closest("article") as HTMLElement;
+    expect(
+      within(indikasiArticle).getByRole("img", {
+        name: "Foto Indikasi (placeholder)",
+      }),
+    ).toHaveAttribute("src", expect.stringContaining("placehold.co"));
+  });
+
   it("links the spotlight and actionable cards to their own archive URLs", () => {
     renderContent();
 

@@ -25,6 +25,7 @@ export const pengumumanList: readonly Pengumuman[] = [
     tag: "Eligible",
     title: "Pengumuman Hasil Verifikasi Berkas KIPK Jalur SNBP (Eligible)",
     photoLabel: "pengumuman",
+    image: "/images/Verifikasi KIPK/SNBP/verifikasi-kipk-snbp-02.webp",
     paragraphs: [
       "Sehubungan dengan telah selesainya rangkaian proses verifikasi data dan pemberkasan fisik bagi calon penerima KIP Kuliah jalur Seleksi Nasional Berbasis Prestasi (SNBP) yang dilaksanakan pada 6 – 10 April 2026 di Aula Latief Hendraningrat, Gedung Dewi Sartika, Kampus A UNJ, Pengelola KIPK UNJ resmi merilis daftar mahasiswa yang dinyatakan “LOLOS”",
     ],
@@ -51,6 +52,7 @@ export const pengumumanList: readonly Pengumuman[] = [
     tag: "Pengumuman",
     title: "Verifikasi Berkas KIPK Jalur SNBP",
     photoLabel: "pengumuman",
+    image: "/images/Verifikasi KIPK/SNBP/verifikasi-kipk-snbp-01.webp",
     paragraphs: [
       "Forum KIPK UNJ menginformasikan bahwa proses verifikasi data bagi calon penerima KIP Kuliah melalui jalur Seleksi Nasional Berbasis Prestasi (SNBP) akan segera dilaksanakan. Kegiatan ini bertujuan untuk memastikan validitas data serta kelengkapan berkas administrasi calon mahasiswa.",
     ],

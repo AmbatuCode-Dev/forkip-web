@@ -4,7 +4,7 @@ This document describes the structure, conventions, and tooling of `forkip-web`.
 
 ## Tech Stack
 
-- **Framework**: Next.js 16 (App Router, Turbopack, static export via `output: "export"`; `cacheComponents`/`partialPrefetching` stay off because export mode does not support them)
+- **Framework**: Next.js 16 (App Router, Turbopack, `cacheComponents`, `partialPrefetching`)
 - **UI & Styling**: React 19, Tailwind CSS v4 (`@tailwindcss/turbopack`), `class-variance-authority` (`cva`), `clsx`, `tailwind-merge`
 - **Language & Validation**: TypeScript 5 (`strict: true`), Zod v4
 - **Code Quality**: Biome (linting, formatting, import sorting, import boundaries), ESLint (Tailwind class rules), Stylelint (CSS token discipline), dependency-cruiser (layering), ts-morph (structure gate), Lefthook (Git hooks)
@@ -24,12 +24,10 @@ This document describes the structure, conventions, and tooling of `forkip-web`.
 ├── public/                        # Static assets served from /
 ├── scripts/
 │   ├── check-structure.mjs        # ts-morph structure gate (pnpm check:structure)
-│   ├── protect-main.mjs           # Local pre-commit/pre-push main branch guard
-│   └── serve-out.mjs              # Static server for the out/ export (pnpm start, CI E2E)
+│   └── protect-main.mjs           # Local pre-commit/pre-push main branch guard
 ├── src/
 │   ├── app/                       # Thin App Router routes, layouts, boundaries
-│   │   ├── berita/page.tsx        # /berita route (news list page 1)
-│   │   ├── berita/halaman/[halaman]/page.tsx # /berita/halaman/N (pages ≥ 2, generateStaticParams)
+│   │   ├── berita/page.tsx        # /berita route
 │   │   ├── berita/[slug]/page.tsx # /berita/[slug] article detail route
 │   │   ├── donat-dan-hibah/page.tsx # /donat-dan-hibah route
 │   │   ├── non-program-kerja/page.tsx # /non-program-kerja route
@@ -84,7 +82,7 @@ This document describes the structure, conventions, and tooling of `forkip-web`.
 ├── biome.json                     # Biome formatter, linter, and import-boundary rules
 ├── eslint.config.mjs              # ESLint Tailwind class gate (pnpm lint:tw)
 ├── lefthook.yml                   # Git pre-commit and pre-push hooks
-├── next.config.ts                 # Next.js configuration (output: "export", unoptimized images)
+├── next.config.ts                 # Next.js configuration
 ├── playwright.config.ts           # Playwright E2E configuration
 ├── tsconfig.json                  # TypeScript configuration (@/* -> ./src/*)
 ├── vitest.config.mts              # Vitest + React + jsdom configuration
@@ -148,7 +146,7 @@ Three complementary tools enforce this:
   - `e2e/**` is excluded from Vitest.
 - **End-to-End Tests (`Playwright`)**:
   - Located in `e2e/` (one spec per route) and configured in `playwright.config.ts` targeting Chromium.
-  - Runs against `pnpm dev --port 3000` locally and `pnpm start --port 3000` in CI (`CI=true`), where `pnpm start` serves the static export in `out/` through `scripts/serve-out.mjs`.
+  - Runs against `pnpm dev --port 3000` locally and `pnpm start --port 3000` in CI (`CI=true`).
   - **Locator conventions (avoid strict-mode failures):**
     - Header nav items under the **Layanan / Organisasi dropdowns are NOT top-level banner links**. Do not assert `getByRole('banner').getByRole('link', { name })` for them; either open the dropdown (`getByRole('button', { name: 'Organisasi' })`) and assert the link inside, or assert the page breadcrumb/H1 instead. Dropdown link accessible names are title + description (no division chip), so anchor with a regex (e.g. `/^Program Kerja/`).
     - Use `exact: true` for headings/text that are substrings of other elements (e.g. "Verifikasi Berkas KIPK Jalur SNBP" also appears inside the longer "Pengumuman Hasil Verifikasi … (Eligible)" title, and a date string can appear in both a paragraph and a detail row).
@@ -167,15 +165,15 @@ Gate catalog (all must exit 0):
 | `pnpm check:structure` | ts-morph (`scripts/check-structure.mjs`)                    | Feature shape (`index.ts` + `components/` + `types/`), `"use client"` only in `app/error.tsx` & `app/provider.tsx`; warns on `src/hooks` files, `page.tsx` > 60 lines, features without `__tests__/` |
 | `pnpm typecheck`       | `next typegen && tsc --noEmit`                              | Type safety                                                                                                                                                                                          |
 | `pnpm test`            | Vitest                                                      | Unit & component tests                                                                                                                                                                               |
-| `pnpm build`           | Next.js                                                     | Production build as a static export (`out/`)                                                                                                                                                         |
-| `pnpm test:e2e`        | Playwright                                                  | End-to-end tests (dev server locally, static export in CI)                                                                                                                                           |
+| `pnpm build`           | Next.js                                                     | Production build                                                                                                                                                                                     |
+| `pnpm test:e2e`        | Playwright                                                  | End-to-end tests against the production server                                                                                                                                                       |
 
 - **Local Git Hooks (`lefthook.yml`)**:
   - `pre-commit` (parallel): blocks direct commits to `main` (`scripts/protect-main.mjs commit`), runs Biome (`biome check --write` with `stage_fixed: true`) on staged files, runs `pnpm lint:css` when CSS is staged, `pnpm lint:tw` when TSX is staged, and `pnpm typecheck`.
   - `pre-push`: blocks direct pushes to `main` (`scripts/protect-main.mjs push`), runs `pnpm test` (`vitest run`), `pnpm depcruise`, and `pnpm check:structure`.
 - **CI Pipeline (`.github/workflows/ci.yml`)**:
-  - `quality` job: `pnpm lint` -> `pnpm lint:css` -> `pnpm lint:tw` -> `pnpm depcruise` -> `pnpm check:structure` -> `pnpm typecheck` -> `pnpm test` -> `pnpm build`, uploading the `out/` static export as an artifact.
-  - `e2e` job: downloads `out/`, installs Playwright Chromium, and runs `pnpm test:e2e` against the static export served by `pnpm start`.
+  - `quality` job: `pnpm lint` -> `pnpm lint:css` -> `pnpm lint:tw` -> `pnpm depcruise` -> `pnpm check:structure` -> `pnpm typecheck` -> `pnpm test` -> `pnpm build`, uploading `.next` as an artifact.
+  - `e2e` job: downloads `.next`, installs Playwright Chromium, and runs `pnpm test:e2e` against the production server.
 - **GitHub Branch Ruleset (`.github/rulesets/protect-main.json`)**:
   - Protects `refs/heads/main` against deletion and non-fast-forward pushes, requires pull requests with 1 approving review and resolved threads, and requires both CI status checks (`Lint, Typecheck, Unit Tests & Build` and `Playwright E2E`).
   - Apply once a GitHub remote is linked via `gh api repos/{owner}/{repo}/rulesets --method POST --input .github/rulesets/protect-main.json`.

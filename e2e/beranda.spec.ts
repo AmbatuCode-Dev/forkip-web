@@ -108,7 +108,7 @@ test.describe("Beranda", () => {
 
   test("shows the footer privacy notice on every page", async ({ page }) => {
     const notice =
-      "Website ini menyajikan informasi Forum KIP-Kuliah UNJ dan tidak meminta pengunjung mengisi data pribadi. Percakapan di bot mengikuti pemberitahuan privasi yang ditampilkan bot.";
+      "Website ini menyajikan informasi Forum KIP-Kuliah UNJ dan tidak mengumpulkan atau menyimpan data pribadi pengunjung. Beberapa halaman tertaut ke Google Form untuk pendaftaran atau pengumpulan tanggapan yang bersifat sukarela dan tunduk pada kebijakan privasi Google. Percakapan di bot mengikuti pemberitahuan privasi yang ditampilkan bot.";
 
     for (const route of [
       "/",
@@ -116,7 +116,7 @@ test.describe("Beranda", () => {
       "/program-unggulan",
       "/pertanyaan-pengaduan",
       "/berita",
-      "/berita/halaman/2",
+      "/berita?halaman=2",
       "/berita/explore-kipk-2026",
       "/penyewaan",
       "/donat-dan-hibah",

@@ -79,11 +79,17 @@ describe("ProgramKerjaView", () => {
     ).toBeNull();
   });
 
-  it("renders all 5 program cards with tag pill and photo placeholder", () => {
+  it("renders all 5 program cards with tag pill, real photos on the first three, and placeholders on the rest", () => {
     render(<ProgramKerjaView />);
 
     const cards = screen.getAllByRole("article");
     expect(cards).toHaveLength(5);
+
+    const realPhotos: Record<string, string> = {
+      "Explore KIP-Kuliah": "explore-kipk-01.webp",
+      BUSAMAKIP: "busamakip-01.webp",
+      "Verif Akademik SNBP": "verifikasi-kipk-snbp-01.webp",
+    };
 
     for (const title of [
       "Explore KIP-Kuliah",
@@ -98,11 +104,24 @@ describe("ProgramKerjaView", () => {
       expect(
         within(card as HTMLElement).getByText("Program Kerja"),
       ).toBeInTheDocument();
-      expect(
-        within(card as HTMLElement).getByRole("img", {
-          name: `Foto ${title} (placeholder)`,
-        }),
-      ).toHaveAttribute("src", expect.stringContaining("placehold.co"));
+      const filename = realPhotos[title];
+      if (filename) {
+        const img = within(card as HTMLElement).getByRole("img", {
+          name: `Foto ${title}`,
+        });
+        expect(img).toHaveAttribute("src", expect.stringContaining(filename));
+        expect(
+          within(card as HTMLElement).queryByRole("img", {
+            name: `Foto ${title} (placeholder)`,
+          }),
+        ).toBeNull();
+      } else {
+        expect(
+          within(card as HTMLElement).getByRole("img", {
+            name: `Foto ${title} (placeholder)`,
+          }),
+        ).toHaveAttribute("src", expect.stringContaining("placehold.co"));
+      }
     }
   });
 

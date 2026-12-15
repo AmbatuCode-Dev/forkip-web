@@ -25,6 +25,34 @@ describe("PengumumanContent", () => {
     }
   });
 
+  it("renders distinct real photos on both cards", () => {
+    renderWithProviders(<PengumumanContent />);
+
+    const expected: Record<string, string> = {
+      "Pengumuman Hasil Verifikasi Berkas KIPK Jalur SNBP (Eligible)":
+        "verifikasi-kipk-snbp-02.webp",
+      "Verifikasi Berkas KIPK Jalur SNBP": "verifikasi-kipk-snbp-01.webp",
+    };
+
+    for (const pengumuman of pengumumanList) {
+      const heading = screen.getByRole("heading", {
+        level: 2,
+        name: pengumuman.title,
+      });
+      const card = heading.closest("article") as HTMLElement;
+      const img = within(card).getByRole("img", { name: "Foto pengumuman" });
+      expect(img).toHaveAttribute(
+        "src",
+        expect.stringContaining(expected[pengumuman.title] ?? ""),
+      );
+      expect(
+        within(card).queryByRole("img", {
+          name: "Foto pengumuman (placeholder)",
+        }),
+      ).toBeNull();
+    }
+  });
+
   it("renders the Eligible card gold-tint SIUKAT note and action buttons", () => {
     renderWithProviders(<PengumumanContent />);
 

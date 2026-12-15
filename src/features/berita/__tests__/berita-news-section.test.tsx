@@ -1,12 +1,6 @@
 import { cleanup } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import {
-  BeritaNewsSection,
-  beritaPageHref,
-  beritaPageStaticParams,
-  getBeritaPosts,
-  parseBeritaPage,
-} from "@/features/berita";
+import { BeritaNewsSection, getBeritaPosts } from "@/features/berita";
 import { renderWithProviders, screen } from "@/testing/test-utils";
 import type { NewsPostContent } from "@/types";
 
@@ -18,6 +12,8 @@ beforeAll(async () => {
   posts = await getBeritaPosts();
 });
 
+const lastPage = () => Math.max(...posts.map((post) => post.page));
+
 /** The pagination bar states "Halaman X dari Y" (visible + sr-only copy). */
 function expectCurrentPage(page: number, totalPages: number) {
   expect(
@@ -25,9 +21,22 @@ function expectCurrentPage(page: number, totalPages: number) {
   ).toHaveLength(2);
 }
 
-describe("BeritaNewsSection", () => {
-  it("renders page 1 posts", () => {
-    renderWithProviders(<BeritaNewsSection page={1} posts={posts} />);
+/**
+ * The clamp lives in BeritaNewsSection: ?halaman resolves against the
+ * explicit page numbers in content. Out-of-range/invalid values fall
+ * back to page 1; array params (repeated query key) use the first entry.
+ */
+async function renderSection(halaman: string | string[] | undefined) {
+  const section = await BeritaNewsSection({
+    searchParams: Promise.resolve({ halaman }),
+    posts,
+  });
+  renderWithProviders(section);
+}
+
+describe("BeritaNewsSection searchParams clamp", () => {
+  it("renders page 1 for a non-numeric ?halaman", async () => {
+    await renderSection("abc");
 
     expect(
       screen.getByRole("heading", { name: "Explore KIPK 2026" }),
@@ -35,30 +44,39 @@ describe("BeritaNewsSection", () => {
     expectCurrentPage(1, 2);
   });
 
-  it("renders page 2 posts", () => {
-    renderWithProviders(<BeritaNewsSection page={2} posts={posts} />);
+  it("clamps ?halaman=0 to page 1", async () => {
+    await renderSection("0");
+
+    expect(
+      screen.getByRole("heading", { name: "Explore KIPK 2026" }),
+    ).toBeInTheDocument();
+    expectCurrentPage(1, 2);
+  });
+
+  it("clamps an out-of-range ?halaman to page 1", async () => {
+    await renderSection("99");
+
+    expect(
+      screen.getByRole("heading", { name: "Explore KIPK 2026" }),
+    ).toBeInTheDocument();
+    expectCurrentPage(1, 2);
+  });
+
+  it("renders the last page for ?halaman beyond the data", async () => {
+    await renderSection(String(lastPage()));
+
+    expect(
+      screen.getByRole("heading", { name: "Verifikasi KIPK SNBP" }),
+    ).toBeInTheDocument();
+    expectCurrentPage(lastPage(), 2);
+  });
+
+  it("uses the first entry when ?halaman is an array", async () => {
+    await renderSection(["2"]);
 
     expect(
       screen.getByRole("heading", { name: "Verifikasi KIPK SNBP" }),
     ).toBeInTheDocument();
     expectCurrentPage(2, 2);
-  });
-});
-
-describe("berita static pagination", () => {
-  it("links page 1 to /berita and later pages to /berita/halaman/N", () => {
-    expect(beritaPageHref(1)).toBe("/berita");
-    expect(beritaPageHref(2)).toBe("/berita/halaman/2");
-  });
-
-  it("generates static params for every page after the first", () => {
-    expect(beritaPageStaticParams(posts)).toEqual([{ halaman: "2" }]);
-  });
-
-  it("parses only canonical page numbers from 2 to the last page", () => {
-    expect(parseBeritaPage("2", posts)).toBe(2);
-    for (const raw of ["1", "0", "02", "3", "99", "abc", "-1", "2.5"]) {
-      expect(parseBeritaPage(raw, posts)).toBeNull();
-    }
   });
 });

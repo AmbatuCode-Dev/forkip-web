@@ -228,8 +228,8 @@ describe("BerandaPage", () => {
         "Sosialisasi ini membantu calon mahasiswa mengenal program KIP Kuliah dan memahami informasi dasar terkait pendaftaran.",
       ),
     ).toBeVisible();
-    // The Sosialisasi card carries the real program photo; the other two
-    // cards keep their placeholder tiles.
+    // The Sosialisasi and Explore cards carry real program photos; the
+    // Indikasi card keeps its placeholder tile.
     const sosialisasiImg = screen.getByRole("img", {
       name: "Foto Sosialisasi KIP-K Kuliah",
     });
@@ -237,11 +237,18 @@ describe("BerandaPage", () => {
       "src",
       expect.stringContaining("sosialisasi-kipk-program.webp"),
     );
+    const exploreImg = screen.getByRole("img", {
+      name: "Foto Explore KIP-Kuliah",
+    });
+    expect(exploreImg).toHaveAttribute(
+      "src",
+      expect.stringContaining("explore-kipk-01.webp"),
+    );
     expect(
-      screen.getByRole("img", {
+      screen.queryByRole("img", {
         name: "Foto Explore KIP-Kuliah (placeholder)",
       }),
-    ).toBeInTheDocument();
+    ).not.toBeInTheDocument();
     expect(
       screen.getByRole("img", { name: "Foto Indikasi (placeholder)" }),
     ).toBeInTheDocument();

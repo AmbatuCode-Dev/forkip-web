@@ -13,7 +13,7 @@ const site: SiteContent = {
   description:
     "Forum KIPK UNJ merupakan sebuah wadah untuk mengurus berbagai hal yang berhubungan dengan mahasiswa penerima KIP-K di UNJ",
   privacyNotice:
-    "Website ini menyajikan informasi Forum KIP-Kuliah UNJ dan tidak meminta pengunjung mengisi data pribadi. Percakapan di bot mengikuti pemberitahuan privasi yang ditampilkan bot.",
+    "Website ini menyajikan informasi Forum KIP-Kuliah UNJ dan tidak mengumpulkan atau menyimpan data pribadi pengunjung. Beberapa halaman tertaut ke Google Form untuk pendaftaran atau pengumpulan tanggapan yang bersifat sukarela dan tunduk pada kebijakan privasi Google. Percakapan di bot mengikuti pemberitahuan privasi yang ditampilkan bot.",
   telegramBot: {
     label: "Tanya Bot KIP-K di Telegram (prototipe)",
     href: "https://t.me/TanyaKipkUnj_bot",
@@ -164,7 +164,7 @@ describe("SiteFooter", () => {
 
     expect(
       screen.getByText(
-        "Website ini menyajikan informasi Forum KIP-Kuliah UNJ dan tidak meminta pengunjung mengisi data pribadi. Percakapan di bot mengikuti pemberitahuan privasi yang ditampilkan bot.",
+        "Website ini menyajikan informasi Forum KIP-Kuliah UNJ dan tidak mengumpulkan atau menyimpan data pribadi pengunjung. Beberapa halaman tertaut ke Google Form untuk pendaftaran atau pengumpulan tanggapan yang bersifat sukarela dan tunduk pada kebijakan privasi Google. Percakapan di bot mengikuti pemberitahuan privasi yang ditampilkan bot.",
       ),
     ).toBeInTheDocument();
   });
