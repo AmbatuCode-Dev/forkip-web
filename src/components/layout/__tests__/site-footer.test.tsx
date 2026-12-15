@@ -12,6 +12,10 @@ const site: SiteContent = {
   name: "Forum KIPK UNJ",
   description:
     "Forum KIPK UNJ merupakan sebuah wadah untuk mengurus berbagai hal yang berhubungan dengan mahasiswa penerima KIP-K di UNJ",
+  telegramBot: {
+    label: "Tanya Bot KIP-K di Telegram (prototipe)",
+    href: "https://t.me/TanyaKipkUnj_bot",
+  },
 };
 
 const navigation: NavigationContent = {
@@ -140,6 +144,17 @@ describe("SiteFooter", () => {
     expect(
       screen.getByRole("link", { name: "Email humasnyaforkip@gmail.com" }),
     ).toHaveAttribute("href", "mailto:humasnyaforkip@gmail.com");
+  });
+
+  it("renders the Telegram bot button opening the bot in a new tab", () => {
+    render(<SiteFooter {...props} />);
+
+    const bot = screen.getByRole("link", {
+      name: "Tanya Bot KIP-K di Telegram (prototipe)",
+    });
+    expect(bot).toHaveAttribute("href", "https://t.me/TanyaKipkUnj_bot");
+    expect(bot).toHaveAttribute("target", "_blank");
+    expect(bot).toHaveAttribute("rel", "noopener noreferrer");
   });
 
   it("renders contact CTA, map embed, and copyright", () => {

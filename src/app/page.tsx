@@ -3,14 +3,16 @@ import { getFaculties } from "@/lib/content/faculties";
 import { getHomeBerita } from "@/lib/content/home";
 import { getNewsPosts } from "@/lib/content/news";
 import { getProgramCards, getProgramSpotlight } from "@/lib/content/program";
+import { getSite } from "@/lib/content/site";
 
 export default async function HomePage() {
-  const [faculties, spotlight, cards, berita, posts] = await Promise.all([
+  const [faculties, spotlight, cards, berita, posts, site] = await Promise.all([
     getFaculties(),
     getProgramSpotlight(),
     getProgramCards(),
     getHomeBerita(),
     getNewsPosts(),
+    getSite(),
   ]);
 
   return (
@@ -20,6 +22,7 @@ export default async function HomePage() {
       cards={cards}
       berita={berita}
       posts={posts}
+      telegramBot={site.telegramBot}
     />
   );
 }

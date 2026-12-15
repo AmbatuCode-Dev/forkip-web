@@ -9,9 +9,16 @@ export interface SiteConfig {
   readonly nav: readonly NavItem[];
 }
 
+/** External link to the KIP-K Telegram bot (content/site.mdx). */
+export interface TelegramBotLink {
+  readonly label: string;
+  readonly href: string;
+}
+
 export interface SiteContent {
   readonly name: string;
   readonly description: string;
+  readonly telegramBot: TelegramBotLink;
 }
 
 export interface NavigationRoute {

@@ -1,8 +1,14 @@
 import { z } from "zod";
 
+export const telegramBotLinkSchema = z.strictObject({
+  label: z.string().min(1),
+  href: z.string().regex(/^https:\/\/t\.me\/[A-Za-z0-9_]+$/),
+});
+
 export const siteContentSchema = z.strictObject({
   name: z.string(),
   description: z.string(),
+  telegramBot: telegramBotLinkSchema,
 });
 
 export const navigationRouteSchema = z.strictObject({

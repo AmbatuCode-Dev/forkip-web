@@ -4,6 +4,7 @@ import type {
   NewsPostContent,
   ProgramCardContent,
   ProgramSpotlightContent,
+  TelegramBotLink,
 } from "@/types";
 import { BeritaSection } from "./berita-section";
 import { DelegasiSection } from "./delegasi-section";
@@ -20,6 +21,7 @@ export interface BerandaPageProps {
   readonly cards: readonly ProgramCardContent[];
   readonly berita: HomeBeritaContent;
   readonly posts: readonly NewsPostContent[];
+  readonly telegramBot: TelegramBotLink;
 }
 
 /**
@@ -33,10 +35,11 @@ export async function BerandaPage({
   cards,
   berita,
   posts,
+  telegramBot,
 }: BerandaPageProps) {
   return (
     <>
-      <HeroSection />
+      <HeroSection telegramBot={telegramBot} />
       <DelegasiSection faculties={faculties} />
       <FungsiSection />
       <VisiMisiSection />

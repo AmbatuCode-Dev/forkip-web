@@ -69,6 +69,43 @@ test.describe("Beranda", () => {
     ).toBeVisible();
   });
 
+  for (const viewport of [
+    { name: "mobile", width: 375, height: 812 },
+    { name: "desktop", width: 1280, height: 800 },
+  ]) {
+    test(`shows the Telegram bot button in the hero and footer (${viewport.name})`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport);
+      await page.goto("/");
+
+      const label = "Tanya Bot KIP-K di Telegram (prototipe)";
+      const hero = page
+        .locator("#home-hero")
+        .getByRole("link", { name: label });
+      const footer = page
+        .getByRole("contentinfo")
+        .getByRole("link", { name: label });
+
+      for (const bot of [hero, footer]) {
+        await bot.scrollIntoViewIfNeeded();
+        await expect(bot).toBeVisible();
+        await expect(bot).toHaveAttribute(
+          "href",
+          "https://t.me/TanyaKipkUnj_bot",
+        );
+        await expect(bot).toHaveAttribute("target", "_blank");
+        await expect(bot).toHaveAttribute("rel", "noopener noreferrer");
+        // The label wraps instead of overflowing the viewport.
+        const box = await bot.boundingBox();
+        expect(box).not.toBeNull();
+        expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(
+          viewport.width,
+        );
+      }
+    });
+  }
+
   test("shows the hero photo", async ({ page }) => {
     await page.goto("/");
 

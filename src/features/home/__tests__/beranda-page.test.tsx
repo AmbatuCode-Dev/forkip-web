@@ -4,6 +4,7 @@ import { getFaculties } from "@/lib/content/faculties";
 import { getHomeBerita } from "@/lib/content/home";
 import { getNewsPosts } from "@/lib/content/news";
 import { getProgramCards, getProgramSpotlight } from "@/lib/content/program";
+import { getSite } from "@/lib/content/site";
 import { cleanup, fireEvent, render, screen } from "@/testing/test-utils";
 import { buildBeritaSectionContent } from "../data/berita-view";
 
@@ -11,14 +12,24 @@ afterEach(cleanup);
 
 /** BerandaPage is async: resolve its element with content DTOs, then render. */
 async function renderPage() {
-  const [faculties, spotlight, cards, berita, posts] = await Promise.all([
+  const [faculties, spotlight, cards, berita, posts, site] = await Promise.all([
     getFaculties(),
     getProgramSpotlight(),
     getProgramCards(),
     getHomeBerita(),
     getNewsPosts(),
+    getSite(),
   ]);
-  render(await BerandaPage({ faculties, spotlight, cards, berita, posts }));
+  render(
+    await BerandaPage({
+      faculties,
+      spotlight,
+      cards,
+      berita,
+      posts,
+      telegramBot: site.telegramBot,
+    }),
+  );
 }
 
 describe("BerandaPage", () => {
@@ -28,6 +39,17 @@ describe("BerandaPage", () => {
     const h1 = screen.getByRole("heading", { level: 1 });
     expect(h1.textContent).toContain("Forum");
     expect(h1.textContent).toContain("KIPK UNJ");
+  });
+
+  it("links the hero Telegram bot button to the bot in a new tab", async () => {
+    await renderPage();
+
+    const bot = screen.getByRole("link", {
+      name: "Tanya Bot KIP-K di Telegram (prototipe)",
+    });
+    expect(bot).toHaveAttribute("href", "https://t.me/TanyaKipkUnj_bot");
+    expect(bot).toHaveAttribute("target", "_blank");
+    expect(bot).toHaveAttribute("rel", "noopener noreferrer");
   });
 
   it("renders the required section headings", async () => {

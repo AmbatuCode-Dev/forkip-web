@@ -1,4 +1,4 @@
-import { Instagram, Mail, Tiktok, X } from "@coolicons/react";
+import { Instagram, Mail, Telegram, Tiktok, X } from "@coolicons/react";
 import Image from "next/image";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
@@ -98,6 +98,15 @@ export function SiteFooter({ site, navigation }: SiteFooterProps) {
                 </a>
               ))}
             </div>
+            <a
+              href={site.telegramBot.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex min-h-10 items-center gap-2 self-start rounded-full border border-border-sand bg-white px-4 py-2 text-sm leading-5 font-medium text-ink transition-colors hover:bg-surface-50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            >
+              <Telegram aria-hidden="true" className="size-4 shrink-0" />
+              {site.telegramBot.label}
+            </a>
           </div>
 
           <nav aria-label="Menu footer" className="flex-1">

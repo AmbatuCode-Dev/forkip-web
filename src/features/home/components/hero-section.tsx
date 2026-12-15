@@ -1,7 +1,8 @@
-import { Play } from "@coolicons/react";
+import { Play, Telegram } from "@coolicons/react";
 import Image from "next/image";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
+import type { TelegramBotLink } from "@/types";
 import { heroCopy, heroTrustLinks } from "../data";
 import { HeroMotion } from "./hero-motion";
 
@@ -32,7 +33,11 @@ function PlayCircle({ className }: { className?: string }) {
  * shaped sky scrim. Copy sits in the open sky, upper-left, clear of the group
  * and the UNJ sign below.
  */
-export function HeroSection() {
+export interface HeroSectionProps {
+  readonly telegramBot: TelegramBotLink;
+}
+
+export function HeroSection({ telegramBot }: HeroSectionProps) {
   return (
     <section
       id="home-hero"
@@ -103,6 +108,20 @@ export function HeroSection() {
                 </span>
               </a>
             </div>
+
+            <a
+              data-hero-reveal
+              href={telegramBot.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 self-start rounded-full border border-white/40 bg-white/10 px-4 py-2 text-sm leading-5 font-medium text-white backdrop-blur-sm transition-colors hover:border-white/70 hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none sm:text-base sm:leading-6"
+            >
+              <Telegram
+                aria-hidden="true"
+                className="size-4 shrink-0 sm:size-5"
+              />
+              {telegramBot.label}
+            </a>
 
             <ul
               data-hero-reveal

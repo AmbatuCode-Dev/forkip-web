@@ -12,6 +12,10 @@ const site: SiteContent = {
   name: "Forum KIPK UNJ",
   description:
     "Forum KIPK UNJ merupakan sebuah wadah untuk mengurus berbagai hal yang berhubungan dengan mahasiswa penerima KIP-K di UNJ",
+  telegramBot: {
+    label: "Tanya Bot KIP-K di Telegram (prototipe)",
+    href: "https://t.me/TanyaKipkUnj_bot",
+  },
 };
 
 const navigation: NavigationContent = {
