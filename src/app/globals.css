@@ -265,6 +265,29 @@
   max-height: 46svh;
 }
 
+/* Delegasi short-viewport compaction. Height-only tiers, always stacked
+   behind lg: (e.g. lg:delegasi-xshort:pt-5) so they only compact the
+   desktop pinned stage. The ranges are mutually exclusive, so cascade
+   order between the two tiers never decides which one applies. */
+@custom-variant delegasi-short (
+  @media (min-height: 681px) and (max-height: 820px)
+);
+@custom-variant delegasi-xshort (@media (max-height: 680px));
+
+/* Delegasi pinned stage height: the viewport minus the 4.5rem (h-18)
+   sticky header, paired with the pin start offset in delegasi-scrolly. */
+@utility h-delegasi-stage {
+  height: calc(100svh - 4.5rem);
+}
+
+@utility max-h-logo-short {
+  max-height: 40svh;
+}
+
+@utility max-h-logo-xshort {
+  max-height: 32svh;
+}
+
 /* Mobile nav disclosure: leave room for the 4.5rem sticky header while the
    panel scrolls on short viewports. */
 @utility max-h-nav-panel {
