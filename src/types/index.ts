@@ -69,7 +69,10 @@ export interface FacultyRecord {
   readonly color: string;
   readonly order: number;
   readonly outline?: boolean;
-  readonly whatsappHref?: string;
+  /** KIF delegation WhatsApp (wa.me) link; empty when not yet supplied. */
+  readonly kifWhatsappHref?: string;
+  /** Advokasi delegation WhatsApp (wa.me) link; empty when not yet supplied. */
+  readonly advokasiWhatsappHref?: string;
 }
 
 export interface ProgramSpotlightContent {

@@ -14,7 +14,10 @@ export type PengumumanButtonVariant = "outline" | "gold";
 export interface PengumumanButton {
   readonly label: string;
   readonly variant: PengumumanButtonVariant;
-  /** Intentional placeholder href ("/404") until the real contact/document URL is provided. */
+  /**
+   * Site path, WhatsApp or Drive URL. External links open in a new tab; an
+   * empty value renders the "Belum tersedia" state.
+   */
   readonly href: string;
 }
 

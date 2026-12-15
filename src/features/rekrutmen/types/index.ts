@@ -17,6 +17,8 @@ export interface DivisiInfo {
 export interface GoogleFormEmbed {
   readonly label: string;
   readonly title: string;
+  /** `viewform?embedded=true` URL for the iframe; empty shows the title only. */
+  readonly embedUrl: string;
 }
 
 export interface ContactLink {

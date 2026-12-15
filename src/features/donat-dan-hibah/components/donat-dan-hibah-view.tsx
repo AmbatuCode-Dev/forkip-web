@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import { PageHero } from "@/components/layout/page-hero";
-import { Button } from "@/components/ui/button";
+import { ActionLink } from "@/components/ui/action-link";
+import { buttonVariants } from "@/components/ui/button";
 import { FacultyContactGrid } from "@/components/ui/faculty-contact-grid";
 import { useSectionReveal } from "@/features/home";
 import {
@@ -55,10 +56,16 @@ export function DonatDanHibahView({
             </h2>
             <p className="text-sm text-body-muted">{transparansiHibah.note}</p>
           </div>
-          {/* TODO: wire the restricted hibah allocation action once provided. */}
-          <Button variant="gold" size="cta" className="shrink-0">
+          <ActionLink
+            href={transparansiHibah.actionHref}
+            className={buttonVariants({
+              variant: "gold",
+              size: "cta",
+              className: "shrink-0",
+            })}
+          >
             {transparansiHibah.actionLabel}
-          </Button>
+          </ActionLink>
         </section>
       </div>
     </>

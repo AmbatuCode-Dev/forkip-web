@@ -120,14 +120,25 @@ describe("NonProgramKerjaView", () => {
     }
   });
 
-  it("renders no placeholder archive or report action links", () => {
-    render(<NonProgramKerjaView />);
+  it("links Pelatihan Anggota KIF to Drive and disables the rest", () => {
+    const { container } = render(<NonProgramKerjaView />);
 
-    expect(
-      screen.queryAllByRole("link", { name: "Arsip Kegiatan" }),
-    ).toHaveLength(0);
-    expect(
-      screen.queryAllByRole("link", { name: "Laporan Non Program Kerja" }),
-    ).toHaveLength(0);
+    const archive = screen.getByRole("link", { name: "Arsip Kegiatan" });
+    const report = screen.getByRole("link", {
+      name: "Laporan Non Program Kerja",
+    });
+    for (const link of [archive, report]) {
+      expect(link.getAttribute("href")).toMatch(
+        /^https:\/\/drive\.google\.com\/drive\/folders\//,
+      );
+      expect(link).toHaveAttribute("target", "_blank");
+    }
+
+    // KANTIN and Diskusi Birokrat: 2 buttons each, shown as "Belum tersedia".
+    const disabled = container.querySelectorAll('[aria-disabled="true"]');
+    expect(disabled).toHaveLength(4);
+    for (const element of disabled) {
+      expect(element).toHaveTextContent("Belum tersedia");
+    }
   });
 });

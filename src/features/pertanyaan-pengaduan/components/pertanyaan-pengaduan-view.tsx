@@ -3,13 +3,11 @@
 import { ArrowRight } from "@coolicons/react";
 import { useRef } from "react";
 import { PageHero } from "@/components/layout/page-hero";
+import { ActionLink, UNAVAILABLE_LABEL } from "@/components/ui/action-link";
 import { useSectionReveal } from "@/features/home";
 import { cn } from "@/utils/cn";
 import { kifNote, kontakRail, pertanyaanPengaduanHero } from "../data";
 import type { FacultyContact } from "../types";
-
-/** Placeholder WhatsApp link (TODO: real delegation deep links). */
-const WHATSAPP_HREF = "#";
 
 /**
  * /pertanyaan-pengaduan (Figma frame 422:681): hero, "Kontak delegasi ·
@@ -65,8 +63,8 @@ export function PertanyaanPengaduanView({
           <ul className="flex min-w-0 flex-1 flex-col gap-3">
             {faculties.map((faculty) => (
               <li key={faculty.code} data-reveal-item>
-                <a
-                  href={WHATSAPP_HREF}
+                <ActionLink
+                  href={faculty.href}
                   className={cn(
                     "flex min-h-18.5 flex-col items-start justify-center gap-3 rounded-10 px-5 py-3 transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none sm:flex-row sm:items-center sm:justify-between sm:gap-6",
                     faculty.outline
@@ -79,6 +77,21 @@ export function PertanyaanPengaduanView({
                       : { backgroundColor: faculty.color }
                   }
                   aria-label={`Hubungi delegasi ${faculty.code} via WhatsApp`}
+                  disabledContent={
+                    <>
+                      <span className="flex min-w-0 flex-col gap-0.5 text-left">
+                        <span className="text-xl leading-7 font-extrabold">
+                          {faculty.code}
+                        </span>
+                        <span className="text-sm leading-6 font-normal">
+                          {faculty.fullName}
+                        </span>
+                      </span>
+                      <span className="shrink-0 text-sm font-semibold">
+                        {UNAVAILABLE_LABEL}
+                      </span>
+                    </>
+                  }
                 >
                   <span className="flex min-w-0 flex-col gap-0.5 text-left">
                     <span className="text-xl leading-7 font-extrabold">
@@ -96,7 +109,7 @@ export function PertanyaanPengaduanView({
                       className="shrink-0"
                     />
                   </span>
-                </a>
+                </ActionLink>
               </li>
             ))}
           </ul>

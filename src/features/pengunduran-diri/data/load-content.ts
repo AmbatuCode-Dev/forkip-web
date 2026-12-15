@@ -1,6 +1,7 @@
 import "server-only";
 
 import { getFaculties } from "@/lib/content/faculties";
+import { withWhatsappGreeting } from "@/utils/whatsapp";
 import type { FacultyContact } from "../types";
 
 /** Faculty contact tiles for the KIF delegation grid, in content order. */
@@ -11,7 +12,7 @@ export async function getPengunduranDiriFaculties(): Promise<
   return faculties.map((faculty) => ({
     code: faculty.code,
     color: faculty.color,
-    href: faculty.whatsappHref ?? "#",
+    href: withWhatsappGreeting(faculty.kifWhatsappHref),
     variant: faculty.outline ? "outline" : "filled",
   }));
 }

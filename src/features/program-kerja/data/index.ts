@@ -7,11 +7,8 @@ export const programKerjaHero: PageHeroContent = {
     "Program kerja 2026 disusun berdasarkan Anggaran Dasar dan Anggaran Rumah Tangga (AD/ART) Forum KIP-K Universitas Negeri Jakarta.",
 };
 
-// TODO: link to the real archive/report documents once available.
-export const programKerjaLinks = {
-  archiveHref: "#",
-  reportHref: "#",
-};
+// Archive/report links are per item (archiveHref / reportHref). None have
+// been supplied yet ([BELUM ADA]), so every button renders "Belum tersedia".
 
 export const programKerjaItems: readonly ProgramKerjaItem[] = [
   {

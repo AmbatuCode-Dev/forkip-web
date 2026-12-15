@@ -1,6 +1,6 @@
 import { NewsMediaPlaceholder } from "@/components/berita/news-media-placeholder";
+import { ActionLink } from "@/components/ui/action-link";
 import { buttonVariants } from "@/components/ui/button";
-import { isActionableHref } from "@/utils/is-actionable-href";
 import type { ProgramSpotlight } from "../types";
 
 /**
@@ -14,8 +14,6 @@ export function ProgramSpotlightSection({
 }: {
   readonly spotlight: ProgramSpotlight;
 }) {
-  const ctaHref = spotlight.ctaHref ?? "#";
-
   return (
     <section
       aria-labelledby="program-spotlight-heading"
@@ -53,18 +51,16 @@ export function ProgramSpotlightSection({
         <p className="mt-5 text-base leading-6 text-body">
           {spotlight.closing}
         </p>
-        {isActionableHref(ctaHref) && (
-          <a
-            href={ctaHref}
-            className={buttonVariants({
-              variant: "gold",
-              size: "cta",
-              className: "mt-6",
-            })}
-          >
-            {spotlight.cta}
-          </a>
-        )}
+        <ActionLink
+          href={spotlight.ctaHref}
+          className={buttonVariants({
+            variant: "gold",
+            size: "cta",
+            className: "mt-6",
+          })}
+        >
+          {spotlight.cta}
+        </ActionLink>
       </div>
 
       <NewsMediaPlaceholder

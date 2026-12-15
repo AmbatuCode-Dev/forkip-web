@@ -125,7 +125,7 @@ describe("ProgramKerjaView", () => {
     }
   });
 
-  it("keeps the Arsip/Laporan split in the data but renders no placeholder action links", () => {
+  it("keeps the Arsip/Laporan split and shows every action as 'Belum tersedia'", () => {
     expect(programKerjaItems.map((item) => item.hasArchive)).toEqual([
       true,
       true,
@@ -134,13 +134,26 @@ describe("ProgramKerjaView", () => {
       false,
     ]);
 
-    render(<ProgramKerjaView />);
+    const { container } = render(<ProgramKerjaView />);
 
     expect(
-      screen.queryAllByRole("link", { name: "Arsip Kegiatan" }),
+      screen.queryAllByRole("link", { name: /Arsip Kegiatan/ }),
     ).toHaveLength(0);
     expect(
-      screen.queryAllByRole("link", { name: "Laporan Program Kerja" }),
+      screen.queryAllByRole("link", { name: /Laporan Program Kerja/ }),
     ).toHaveLength(0);
+    const disabled = [
+      ...container.querySelectorAll('[aria-disabled="true"]'),
+    ].map((element) => element.textContent);
+    // 3 archive buttons (cards 1–3) + 5 report buttons.
+    expect(disabled.filter((text) => text?.startsWith("Arsip"))).toHaveLength(
+      3,
+    );
+    expect(
+      disabled.filter((text) => text?.startsWith("Laporan Program Kerja")),
+    ).toHaveLength(5);
+    for (const text of disabled) {
+      expect(text).toContain("Belum tersedia");
+    }
   });
 });

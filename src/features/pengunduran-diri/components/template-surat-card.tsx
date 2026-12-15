@@ -1,9 +1,11 @@
+import { ActionLink } from "@/components/ui/action-link";
 import { buttonVariants } from "@/components/ui/button";
+import { templateSuratHref } from "../data/links";
 
 /**
  * White card with the small gold "Unduh Surat" pill (spec §3). Figma places
  * the button directly under the left-aligned sentence, not at the far right.
- * href is a placeholder until the real template document URL is provided.
+ * The link opens the template folder on Google Drive in a new tab.
  */
 export function TemplateSuratCard() {
   return (
@@ -17,15 +19,13 @@ export function TemplateSuratCard() {
       >
         Klik tombol di bawah untuk download template surat pengunduran diri
       </h2>
-      {/* TODO(template): replace with the real template document URL. */}
-      <a
-        // biome-ignore lint/a11y/useValidAnchor: placeholder href until the real template URL exists.
-        href="#"
+      <ActionLink
+        href={templateSuratHref}
         className={buttonVariants({ variant: "gold", size: "sm" })}
-        aria-label="Unduh Surat pengunduran diri (tautan belum tersedia)"
+        aria-label="Unduh Surat pengunduran diri (Google Drive, tab baru)"
       >
         Unduh Surat
-      </a>
+      </ActionLink>
     </section>
   );
 }

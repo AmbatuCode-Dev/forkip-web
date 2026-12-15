@@ -12,4 +12,8 @@ export interface ProgramKerjaItem {
   readonly body?: string;
   /** Cards 4–5 only carry the "Laporan Program Kerja" button (spec). */
   readonly hasArchive: boolean;
+  /** "Arsip Kegiatan" document; empty renders "Belum tersedia". */
+  readonly archiveHref?: string;
+  /** Report document; empty renders "Belum tersedia". */
+  readonly reportHref?: string;
 }

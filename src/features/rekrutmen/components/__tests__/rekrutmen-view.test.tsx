@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { RekrutmenView } from "@/features/rekrutmen";
 import { cleanup, render, screen } from "@/testing/test-utils";
+import { withWhatsappGreeting } from "@/utils/whatsapp";
 
 afterEach(cleanup);
 
@@ -51,8 +52,21 @@ describe("RekrutmenView", () => {
   it("renders the outline Narahubung Open Recruitment contact", () => {
     render(<RekrutmenView />);
 
+    const link = screen.getByRole("link", {
+      name: "Narahubung Open Recruitment",
+    });
+    expect(link).toHaveAttribute(
+      "href",
+      withWhatsappGreeting("https://wa.me/6285718017758"),
+    );
+    expect(link).toHaveAttribute("target", "_blank");
+  });
+
+  it("embeds the closed recruitment Google Form", () => {
+    render(<RekrutmenView />);
+
     expect(
-      screen.getByRole("link", { name: "Narahubung Open Recruitment" }),
-    ).toHaveAttribute("href", "#");
+      screen.getByTitle("Rekrutmen Anggota Baru Forkip UNJ 2026 (ditutup)"),
+    ).toHaveAttribute("src", expect.stringMatching(/viewform\?embedded=true$/));
   });
 });

@@ -1,4 +1,5 @@
 import { NewsMediaPlaceholder } from "@/components/berita/news-media-placeholder";
+import { ActionLink } from "@/components/ui/action-link";
 import { buttonVariants } from "@/components/ui/button";
 import type { Pengumuman } from "../types";
 
@@ -70,7 +71,7 @@ export function PengumumanCard({
 
         <div className="flex flex-wrap gap-3 pt-1">
           {pengumuman.buttons.map((button) => (
-            <a
+            <ActionLink
               key={button.label}
               href={button.href}
               className={buttonVariants({
@@ -79,7 +80,7 @@ export function PengumumanCard({
               })}
             >
               {button.label}
-            </a>
+            </ActionLink>
           ))}
         </div>
       </div>

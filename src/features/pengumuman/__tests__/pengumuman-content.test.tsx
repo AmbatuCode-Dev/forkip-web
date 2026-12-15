@@ -33,12 +33,17 @@ describe("PengumumanContent", () => {
     ).toBeInTheDocument();
 
     const eligible = pengumumanList[0];
-    for (const button of eligible.buttons) {
-      const link = screen.getByRole("link", { name: button.label });
-      expect(link).toBeInTheDocument();
-      // Intentional placeholders routed to the global 404 page.
-      expect(link).toHaveAttribute("href", "/404");
-    }
+    expect(
+      screen.getByRole("link", { name: "Narahubung KIF Forkip UNJ" }),
+    ).toHaveAttribute("href", "/pertanyaan-pengaduan");
+    const hasil = screen.getByRole("link", {
+      name: "Hasil Verif KIPK UNJ 2026",
+    });
+    expect(hasil.getAttribute("href")).toMatch(
+      /^https:\/\/drive\.google\.com\/drive\/folders\//,
+    );
+    expect(hasil).toHaveAttribute("target", "_blank");
+    expect(eligible.buttons).toHaveLength(2);
   });
 
   it("renders the SNBP verification detail rows and its three buttons", () => {
@@ -55,9 +60,14 @@ describe("PengumumanContent", () => {
 
     for (const button of verification.buttons) {
       const link = screen.getByRole("link", { name: button.label });
-      expect(link).toBeInTheDocument();
-      // Intentional placeholders routed to the global 404 page.
-      expect(link).toHaveAttribute("href", "/404");
+      expect(link).toHaveAttribute("href", button.href);
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    }
+    for (const name of ["Narahubung 1", "Narahubung 2"]) {
+      expect(screen.getByRole("link", { name }).getAttribute("href")).toMatch(
+        /^https:\/\/wa\.me\/62\d+\?text=/,
+      );
     }
   });
 });

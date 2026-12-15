@@ -7,11 +7,9 @@ export const nonProgramHero: PageHeroContent = {
     "Daftar kegiatan di luar program kerja 2026 disusun berdasarkan Anggaran Dasar dan Anggaran Rumah Tangga (AD/ART) Forum KIP-K Universitas Negeri Jakarta.",
 };
 
-// TODO: link to the real archive/report documents once available.
-export const nonProgramLinks = {
-  archiveHref: "#",
-  reportHref: "#",
-};
+/** Pelatihan Anggota KIF: one Drive folder holds both archive and report. */
+const pelatihanKifDriveHref =
+  "https://drive.google.com/drive/folders/1OzFCdnKdHf3wDh07P7r9q6jZM_wCzTM7?usp=sharing";
 
 export const nonProgramItems: readonly NonProgramItem[] = [
   {
@@ -19,15 +17,19 @@ export const nonProgramItems: readonly NonProgramItem[] = [
     photoLabel: "Pelatihan Anggota KIF",
     photoVariant: 1,
     body: "Pelatihan ini membekali staf KIF dengan pemahaman tentang tanggung jawab mereka sebagai penghubung informasi di tingkat fakultas. Peserta mempelajari alur koordinasi untuk menyampaikan informasi, menghimpun aspirasi, dan menindaklanjuti kendala mahasiswa.",
+    archiveHref: pelatihanKifDriveHref,
+    reportHref: pelatihanKifDriveHref,
   },
   {
     title: "KANTIN (Kumpul Rutin)",
     photoLabel: "KANTIN (Kumpul Rutin)",
     photoVariant: 2,
+    // [BELUM ADA] archive/report links.
   },
   {
     title: "Diskusi Birokrat",
     photoLabel: "Diskusi Birokrat",
     photoVariant: 3,
+    // [BELUM ADA] archive/report links.
   },
 ];

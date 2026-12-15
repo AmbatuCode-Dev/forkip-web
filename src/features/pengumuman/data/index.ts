@@ -1,10 +1,16 @@
+import { withWhatsappGreeting } from "@/utils/whatsapp";
 import type { PageHeroContent, Pengumuman } from "../types";
 
 /**
  * Indonesian copy verbatim from docs/figma-specs/missing-pages-spec.md
- * (/pengumuman, frame 224:1972). Button hrefs are placeholders (TODO: real
- * narahubung WhatsApp links and verification-letter document URLs).
+ * (/pengumuman, frame 224:1972). Button links come from the Forkip HAK
+ * handoff (Daftar Cacat Website, 15 Des 2026).
  */
+
+const hasilVerifHref =
+  "https://drive.google.com/drive/folders/1Bkm7t0aaFfvfZB8kXLc79dowJiVV-s8w?usp=sharing";
+const suratVerifHref =
+  "https://drive.google.com/file/d/1BE_N8mQp0JrX2hKaSmsMoJhcV8MsU68D/view?usp=sharing";
 
 export const pengumumanHero: PageHeroContent = {
   breadcrumbLabel: "Pengumuman",
@@ -27,12 +33,17 @@ export const pengumumanList: readonly Pengumuman[] = [
     ],
     note: "Note: Jika nama tidak tercantum di dalam surat, harap cek status KIPK di SIUKAT dengan melengkapi data SIUKAT terlebih dahulu.",
     buttons: [
-      // TODO: intentional placeholder — routed to /404 until the real
-      // narahubung WhatsApp link is supplied.
-      { label: "Narahubung KIF Forkip UNJ", variant: "outline", href: "/404" },
-      // TODO: intentional placeholder — routed to /404 until the real
-      // verification-result letter URL is supplied.
-      { label: "Hasil Verif KIPK UNJ 2026", variant: "gold", href: "/404" },
+      // KIF narahubung live on the per-faculty contact page, not one number.
+      {
+        label: "Narahubung KIF Forkip UNJ",
+        variant: "outline",
+        href: "/pertanyaan-pengaduan",
+      },
+      {
+        label: "Hasil Verif KIPK UNJ 2026",
+        variant: "gold",
+        href: hasilVerifHref,
+      },
     ],
   },
   {
@@ -57,13 +68,21 @@ export const pengumumanList: readonly Pengumuman[] = [
       "Jangan lupa follow Instagram @forkipunj.official. Jika ada pertanyaan silakan klik tombol di bawah.",
     ],
     buttons: [
-      // TODO: intentional placeholder — routed to /404 until the real
-      // narahubung WhatsApp links are supplied.
-      { label: "Narahubung 1", variant: "outline", href: "/404" },
-      { label: "Narahubung 2", variant: "outline", href: "/404" },
-      // TODO: intentional placeholder — routed to /404 until the real
-      // verification-letter document URL is supplied.
-      { label: "Surat Verif KIPK UNJ 2026", variant: "gold", href: "/404" },
+      {
+        label: "Narahubung 1",
+        variant: "outline",
+        href: withWhatsappGreeting("https://wa.me/6285695168490"),
+      },
+      {
+        label: "Narahubung 2",
+        variant: "outline",
+        href: withWhatsappGreeting("https://wa.me/6285216990137"),
+      },
+      {
+        label: "Surat Verif KIPK UNJ 2026",
+        variant: "gold",
+        href: suratVerifHref,
+      },
     ],
   },
 ];

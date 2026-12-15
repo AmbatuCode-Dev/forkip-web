@@ -47,5 +47,26 @@ test.describe("Pengumuman page", () => {
     ]) {
       await expect(page.getByRole("link", { name: label })).toBeVisible();
     }
+    await expect(
+      page.getByRole("link", { name: "Narahubung KIF Forkip UNJ" }),
+    ).toHaveAttribute("href", "/pertanyaan-pengaduan");
+    for (const label of ["Narahubung 1", "Narahubung 2"]) {
+      await expect(page.getByRole("link", { name: label })).toHaveAttribute(
+        "href",
+        /^https:\/\/wa\.me\/62\d+\?text=/,
+      );
+    }
+    for (const label of [
+      "Hasil Verif KIPK UNJ 2026",
+      "Surat Verif KIPK UNJ 2026",
+    ]) {
+      const link = page.getByRole("link", { name: label });
+      await expect(link).toHaveAttribute(
+        "href",
+        /^https:\/\/drive\.google\.com\//,
+      );
+      await expect(link).toHaveAttribute("target", "_blank");
+    }
+    await expect(page.locator('a[href="/404"]')).toHaveCount(0);
   });
 });

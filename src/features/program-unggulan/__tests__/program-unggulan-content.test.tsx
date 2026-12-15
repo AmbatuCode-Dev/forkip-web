@@ -122,7 +122,7 @@ describe("ProgramUnggulanContent", () => {
     }
   });
 
-  it("hides the archive button on cards whose href is a placeholder", () => {
+  it("shows the archive button as 'Belum tersedia' on cards without a link", () => {
     renderContent();
 
     const links = screen.getAllByRole("link", { name: "Arsip Kegiatan" });
@@ -141,6 +141,20 @@ describe("ProgramUnggulanContent", () => {
       expect(
         within(article).queryByRole("link", { name: card.cta }),
       ).not.toBeInTheDocument();
+      const disabled = article.querySelector('[aria-disabled="true"]');
+      expect(disabled).toHaveTextContent(card.cta);
+      expect(disabled).toHaveTextContent("Belum tersedia");
+    }
+  });
+
+  it("opens the Instagram archive links in a new tab", () => {
+    renderContent();
+
+    for (const link of screen.getAllByRole("link", {
+      name: "Arsip Kegiatan",
+    })) {
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noopener noreferrer");
     }
   });
 });

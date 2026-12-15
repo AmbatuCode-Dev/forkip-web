@@ -35,19 +35,25 @@ test.describe("Donat dan Hibah page", () => {
       "FEB",
       "FIKK",
     ]) {
-      await expect(
-        page.getByRole("link", {
-          name: `Hubungi delegasi ${code} via WhatsApp`,
-        }),
-      ).toBeVisible();
+      const link = page.getByRole("link", {
+        name: `Hubungi delegasi ${code} via WhatsApp`,
+      });
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute(
+        "href",
+        /^https:\/\/wa\.me\/62\d+\?text=/,
+      );
+      await expect(link).toHaveAttribute("target", "_blank");
     }
 
     await expect(
       page.getByRole("heading", { name: "Transparansi dana hibah" }),
     ).toBeVisible();
     await expect(page.getByText("*Akses Terbatas")).toBeVisible();
-    await expect(
-      page.getByRole("button", { name: "Alokasi dana hibah" }),
-    ).toBeVisible();
+    const hibah = page.locator('[aria-disabled="true"]', {
+      hasText: "Alokasi dana hibah",
+    });
+    await expect(hibah).toBeVisible();
+    await expect(hibah).toContainText("Belum tersedia");
   });
 });

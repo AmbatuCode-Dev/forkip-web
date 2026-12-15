@@ -1,23 +1,33 @@
+import { isActionableHref } from "@/utils/is-actionable-href";
+import { pendataanForm } from "../data/links";
+
 /**
- * Google Form embed placeholder (spec §4): TODO replace the placeholder
- * body with the real <iframe> once the form URL is provided.
+ * Embedded Google Form for recording resignations (spec §4). The heading
+ * row keeps the "Google Form tertanam" eyebrow and form title.
  */
 export function GoogleFormEmbedCard() {
   return (
     <section
       aria-labelledby="google-form-embedded-heading"
-      className="flex min-h-65 flex-col items-center justify-center gap-2 rounded-2xl border border-border-sand bg-white p-8 text-center"
+      className="flex flex-col gap-4 rounded-2xl border border-border-sand bg-white p-6 sm:p-8"
     >
-      <p
-        id="google-form-embedded-heading"
-        className="text-xs font-bold tracking-wide12 text-gold-ink uppercase"
-      >
-        Google Form tertanam
-      </p>
-      <p className="text-base font-bold text-ink">
-        Pendataan Pengunduran KIP-K UNJ 2026
-      </p>
-      {/* TODO(gform): embed the actual Google Form iframe here. */}
+      <div className="flex flex-col items-center gap-2 text-center">
+        <p
+          id="google-form-embedded-heading"
+          className="text-xs font-bold tracking-wide12 text-gold-ink uppercase"
+        >
+          Google Form tertanam
+        </p>
+        <p className="text-base font-bold text-ink">{pendataanForm.title}</p>
+      </div>
+      {isActionableHref(pendataanForm.embedUrl) ? (
+        <iframe
+          title={pendataanForm.title}
+          src={pendataanForm.embedUrl}
+          className="h-100 w-full border-0 sm:h-140"
+          loading="lazy"
+        />
+      ) : null}
     </section>
   );
 }

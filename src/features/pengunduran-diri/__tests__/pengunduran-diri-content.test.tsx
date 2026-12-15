@@ -7,6 +7,7 @@ import {
 } from "@/features/pengunduran-diri";
 import { getFaculties } from "@/lib/content/faculties";
 import { renderWithProviders, screen, within } from "@/testing/test-utils";
+import { withWhatsappGreeting } from "@/utils/whatsapp";
 import { alurSteps } from "../data/alur-steps";
 
 afterEach(cleanup);
@@ -44,18 +45,23 @@ describe("PengunduranDiriContent", () => {
       ),
     ).toBeInTheDocument();
 
-    expect(
-      screen.getByRole("link", { name: /Unduh Surat/ }),
-    ).toBeInTheDocument();
+    const unduh = screen.getByRole("link", { name: /Unduh Surat/ });
+    expect(unduh.getAttribute("href")).toMatch(
+      /^https:\/\/drive\.google\.com\/drive\/folders\//,
+    );
+    expect(unduh).toHaveAttribute("target", "_blank");
   });
 
-  it("renders the Google Form placeholder", () => {
+  it("embeds the pendataan Google Form", () => {
     renderContent();
 
     expect(screen.getByText(/GOOGLE FORM TERTANAM/i)).toBeInTheDocument();
     expect(
       screen.getByText("Pendataan Pengunduran KIP-K UNJ 2026"),
     ).toBeInTheDocument();
+    expect(
+      screen.getByTitle("Pendataan Pengunduran KIP-K UNJ 2026"),
+    ).toHaveAttribute("src", expect.stringMatching(/viewform\?embedded=true$/));
   });
 
   it("renders 8 faculty cards in content order with their content hrefs", async () => {
@@ -73,7 +79,11 @@ describe("PengunduranDiriContent", () => {
         "aria-label",
         `Hubungi delegasi KIF ${faculty.code} via WhatsApp`,
       );
-      expect(link).toHaveAttribute("href", faculty.whatsappHref ?? "#");
+      expect(link).toHaveAttribute(
+        "href",
+        withWhatsappGreeting(faculty.kifWhatsappHref),
+      );
+      expect(link).toHaveAttribute("target", "_blank");
       expect(within(link).getByText(faculty.code)).toBeInTheDocument();
       expect(
         within(link).getByText("Hubungi via WhatsApp"),

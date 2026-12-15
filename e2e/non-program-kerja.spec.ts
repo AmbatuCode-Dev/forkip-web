@@ -42,21 +42,22 @@ test.describe("Non Program Kerja page", () => {
     ).toBeVisible();
   });
 
-  test("renders 3 cards with the supplied body and no placeholder action links", async ({
+  test("renders 3 cards, Pelatihan KIF links to Drive, the rest 'Belum tersedia'", async ({
     page,
   }) => {
     await page.goto("/non-program-kerja");
 
     await expect(page.getByRole("article")).toHaveCount(3);
-    await expect(
-      page.getByRole("link", { name: "Arsip Kegiatan", exact: true }),
-    ).toHaveCount(0);
-    await expect(
-      page.getByRole("link", {
-        name: "Laporan Non Program Kerja",
-        exact: true,
-      }),
-    ).toHaveCount(0);
+    for (const name of ["Arsip Kegiatan", "Laporan Non Program Kerja"]) {
+      const link = page.getByRole("link", { name, exact: true });
+      await expect(link).toHaveCount(1);
+      await expect(link).toHaveAttribute(
+        "href",
+        /^https:\/\/drive\.google\.com\/drive\/folders\//,
+      );
+      await expect(link).toHaveAttribute("target", "_blank");
+    }
+    await expect(page.locator('[aria-disabled="true"]')).toHaveCount(4);
 
     await expect(
       page.getByText(

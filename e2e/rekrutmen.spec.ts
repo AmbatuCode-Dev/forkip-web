@@ -26,7 +26,7 @@ test.describe("Rekrutmen page", () => {
     ).toBeVisible();
   });
 
-  test("renders divisi info, closed form placeholder, and contact button", async ({
+  test("renders divisi info, the closed form embed, and contact button", async ({
     page,
   }) => {
     await page.goto("/rekrutmen");
@@ -46,7 +46,17 @@ test.describe("Rekrutmen page", () => {
       }),
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: "Narahubung Open Recruitment" }),
-    ).toBeVisible();
+      page.locator(
+        'iframe[title="Rekrutmen Anggota Baru Forkip UNJ 2026 (ditutup)"]',
+      ),
+    ).toHaveAttribute("src", /viewform\?embedded=true$/);
+    const narahubung = page.getByRole("link", {
+      name: "Narahubung Open Recruitment",
+    });
+    await expect(narahubung).toBeVisible();
+    await expect(narahubung).toHaveAttribute(
+      "href",
+      /^https:\/\/wa\.me\/62\d+\?text=/,
+    );
   });
 });

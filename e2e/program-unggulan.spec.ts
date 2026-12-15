@@ -53,7 +53,7 @@ test.describe("Program Unggulan page", () => {
     }
   });
 
-  test("links only the archive cards with a real URL and hides the placeholder", async ({
+  test("links the archive cards with a real URL and disables the placeholder", async ({
     page,
   }) => {
     await page.goto("/program-unggulan");
@@ -77,8 +77,11 @@ test.describe("Program Unggulan page", () => {
       }),
     });
     await expect(
-      sosialisasi.getByRole("link", { name: "Arsip Kegiatan" }),
+      sosialisasi.getByRole("link", { name: /Arsip Kegiatan/ }),
     ).toHaveCount(0);
+    await expect(sosialisasi.locator('[aria-disabled="true"]')).toHaveText(
+      /Arsip Kegiatan\s*· Belum tersedia/,
+    );
 
     await expect(
       page.getByRole("link", { name: "Arsip Kegiatan" }),

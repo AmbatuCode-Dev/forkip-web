@@ -28,7 +28,15 @@ test.describe("Pengunduran diri page", () => {
     ).toBeVisible();
     await expect(page.getByText("Mahasiswa Penerima KIP-KULIAH")).toBeVisible();
 
-    await expect(page.getByRole("link", { name: /Unduh Surat/ })).toBeVisible();
+    const unduh = page.getByRole("link", { name: /Unduh Surat/ });
+    await expect(unduh).toBeVisible();
+    await expect(unduh).toHaveAttribute(
+      "href",
+      /^https:\/\/drive\.google\.com\/drive\/folders\//,
+    );
+    await expect(
+      page.locator('iframe[title="Pendataan Pengunduran KIP-K UNJ 2026"]'),
+    ).toHaveAttribute("src", /viewform\?embedded=true$/);
     await expect(
       page.getByText("Pendataan Pengunduran KIP-K UNJ 2026"),
     ).toBeVisible();
@@ -43,11 +51,15 @@ test.describe("Pengunduran diri page", () => {
       "FEB",
       "FIKK",
     ]) {
-      await expect(
-        page.getByRole("link", {
-          name: `Hubungi delegasi KIF ${code} via WhatsApp`,
-        }),
-      ).toBeVisible();
+      const link = page.getByRole("link", {
+        name: `Hubungi delegasi KIF ${code} via WhatsApp`,
+      });
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute(
+        "href",
+        /^https:\/\/wa\.me\/62\d+\?text=/,
+      );
+      await expect(link).toHaveAttribute("target", "_blank");
     }
   });
 });

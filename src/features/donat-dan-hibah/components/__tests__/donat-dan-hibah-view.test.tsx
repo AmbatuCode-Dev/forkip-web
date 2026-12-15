@@ -6,6 +6,7 @@ import {
 } from "@/features/donat-dan-hibah";
 import { getFaculties } from "@/lib/content/faculties";
 import { cleanup, render, screen, within } from "@/testing/test-utils";
+import { withWhatsappGreeting } from "@/utils/whatsapp";
 
 afterEach(cleanup);
 
@@ -61,16 +62,22 @@ describe("DonatDanHibahView", () => {
       ).toBeInTheDocument();
     });
     for (const faculty of contentFaculties) {
-      expect(
-        screen.getByRole("link", {
-          name: `Hubungi delegasi ${faculty.code} via WhatsApp`,
-        }),
-      ).toHaveAttribute("href", "#");
+      const link = screen.getByRole("link", {
+        name: `Hubungi delegasi ${faculty.code} via WhatsApp`,
+      });
+      expect(link).toHaveAttribute(
+        "href",
+        withWhatsappGreeting(faculty.advokasiWhatsappHref),
+      );
+      expect(link.getAttribute("href")).toMatch(
+        /^https:\/\/wa\.me\/62\d+\?text=/,
+      );
+      expect(link).toHaveAttribute("target", "_blank");
     }
   });
 
-  it("renders the transparency card with restricted-access note and gold button", () => {
-    renderView();
+  it("renders the transparency card with restricted-access note and a disabled gold action", () => {
+    const { container } = render(<DonatDanHibahView faculties={faculties} />);
 
     const heading = screen.getByRole("heading", {
       name: "Transparansi dana hibah",
@@ -78,8 +85,13 @@ describe("DonatDanHibahView", () => {
     expect(heading).toBeInTheDocument();
     expect(screen.getByText("*Akses Terbatas")).toBeInTheDocument();
 
-    const button = screen.getByRole("button", { name: "Alokasi dana hibah" });
-    expect(button.className).toContain("bg-gold");
+    expect(
+      screen.queryByRole("button", { name: /Alokasi dana hibah/ }),
+    ).not.toBeInTheDocument();
+    const action = container.querySelector('[aria-disabled="true"]');
+    expect(action).toHaveTextContent("Alokasi dana hibah");
+    expect(action).toHaveTextContent("Belum tersedia");
+    expect(action?.className).toContain("bg-gold");
 
     const card = heading.closest("section");
     expect(card).not.toBeNull();

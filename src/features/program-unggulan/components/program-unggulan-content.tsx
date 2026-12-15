@@ -1,12 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useRef } from "react";
+import { ActionLink } from "@/components/ui/action-link";
 import { buttonVariants } from "@/components/ui/button";
 import { PlaceholdImage, photoAlt } from "@/components/ui/placehold-image";
 import { useSectionReveal } from "@/features/home";
-import { isActionableHref } from "@/utils/is-actionable-href";
 import type { ProgramCard, ProgramSpotlight } from "../types";
 import { ProgramSpotlightSection } from "./program-spotlight";
 
@@ -45,7 +44,6 @@ export function ProgramUnggulanContent({
         </h2>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((card) => {
-            const ctaHref = card.ctaHref ?? "#";
             return (
               <article
                 key={card.title}
@@ -74,18 +72,16 @@ export function ProgramUnggulanContent({
                 <p className="flex-1 text-sm leading-5 text-body-muted">
                   {card.excerpt}
                 </p>
-                {isActionableHref(ctaHref) && (
-                  <Link
-                    href={ctaHref}
-                    className={buttonVariants({
-                      variant: "gold",
-                      size: "sm",
-                      className: "h-9 rounded-full px-5 text-sm font-semibold",
-                    })}
-                  >
-                    {card.cta}
-                  </Link>
-                )}
+                <ActionLink
+                  href={card.ctaHref}
+                  className={buttonVariants({
+                    variant: "gold",
+                    size: "sm",
+                    className: "h-9 rounded-full px-5 text-sm font-semibold",
+                  })}
+                >
+                  {card.cta}
+                </ActionLink>
               </article>
             );
           })}

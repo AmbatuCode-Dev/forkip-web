@@ -47,11 +47,15 @@ test.describe("Pertanyaan & Pengaduan page", () => {
       "FIKK",
       "FIP",
     ]) {
-      await expect(
-        page.getByRole("link", {
-          name: `Hubungi delegasi ${code} via WhatsApp`,
-        }),
-      ).toBeVisible();
+      const link = page.getByRole("link", {
+        name: `Hubungi delegasi ${code} via WhatsApp`,
+      });
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute(
+        "href",
+        /^https:\/\/wa\.me\/62\d+\?text=/,
+      );
+      await expect(link).toHaveAttribute("target", "_blank");
     }
 
     await expect(

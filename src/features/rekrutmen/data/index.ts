@@ -1,3 +1,4 @@
+import { withWhatsappGreeting } from "@/utils/whatsapp";
 import type {
   ContactLink,
   DivisiInfo,
@@ -26,10 +27,11 @@ export const divisiInfo: DivisiInfo = {
 export const googleFormEmbed: GoogleFormEmbed = {
   label: "Google Form tertanam",
   title: "Rekrutmen Anggota Baru Forkip UNJ 2026 (ditutup)",
-  // TODO: embed real Google Form URL via iframe once provided by HAK.
+  embedUrl:
+    "https://docs.google.com/forms/d/e/1FAIpQLSegmhkuujC8Iop3YrsKq7Ixl8M5vkQTUMrPDwDkuoQbIlsvRA/viewform?embedded=true",
 };
 
 export const narahubungContact: ContactLink = {
   label: "Narahubung Open Recruitment",
-  href: "#", // TODO: link WhatsApp narahubung open recruitment.
+  href: withWhatsappGreeting("https://wa.me/6285718017758"),
 };

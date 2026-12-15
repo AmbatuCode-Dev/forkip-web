@@ -6,6 +6,7 @@ import {
 } from "@/features/pertanyaan-pengaduan";
 import { getFaculties } from "@/lib/content/faculties";
 import { cleanup, render, screen, within } from "@/testing/test-utils";
+import { withWhatsappGreeting } from "@/utils/whatsapp";
 
 afterEach(cleanup);
 
@@ -76,7 +77,11 @@ describe("PertanyaanPengaduanView", () => {
         "aria-label",
         `Hubungi delegasi ${faculty.code} via WhatsApp`,
       );
-      expect(link).toHaveAttribute("href", "#");
+      expect(link).toHaveAttribute(
+        "href",
+        withWhatsappGreeting(faculty.kifWhatsappHref),
+      );
+      expect(link).toHaveAttribute("target", "_blank");
       expect(within(link).getByText(faculty.code)).toBeInTheDocument();
       expect(within(link).getByText(faculty.name)).toBeInTheDocument();
       expect(

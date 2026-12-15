@@ -14,4 +14,6 @@ export const transparansiHibah: TransparansiHibah = {
   title: "Transparansi dana hibah",
   note: "*Akses Terbatas",
   actionLabel: "Alokasi dana hibah",
+  // [BELUM ADA] no link supplied yet; renders as "Belum tersedia".
+  actionHref: "",
 };

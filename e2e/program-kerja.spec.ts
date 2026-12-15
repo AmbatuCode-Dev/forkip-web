@@ -42,21 +42,22 @@ test.describe("Program Kerja page", () => {
     ).toBeVisible();
   });
 
-  test("renders 5 cards with supplied bodies and no placeholder action links", async ({
+  test("renders 5 cards with supplied bodies and 'Belum tersedia' actions", async ({
     page,
   }) => {
     await page.goto("/program-kerja");
 
     await expect(page.getByRole("article")).toHaveCount(5);
     await expect(
-      page.getByRole("link", { name: "Arsip Kegiatan", exact: true }),
+      page.getByRole("link", { name: /Arsip Kegiatan/ }),
     ).toHaveCount(0);
     await expect(
-      page.getByRole("link", {
-        name: "Laporan Program Kerja",
-        exact: true,
-      }),
+      page.getByRole("link", { name: /Laporan Program Kerja/ }),
     ).toHaveCount(0);
+    // 3 archive + 5 report buttons, all without a link yet.
+    const disabled = page.locator('article [aria-disabled="true"]');
+    await expect(disabled).toHaveCount(8);
+    await expect(disabled.first()).toContainText("Belum tersedia");
 
     const bodies = [
       "FORKIP UNJ mengadakan sosialisasi KIP Kuliah pada 12 Februari 2026 bagi peserta dari sekolah di Jakarta dan sekitarnya. Kegiatan ini membantu calon mahasiswa memahami pendaftaran, persyaratan, dan tahapan seleksi KIP Kuliah.",

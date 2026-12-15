@@ -10,4 +10,8 @@ export interface NonProgramItem {
   readonly photoLabel: string;
   readonly photoVariant?: 1 | 2 | 3;
   readonly body?: string;
+  /** "Arsip Kegiatan" document; empty renders "Belum tersedia". */
+  readonly archiveHref?: string;
+  /** Report document; empty renders "Belum tersedia". */
+  readonly reportHref?: string;
 }

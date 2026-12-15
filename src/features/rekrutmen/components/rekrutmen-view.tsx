@@ -4,9 +4,11 @@ import { ArrowRight } from "@coolicons/react";
 import Link from "next/link";
 import { useRef } from "react";
 import { PageHero } from "@/components/layout/page-hero";
+import { ActionLink } from "@/components/ui/action-link";
 import { buttonVariants } from "@/components/ui/button";
 import { useSectionReveal } from "@/features/home";
 import { cn } from "@/utils/cn";
+import { isActionableHref } from "@/utils/is-actionable-href";
 import {
   divisiInfo,
   googleFormEmbed,
@@ -74,29 +76,37 @@ export function RekrutmenView() {
           </Link>
         </section>
 
-        {/* Google Form embed placeholder — recruitment is closed */}
+        {/* Google Form embed — recruitment is closed */}
         <section
           aria-label={googleFormEmbed.title}
-          className="flex h-65 flex-col items-center justify-center gap-2 rounded-2xl border border-border-sand bg-white px-6 text-center"
+          className="flex flex-col gap-4 rounded-2xl border border-border-sand bg-white p-6"
         >
-          <p className="text-xs font-semibold tracking-wide12 text-body-muted">
-            {googleFormEmbed.label}
-          </p>
-          <h2 className="text-base font-semibold text-ink">
-            {googleFormEmbed.title}
-          </h2>
-          {/* TODO: replace with real <iframe> embed of the Google Form. */}
+          <div className="flex flex-col items-center gap-2 text-center">
+            <p className="text-xs font-semibold tracking-wide12 text-body-muted">
+              {googleFormEmbed.label}
+            </p>
+            <h2 className="text-base font-semibold text-ink">
+              {googleFormEmbed.title}
+            </h2>
+          </div>
+          {isActionableHref(googleFormEmbed.embedUrl) ? (
+            <iframe
+              title={googleFormEmbed.title}
+              src={googleFormEmbed.embedUrl}
+              className="h-100 w-full border-0 sm:h-140"
+              loading="lazy"
+            />
+          ) : null}
         </section>
 
         {/* Contact CTA */}
         <div className="flex justify-center">
-          {/* TODO: link WhatsApp narahubung open recruitment. */}
-          <a
+          <ActionLink
             href={narahubungContact.href}
             className={buttonVariants({ variant: "outline", size: "cta" })}
           >
             {narahubungContact.label}
-          </a>
+          </ActionLink>
         </div>
       </div>
     </>

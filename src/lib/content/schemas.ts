@@ -55,13 +55,21 @@ export const navigationContentSchema = z.strictObject({
   }),
 });
 
+/** A wa.me deep link with an Indonesian (62) number, or empty when unknown. */
+export const whatsappHrefSchema = z
+  .union([z.literal(""), z.string().regex(/^https:\/\/wa\.me\/62\d{7,13}$/)])
+  .optional();
+
 export const facultyRecordSchema = z.strictObject({
   code: z.string(),
   name: z.string(),
   color: z.string(),
   order: z.number().int(),
   outline: z.boolean().optional(),
-  whatsappHref: z.string().optional(),
+  /** KIF delegation: /pertanyaan-pengaduan and /pengunduran-diri. */
+  kifWhatsappHref: whatsappHrefSchema,
+  /** Advokasi delegation: /donat-dan-hibah. */
+  advokasiWhatsappHref: whatsappHrefSchema,
 });
 
 export const programSpotlightContentSchema = z.strictObject({

@@ -19,4 +19,6 @@ export interface FacultyContact {
   readonly color: string;
   /** FIKK is an outlined white row in the reference; the rest are filled. */
   readonly outline?: boolean;
+  /** KIF delegate WhatsApp link (with greeting); empty when unknown. */
+  readonly href?: string;
 }
